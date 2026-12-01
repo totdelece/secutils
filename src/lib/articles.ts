@@ -26,6 +26,12 @@ type ArticleSeo = {
 };
 
 const articleSeo: Record<string, ArticleSeo> = {
+  "vulnerability-prioritization": {
+    title:
+      "脆弱性の優先順位の付け方 - CVSS・EPSS・KEV・SSVC を実データで使い分ける",
+    description:
+      "CVSSスコアの高い順に直す運用が破綻する理由を、実データで説明します。2026年11月30日時点でEPSSがスコアを付けているCVEは414,463件、CISA KEV収録は1,810件（0.44%）。CVSS v4.0の4つのメトリックグループとCVSS-B/BT/BE/BTEの表記法、EPSS v5の「次の30日で悪用される確率」の読み方と閾値の目安、KEV収録の3条件とBOD 26-04への置き換え、SSVC決定木で点数ではなく行動を出す方法を整理し、最後に本サイト自身のnpm audit 19件を4指標で実際に採点します。",
+  },
   "proxy-vs-reverse-proxy": {
     title:
       "プロキシとリバースプロキシの違い - 誰の代理かで理解する仕組みと実務のハマりどころ",
@@ -355,6 +361,16 @@ const articleSeo: Record<string, ArticleSeo> = {
 };
 
 export const articles: Article[] = [
+  {
+    slug: "vulnerability-prioritization",
+    category: "security",
+    title: "脆弱性の優先順位の付け方 - CVSS・EPSS・KEV・SSVC の使い分け",
+    description:
+      "「CVSS 9.0 から順に直す」が破綻する理由を実データで示します。4つの指標が別のものを測っていること、掛け合わせてはいけない理由、そしてSSVC決定木で点数ではなく行動を出す手順を整理し、最後に本サイト自身のnpm audit 19件を4指標で採点します。最も危険だったのは最もデータの少ない1件で、しかも最終的に19件は1手で0件になりました。",
+    date: "2026-12-01",
+    readingMinutes: 20,
+    relatedTools: ["json-formatter", "diff-viewer", "security-headers"],
+  },
   {
     slug: "proxy-vs-reverse-proxy",
     category: "network",
