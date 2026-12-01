@@ -26,6 +26,12 @@ type ArticleSeo = {
 };
 
 const articleSeo: Record<string, ArticleSeo> = {
+  "data-breach-causes": {
+    title:
+      "情報漏洩の原因と対策 - 年間17,139件の報告統計が示す「攻撃対策だけでは減らない」理由",
+    description:
+      "個人情報保護委員会の令和7年度年次報告によると、民間事業者からの漏えい等報告は年間17,139件（1日あたり約47件）。うち誤交付6,443件・誤送付3,467件で約74%が人的ミスです。情報漏洩の原因を人的ミス型・攻撃型・委託先型の3タイプに整理し、それぞれに効く対策と効かない対策、報告対象となる4類型、委託先の監督義務（法25条）、2026年10月に個人情報保護委員会が出した大規模漏えい事案の注意喚起、そして3タイプすべてに同時に効く唯一の施策までまとめます。",
+  },
   "vulnerability-prioritization": {
     title:
       "脆弱性の優先順位の付け方 - CVSS・EPSS・KEV・SSVC を実データで使い分ける",
@@ -361,6 +367,16 @@ const articleSeo: Record<string, ArticleSeo> = {
 };
 
 export const articles: Article[] = [
+  {
+    slug: "data-breach-causes",
+    category: "security",
+    title: "情報漏洩はなぜ起きるのか - 統計が示す本当の原因と、効く対策",
+    description:
+      "日本の漏えい等報告は年間17,139件、1日あたり約47件。しかもその約74%は誤交付と誤送付＝人的ミスです。原因を人的ミス型・攻撃型・委託先型の3タイプに分け、タイプごとに効く対策と効かない対策を整理し、最後に3タイプすべてに同時に効く唯一の施策を示します。",
+    date: "2026-12-01",
+    readingMinutes: 16,
+    relatedTools: ["exif-viewer", "password-generator", "security-headers"],
+  },
   {
     slug: "vulnerability-prioritization",
     category: "security",
