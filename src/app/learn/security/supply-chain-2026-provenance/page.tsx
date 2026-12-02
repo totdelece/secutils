@@ -340,6 +340,13 @@ node_modules/unrs-resolver 1.11.1`}</code></pre>
         <li>これらのファイルの<strong>変更を通知</strong>するようにする（CODEOWNERS や差分レビューの必須化）</li>
       </ul>
 
+      <p>
+        <strong>ただし、署名確認をやめる話ではありません。</strong>2026年11月の Q-Dir / DesktopOK の事案では、配布元サーバー上でファイルが差し替えられただけだったため、<strong>悪性インストーラには署名がなく、サイズも正規版の約2倍</strong>でした。<strong>こちらは署名とハッシュを見ていれば気づけた</strong>タイプです。2つの事案は、同じ防御策が効くケースと効かないケースを示しています。
+      </p>
+      <p>
+        → <Link href="/learn/security/qdir-desktopok-supply-chain">Q-Dir・DesktopOK 改ざん事件 - 公式サイトからRATが配られた</Link>
+      </p>
+
       <h3>壊れた前提を直す</h3>
       <ul>
         <li>「<strong>署名が有効だから安全</strong>」→ 出所が確かめられただけ</li>

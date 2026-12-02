@@ -143,6 +143,11 @@ export default function Page() {
         <li>
           <strong>2026年11月</strong>：GitHub Actions ワークフローへの悪性コード注入（11/10〜12）、npm <code>@wppconnect-team/wppconnect</code> 2.4.1（11/16）、PyPI <code>agent-framework</code>（11/18）
         </li>
+        <li>
+          <strong>Q-Dir / DesktopOK（2026年11月）</strong>：パッケージエコシステムではなく<strong>Windowsフリーソフトの公式配布サイト</strong>が改ざんされ、Python製RATが配布された。<strong>アップデート経路でも感染</strong>し、アンインストールしてもRATは残る。悪性インストーラは署名なし・正規版の約2倍のサイズだった（
+          <a href="/learn/security/qdir-desktopok-supply-chain">詳細</a>
+          ）
+        </li>
       </ul>
       <p>
         これらに共通するのは、<strong>ゼロデイではなくトークン窃取が起点</strong>であることと、<strong>AI関連の認証情報が明確に狙われている</strong>ことです。詳細は{" "}

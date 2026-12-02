@@ -26,6 +26,12 @@ type ArticleSeo = {
 };
 
 const articleSeo: Record<string, ArticleSeo> = {
+  "qdir-desktopok-supply-chain": {
+    title:
+      "Q-Dir・DesktopOK 改ざん事件 - 公式サイトとアップデート経由でPython RAT感染（2026年11月）",
+    description:
+      "SoftwareOK の公式サイトで配布されていた Q-Dir（12.83/12.84/12.85）と DesktopOK（12.82/12.85）のインストーラが改ざんされ、Python製RATが配布されていました。悪性インストーラは内部の正規署名済み実行ファイルを起動して偽装するため、ソフトは普通に動きます。新規ダウンロードだけでなくアップデート経由でも感染し、アンインストールしてもRATは残ります。AhnLab ASEC の解析をもとに、感染チェーン、設置先 C:\ProgramData\Microsoft\DeviceSync\b2、スケジュールタスク \UPnp\MicrosoftEdge_dcntel、C2、1,206個のセキュリティ製品判定リストを整理し、自分のPCをPowerShellで10分で確認する手順までまとめます。",
+  },
   "supply-chain-2026-provenance": {
     title:
       "サプライチェーン攻撃 2026年後半 - npm provenance が有効でも防げなかった理由",
@@ -386,6 +392,16 @@ const articleSeo: Record<string, ArticleSeo> = {
 };
 
 export const articles: Article[] = [
+  {
+    slug: "qdir-desktopok-supply-chain",
+    category: "security",
+    title: "Q-Dir・DesktopOK 改ざん事件 - 公式サイトからRATが配られた",
+    description:
+      "公式サイトのインストーラが改ざんされ、Python製RATが配布されました。ソフトは普通に動くので気づけません。しかも更新経由でも感染し、アンインストールでは消えません。感染チェーンとIoC、PowerShellで自分のPCを確認する手順をまとめます。",
+    date: "2026-12-02",
+    readingMinutes: 16,
+    relatedTools: ["hash-generator", "sri-hash"],
+  },
   {
     slug: "supply-chain-2026-provenance",
     category: "security",
