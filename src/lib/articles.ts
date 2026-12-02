@@ -26,6 +26,12 @@ type ArticleSeo = {
 };
 
 const articleSeo: Record<string, ArticleSeo> = {
+  "php-vulnerabilities-2026": {
+    title:
+      "PHPの重大脆弱性 2026年10月・11月 - php2shell と Critical 7件、自社が該当するかの判定",
+    description:
+      "2026年秋のPHPの2つの波を整理します。10月21日の php2shell（CVE-2026-109618 / CVE-2026-109619）は認証不要のRCEで、CISAが10月26日にKEVへ追加し修正期限3日とフォレンジック調査を課しました。EPSSは0.99999で全CVE中の最上位です。一方11月19日の一斉リリース（8.5.13 / 8.4.28 / 8.3.37 / 8.2.36 / 8.6.0）はCritical 7件ですが、PHP自身が非デフォルト構成でのみ影響すると説明しており、EPSSも0.866〜0.086と10倍の開きがあります。CVSSはどちらも9.2で同じです。バージョン確認の手順、ディストリのバックポートで番号が当てにならない問題、PHP 8.2が2026年12月31日でサポート終了する点までまとめます。",
+  },
   "outsourcing-data-breach": {
     title:
       "委託先の情報漏洩 - 監督義務（法25条）と再委託、統計が示す「攻撃比率5倍」の実態",
@@ -375,6 +381,16 @@ const articleSeo: Record<string, ArticleSeo> = {
 
 export const articles: Article[] = [
   {
+    slug: "php-vulnerabilities-2026",
+    category: "security",
+    title: "PHPの重大脆弱性 2026年10月・11月 - php2shell と Critical 7件",
+    description:
+      "CVSSはどちらも9.2。しかし10月のphp2shellはEPSS 0.99999でKEV収録・修正期限3日、11月のCritical 7件はKEV未収録でEPSSに10倍の開きがあります。同じ「Critical」でも緊急度がまったく違う理由と、自社が該当するかの判定手順をまとめます。",
+    date: "2026-12-02",
+    readingMinutes: 17,
+    relatedTools: ["security-headers", "http-status"],
+  },
+  {
     slug: "outsourcing-data-breach",
     category: "security",
     title: "委託先の情報漏洩 - 監督義務と再委託、「攻撃比率5倍」の実態",
@@ -397,6 +413,7 @@ export const articles: Article[] = [
   {
     slug: "vulnerability-prioritization",
     category: "security",
+    updated: "2026-12-02",
     title: "脆弱性の優先順位の付け方 - CVSS・EPSS・KEV・SSVC の使い分け",
     description:
       "「CVSS 9.0 から順に直す」が破綻する理由を実データで示します。4つの指標が別のものを測っていること、掛け合わせてはいけない理由、そしてSSVC決定木で点数ではなく行動を出す手順を整理し、最後に本サイト自身のnpm audit 19件を4指標で採点します。最も危険だったのは最もデータの少ない1件で、しかも最終的に19件は1手で0件になりました。",

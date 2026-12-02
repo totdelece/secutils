@@ -374,6 +374,11 @@ export default function Page() {
         最後の「保存期間を超えたデータの削除」が対策リストに入っている点は見逃せません。<strong>侵入を完全に防げない前提で、入られたときに取られるものを減らす</strong>という考え方です。京王の事案で本人確認書類の写しまで対象になったことと、同じ論点を指しています。
       </p>
       <p>
+        同じ時期、<strong>ミドルウェア側にも大きな動きがありました。</strong>2026年10月21日に修正された PHP の php2shell（<code>CVE-2026-109618</code> / <code>CVE-2026-109619</code>）は認証不要のRCEで、CISA が10月26日に KEV へ追加し<strong>期限3日＋フォレンジック調査</strong>を課しています。さらに11月19日には Critical 7件を含む一斉リリースがありました。<strong>アプリケーション層が狙われるという傾向は、自社コードだけでなく「載っている実行基盤」にも当てはまります</strong>（{" "}
+        <Link href="/learn/security/php-vulnerabilities-2026">PHPの重大脆弱性 2026年10月・11月</Link>{" "}
+        ）。
+      </p>
+      <p>
         自社の公開APIがどう見えているかは、まずブラウザの開発者ツールとレスポンスヘッダーの確認から始められます（{" "}
         <Link href="/tools/security-headers">Security Headers Analyzer</Link>{" "}
         ／{" "}
