@@ -64,13 +64,13 @@ const articleSeo: Record<string, ArticleSeo> = {
   },
   "personal-data-breach-report": {
     title:
-      "個人情報漏えいの報告義務をわかりやすく解説 - 個人情報保護委員会への速報・確報の期限と本人通知",
+      "個人情報漏えいの報告義務 - 期限は「72時間」ではない。速報・確報と本人通知の実務",
     description:
       "個人データが漏えいしたときの個人情報保護委員会への報告義務を、施行規則7条の報告対象事態4類型、速報（速やかに＝概ね3〜5日以内）と確報（30日以内・不正目的は60日以内）の期限、確報で必要な9つの報告事項、本人通知の要否、委託先が委託元へ通知した場合の免除規定まで実務目線で整理します。GDPRの72時間ルールとの混同にも注意点をまとめました。",
   },
   "ipa-10-major-threats-2026": {
     title:
-      "情報セキュリティ10大脅威 2026（IPA）全順位と対策 - 初選出「AIの利用をめぐるサイバーリスク」を実務目線で解説",
+      "情報セキュリティ10大脅威 2026（IPA）- 全順位と、自社の優先順位への翻訳",
     description:
       "IPAが2026年1月29日に公開した「情報セキュリティ10大脅威 2026」の組織向け10位・個人向け10項目を、前年からの順位変動とあわせて整理します。3位に初選出された「AIの利用をめぐるサイバーリスク」の中身、各脅威が国内で実際にどう起きたかの事例マッピング、順位を自社の優先順位に翻訳する考え方、明日から着手できるチェックリストまで日本語でまとめます。",
   },
@@ -177,9 +177,9 @@ const articleSeo: Record<string, ArticleSeo> = {
       "OSI参照モデルとTCP/IPモデルの違い、L1からL7の役割、カプセル化、代表プロトコル、障害切り分けへの使い方を解説します。",
   },
   "port-numbers": {
-    title: "ポート番号の基本 - 80・443・22・well-known port の意味",
+    title: "ポート番号とは - よく使う番号の一覧と仕組み（80・443・22・3389）",
     description:
-      "ポート番号の役割、well-known、registered、dynamic/privateの違い、HTTP 80、HTTPS 443、SSH 22など代表的な番号を解説します。",
+      "ポート番号の役割を、well-known / registered / dynamic の3区分から整理します。HTTP 80・HTTPS 443・SSH 22・RDP 3389 など実務で出てくる番号の一覧、なぜ1024番未満が特別扱いなのか、ポートスキャンで見られているものまで解説します。番号から用途を引く用途には、ブラウザ内で動くポート番号リファレンスも用意しています。",
   },
   "nat-port-forwarding": {
     title: "NAT とポートフォワーディングの仕組み - NAPT・UPnP・CGNAT を解説",
@@ -678,13 +678,13 @@ export const articles: Article[] = [
   {
     slug: "port-numbers",
     category: "network",
-    title: "ポート番号の基本",
+    title: "ポート番号とは - よく使う番号の一覧と仕組み",
     description:
-      "well-known、registered、dynamic/private の違いと、80、443、22など代表的な番号を整理します。",
+      "well-known / registered / dynamic の3区分と、80・443・22・3389 など実務で出てくる番号を整理します。番号から用途を引くだけなら、ブラウザ内で動くポート番号リファレンスも使えます。",
     date: "2026-05-02",
-    updated: "2026-08-22",
-    readingMinutes: 6,
-    relatedTools: [],
+    updated: "2026-12-02",
+    readingMinutes: 7,
+    relatedTools: ["port-reference"],
   },
   {
     slug: "nat-port-forwarding",

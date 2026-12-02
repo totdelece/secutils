@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArticleLayout } from "../../_components/ArticleLayout";
 import { getArticle } from "@/lib/articles";
 
@@ -9,6 +10,11 @@ export default function Page() {
       <h2>「:443」って何？</h2>
       <p>
         URL の中に <code>https://example.com:443</code> や <code>ssh user@host -p 22</code> のように出てくる<strong>ポート番号</strong>。これが何のために必要で、なぜ「80 = HTTP」「443 = HTTPS」のように決まっているのかを整理します。
+      </p>
+      <p>
+        <strong>番号から用途を引きたいだけの場合</strong>は、検索・絞り込みができる{" "}
+        <Link href="/tools/port-reference">ポート番号リファレンス</Link>{" "}
+        をそのまま使ってください。ブラウザ内で動作し、オフラインでも引けます。この記事は「なぜそう決まっているのか」を理解したい場合向けです。
       </p>
 
       <h2>ポート番号は「アプリの受付窓口」</h2>
@@ -143,7 +149,8 @@ export default function Page() {
 
       <h2>実体験：Port Number Reference を作って理解が具体的になった話</h2>
       <p>
-        Port Number Reference を作る前は、80番が HTTP、443番が HTTPS、22番が SSH というように、主要なポート番号を個別に暗記しているような状態でした。実際にツールを作ってみると、ポート番号は単なる「サービスごとの番号」ではなく、<strong>IP アドレスと組み合わせて「どの通信先・サービスに接続するのか」を識別するためのもの</strong>だと、より具体的に理解できました。特に、同じサーバーでも80番と443番では別のサービスとして通信できるということを改めて考えると、ポート番号の役割が分かりやすかったです。
+        <Link href="/tools/port-reference">Port Number Reference</Link>{" "}
+        を作る前は、80番が HTTP、443番が HTTPS、22番が SSH というように、主要なポート番号を個別に暗記しているような状態でした。実際にツールを作ってみると、ポート番号は単なる「サービスごとの番号」ではなく、<strong>IP アドレスと組み合わせて「どの通信先・サービスに接続するのか」を識別するためのもの</strong>だと、より具体的に理解できました。特に、同じサーバーでも80番と443番では別のサービスとして通信できるということを改めて考えると、ポート番号の役割が分かりやすかったです。
       </p>
       <p>
         また、セキュリティの観点では後述の「使わないポートを閉じる」という考え方にもつながるので、単なるネットワークの知識ではなく、セキュリティ設定にも直接関係するものだと感じるようになりました。
