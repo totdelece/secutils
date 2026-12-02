@@ -130,6 +130,26 @@ export default function Page() {
         </li>
       </ul>
 
+      <p>
+        <strong>2026年後半は、規模も手口も変わりました。</strong>
+      </p>
+      <ul>
+        <li>
+          <strong>2026年8月4日の大規模ワーム</strong>（Shai-Hulud / ChainDrop / Mini Shai-Hulud と情報源により呼称が異なる）：<code>keyv</code>（月6.04億DL）・<code>flat-cache</code>（5.80億）・<code>file-entry-cache</code>（5.71億）などを起点に、<strong>444〜868パッケージ・1,381バージョン・月間20億インストール超</strong>へ波及。<strong>汚染版は有効な provenance 付きで公開</strong>され、<code>.claude/settings.json</code> や <code>.vscode/tasks.json</code> に永続化、C2の切り替えに Ethereum スマートコントラクトを使用した
+        </li>
+        <li>
+          <strong>Black October（2026年10月）</strong>：<code>@subql/common</code>（10/5・公開ワークフロー改ざん）、Tensorlake（10/8）、OVHcloud CLI（10/19・<strong>成果物とチェックサムを同時に差し替え、窓は94分</strong>）、LiteLLM（10/21・PyPI/Docker、OAuthトークン窃取）と、正規チャネルの武器化が1か月に集中した
+        </li>
+        <li>
+          <strong>2026年11月</strong>：GitHub Actions ワークフローへの悪性コード注入（11/10〜12）、npm <code>@wppconnect-team/wppconnect</code> 2.4.1（11/16）、PyPI <code>agent-framework</code>（11/18）
+        </li>
+      </ul>
+      <p>
+        これらに共通するのは、<strong>ゼロデイではなくトークン窃取が起点</strong>であることと、<strong>AI関連の認証情報が明確に狙われている</strong>ことです。詳細は{" "}
+        <a href="/learn/security/supply-chain-2026-provenance">サプライチェーン攻撃2026後半</a>{" "}
+        で扱っています。
+      </p>
+
       <h2>図解案：汚染がCIのシークレットに届くまで</h2>
       <pre>
         <code>{`[攻撃者] 6類型のいずれかで悪性パッケージを公開/汚染
@@ -166,6 +186,12 @@ export default function Page() {
         <li><strong>メンテナ認証の強化</strong>：公開アカウントに<a href="/learn/security/mfa-totp-fido2">フィッシング耐性のあるMFA（Passkey/FIDO2）</a>を必須化。</li>
         <li><strong>署名・来歴（provenance）</strong>：npm provenance や Sigstore で「どのソース・どのCIから来たか」を検証可能にする。</li>
       </ul>
+      <p>
+        <strong>⚠️ 2026年12月追記：この層だけでは止まりません。</strong>2026年8月の大規模ワームは、メンテナのGitHubアカウントを乗っ取って<strong>正規のリリースワークフローを動かした</strong>ため、汚染版すべてに <strong>GitHub Actions が署名した有効な provenance</strong> が付いた状態で公開されました。暗号学的な検証はすべて通ります。10月の一連の事案でも Trusted Publishing やリリースワークフロー、公式リリースページといった<strong>正規チャネルがそのまま配送路</strong>になりました。provenance が無意味になったのではなく、<strong>「provenance が有効だから安全」という推論が成り立たなくなった</strong>と理解してください。詳細と、代わりに何を足すかは{" "}
+        <a href="/learn/security/supply-chain-2026-provenance">サプライチェーン攻撃2026後半 - 署名も来歴も「有効」なまま汚染された</a>{" "}
+        にまとめました。
+      </p>
+
       <h3>漏れても被害を限定する（可視化と対応）</h3>
       <ul>
         <li><strong>SBOM（ソフトウェア部品表）と継続スキャン</strong>：「いま何のどのバージョンが入っているか」を即答できる状態に。既知の悪性パッケージとの照合を自動化する。</li>

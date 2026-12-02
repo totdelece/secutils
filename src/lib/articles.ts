@@ -26,6 +26,12 @@ type ArticleSeo = {
 };
 
 const articleSeo: Record<string, ArticleSeo> = {
+  "supply-chain-2026-provenance": {
+    title:
+      "サプライチェーン攻撃 2026年後半 - npm provenance が有効でも防げなかった理由",
+    description:
+      "2026年8月4日、keyv・flat-cache・file-entry-cache を起点に444〜868パッケージ・月間20億インストール超が汚染されました。注目すべきは規模ではなく、汚染版すべてが GitHub Actions の署名した有効な provenance 付きで公開されていたことです。攻撃者はメンテナのGitHubアカウントを乗っ取り、正規のリリースワークフローを動かしました。provenance が証明するのは出所であって意図ではありません。10月のBlack October（SubQuery・Tensorlake・OVHcloud CLI・LiteLLM）に共通する「正規チャネルの武器化」、AIエージェント設定ファイル（.claude/settings.json・.vscode/tasks.json）への永続化、Ethereumスマートコントラクトを使うC2、そして自分のlockfileで該当を確認する手順までまとめます。",
+  },
   "php-vulnerabilities-2026": {
     title:
       "PHPの重大脆弱性 2026年10月・11月 - php2shell と Critical 7件、自社が該当するかの判定",
@@ -380,6 +386,16 @@ const articleSeo: Record<string, ArticleSeo> = {
 };
 
 export const articles: Article[] = [
+  {
+    slug: "supply-chain-2026-provenance",
+    category: "security",
+    title: "サプライチェーン攻撃2026後半 - 署名も来歴も「有効」なまま汚染された",
+    description:
+      "月間20億インストール超が汚染された2026年8月の波は、GitHub Actions が署名した有効な provenance 付きで配送されました。攻撃は「偽物を混ぜる」から「本物の経路を乗っ取る」へ移っています。provenance が証明しないもの、AIエージェント設定への永続化、そして自分のlockfileで該当を確認した実際の手順を載せます。",
+    date: "2026-12-02",
+    readingMinutes: 19,
+    relatedTools: ["sri-hash", "hash-generator", "diff-viewer"],
+  },
   {
     slug: "php-vulnerabilities-2026",
     category: "security",
@@ -945,8 +961,8 @@ export const articles: Article[] = [
     description:
       "AIエージェントの標準プロトコルMCPの攻撃面を体系整理。ツール説明文に指示を仕込むTool Poisoning、承認後に定義を差し替えるRug Pull（CVE-2025-54136）、偽MCPサーバのサプライチェーン、過剰権限トークン、MCP Inspector RCEなど2025〜26年の実例と、最小権限・人間による承認・サーバ検証の防御を日本語で解説します。",
     date: "2026-05-30",
-    updated: "2026-08-22",
-    readingMinutes: 12,
+    updated: "2026-12-02",
+    readingMinutes: 15,
     relatedTools: [],
   },
   {
@@ -1018,12 +1034,12 @@ export const articles: Article[] = [
   {
     slug: "supply-chain-attacks",
     category: "security",
-    title: "ソフトウェアサプライチェーン攻撃2026 - npm/PyPIの6類型と防御",
+    title: "ソフトウェアサプライチェーン攻撃 - npm/PyPIの6類型と防御",
     description:
-      "npm/PyPIを狙うサプライチェーン攻撃を6類型（タイポスクワッティング・依存関係混同・slopsquatting・メンテナ乗っ取り・悪意あるインストールスクリプト・自己増殖ワーム）で体系整理。Mini Shai-HuludやTrapDoor、AIが幻覚した存在しないパッケージ名の悪用、累計120万超の悪性パッケージの実態と、lockfile・Trusted Publishing・リポジトリファイアウォール・SBOM・環境分離による防御を日本語で解説します。",
+      "npm/PyPIを狙うサプライチェーン攻撃を6類型（タイポスクワッティング・依存関係混同・slopsquatting・メンテナ乗っ取り・悪意あるインストールスクリプト・自己増殖ワーム）で体系整理。AIが幻覚した存在しないパッケージ名の悪用や累計120万超の悪性パッケージの実態、2026年後半に月間20億インストール超へ波及した大規模ワームとBlack Octoberの事案、そしてlockfile・SBOM・環境分離による防御を解説します。Trusted Publishing と provenance が2026年8月に突破された点にも注記を入れています。",
     date: "2026-05-30",
-    updated: "2026-08-22",
-    readingMinutes: 12,
+    updated: "2026-12-02",
+    readingMinutes: 15,
     relatedTools: [],
   },
   {
