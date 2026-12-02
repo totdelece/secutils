@@ -101,9 +101,10 @@ const articleSeo: Record<string, ArticleSeo> = {
       "CSRF攻撃の流れと防ぎ方を解説。SameSite Cookie、CSRFトークン、Origin/Referer検証、API設計時の注意点を実装者向けに整理します。",
   },
   "sql-injection": {
-    title: "SQLインジェクション入門 - 原因・攻撃例・プレースホルダによる対策",
+    title:
+      "SQLインジェクションとは - 攻撃例3種と対策、やってはいけない「対策」",
     description:
-      "SQLインジェクションが起きる理由、文字列連結の危険性、Blind SQLi、プレースホルダ、ORM利用時の注意点を開発者向けに解説します。",
+      "SQLインジェクションを、認証回避・UNIONベース・Blindの3つの攻撃例を実際のクエリで追いながら解説します。プレースホルダがなぜ効くのかを「構文を先に確定させる」という観点から説明し、シングルクォートのエスケープやキーワードのブラックリストが対策にならない理由、ORMを使っていても残る穴も整理。2026年10月のJPCERT/CC注意喚起でMetabaseのSQLi（CVE-2026-72898）が国内の侵入口として挙がっているとおり、今も現役の脆弱性です。",
   },
   "owasp-top-10": {
     title: "OWASP Top 10 入門 - Webアプリの主要セキュリティリスクを解説",
@@ -512,12 +513,12 @@ export const articles: Article[] = [
   {
     slug: "sql-injection",
     category: "security",
-    title: "SQLインジェクション入門",
+    title: "SQLインジェクションとは - 攻撃例と、やってはいけない対策",
     description:
-      "文字列連結が危険な理由、プレースホルダ、ORM利用時の注意点、Blind SQLi の考え方を解説します。",
+      "認証回避・UNION・Blind の3パターンを実際のクエリで追い、プレースホルダがなぜ効くのかを構文解析の順序から説明します。エスケープやブラックリストが対策にならない理由、ORMでも残る穴、そして2026年のJPCERT/CC注意喚起でSQLiが現役の侵入口として挙がっている事実まで扱います。",
     date: "2026-05-08",
-    updated: "2026-08-22",
-    readingMinutes: 8,
+    updated: "2026-12-02",
+    readingMinutes: 12,
     relatedTools: [],
   },
   {
