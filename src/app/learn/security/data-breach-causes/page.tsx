@@ -167,7 +167,7 @@ export default function Page() {
         個々の手口と対策は本サイトの各記事で扱っています。
       </p>
       <ul>
-        <li><Link href="/learn/security/japan-security-incidents">国内の主要セキュリティインシデント事例（2020–2025）</Link>：共通する侵入経路の整理</li>
+        <li><Link href="/learn/security/japan-security-incidents">国内の主要セキュリティインシデント事例（2020–2026）</Link>：共通する侵入経路の整理</li>
         <li><Link href="/learn/security/infostealer-session-hijacking">インフォスティーラーとセッションCookie窃取</Link>：MFAを回避されるパターン</li>
         <li><Link href="/learn/security/mfa-totp-fido2">MFA・TOTP・FIDO2・Passkey の違い</Link>：フィッシング耐性のある認証の選び方</li>
         <li><Link href="/learn/security/ransomware-2026">ランサムウェア2026の最新動向</Link>：暗号化なし恐喝への変化</li>
@@ -179,7 +179,7 @@ export default function Page() {
         → <Link href="/learn/security/vulnerability-prioritization">脆弱性の優先順位の付け方 - CVSS・EPSS・KEV・SSVC の使い分け</Link>
       </p>
 
-      <h2>委託先型：2026年に国が名指しで注意喚起した領域</h2>
+      <h2>委託先型：統計が示す「性質の違い」</h2>
       <p>
         3つ目が委託先・グループ会社経由の漏洩です。自社のセキュリティをどれだけ固めても、個人データを預けた先が破られれば漏洩します。
       </p>
@@ -265,6 +265,12 @@ export default function Page() {
         <li><strong>チェックシートの回収で終わらせない</strong>。回答は自己申告であり、実態の確認にはならない</li>
         <li><strong>預けるデータを減らす</strong>。委託先に渡す項目を絞れば、破られたときの被害も報告義務の範囲も小さくなる</li>
       </ul>
+      <p>
+        委託先の監督義務（法25条）の中身、再委託の許諾が個人情報保護法とマイナンバー法で変わる点、契約に書くべき条項は、分量があるので別記事にまとめました。
+      </p>
+      <p>
+        → <Link href="/learn/security/outsourcing-data-breach">委託先の情報漏洩 - 監督義務と再委託、「攻撃比率5倍」の実態</Link>
+      </p>
       <p>
         供給網を経由した攻撃の類型そのものは{" "}
         <Link href="/learn/security/supply-chain-attacks">ソフトウェアサプライチェーン攻撃2026</Link>{" "}

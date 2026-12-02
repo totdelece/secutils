@@ -420,6 +420,7 @@ export default function Page() {
         <li><Link href="/learn/security/zero-trust-security">ゼロトラストとは</Link></li>
         <li><Link href="/learn/security/mfa-totp-fido2">MFA / TOTP / FIDO2 の違い</Link></li>
         <li><Link href="/learn/security/data-breach-causes">情報漏洩はなぜ起きるのか</Link>（統計で見た原因の内訳と、保有データを減らす考え方）</li>
+        <li><Link href="/learn/security/outsourcing-data-breach">委託先の情報漏洩</Link>（パターン2の深掘り。監督義務と再委託、攻撃比率の違い）</li>
       </ul>
 
       <h2>実体験：この一覧を書きながら、個人開発でも変えたこと</h2>

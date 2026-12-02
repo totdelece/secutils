@@ -26,6 +26,12 @@ type ArticleSeo = {
 };
 
 const articleSeo: Record<string, ArticleSeo> = {
+  "outsourcing-data-breach": {
+    title:
+      "委託先の情報漏洩 - 監督義務（法25条）と再委託、統計が示す「攻撃比率5倍」の実態",
+    description:
+      "個人情報保護委員会の令和7年度年次報告を集計すると、民間事業者の漏えい等報告13,345件のうち1,292件（9.7%）が委託先で発生しています。注目すべきは原因の違いで、不正アクセス由来の割合は自社4.8%に対し委託先25.4%と約5倍。自治体ではさらに極端で、委託先427件のうち196件（45.9%）が不正アクセスでした。法25条の監督義務3要素（選定・契約・取扱状況の把握）、個人情報保護法とマイナンバー法で結論が変わる再委託の許諾、インシデント時の通知を24時間以内で契約すべき理由、チェックシートの限界までまとめます。",
+  },
   "data-breach-causes": {
     title:
       "情報漏洩の原因と対策 - 年間17,139件の報告統計が示す「攻撃対策だけでは減らない」理由",
@@ -367,6 +373,16 @@ const articleSeo: Record<string, ArticleSeo> = {
 };
 
 export const articles: Article[] = [
+  {
+    slug: "outsourcing-data-breach",
+    category: "security",
+    title: "委託先の情報漏洩 - 監督義務と再委託、「攻撃比率5倍」の実態",
+    description:
+      "漏えい等報告13,345件のうち1,292件（9.7%）は委託先で発生しています。しかも不正アクセス由来の割合は自社4.8%に対し委託先25.4%と約5倍。委託先の漏洩は性質が違います。法25条の監督義務3要素、再委託の許諾が個人情報保護法とマイナンバー法で変わる点、通知を24時間以内で契約すべき理由まで整理します。",
+    date: "2026-12-02",
+    readingMinutes: 18,
+    relatedTools: ["security-headers", "hash-generator"],
+  },
   {
     slug: "data-breach-causes",
     category: "security",
