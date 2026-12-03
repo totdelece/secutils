@@ -348,9 +348,10 @@ const articleSeo: Record<string, ArticleSeo> = {
       "PowerShell・certutil・mshta・rundll32・MSBuildなどWindows標準の正規ツールを悪用するLOLBins／環境寄生型（Living off the Land, LOTL）攻撃を日本語で解説。検出の79%がマルウェアを伴わない実態、MITRE ATT&CK技法との対応、Flax TyphoonやTA505など実際のキャンペーン、複数バイナリのチェイン、BYOVDによるEDR無効化、プロセス系譜・Sysmon・アプリ制御（WDAC/AppLocker）・ASR・PowerShellロギングによる検知と防御を整理します。",
   },
   "device-code-phishing": {
-    title: "デバイスコードフィッシングとは - MFAを回避するEntra ID乗っ取りの手口と対策",
+    title:
+      "デバイスコードフィッシングとは - 手口と、Entra IDで利用実態を棚卸しする手順",
     description:
-      "正規のOAuthデバイスコードフローを悪用してMicrosoft Entra ID／Microsoft 365アカウントを乗っ取るデバイスコードフィッシングを日本語で解説。被害者本人がMFAを完了してしまうためMFAが効かない仕組み、リフレッシュトークンやPrimary Refresh Token（PRT）の悪用、ロシア系Storm-2372の標的型キャンペーン、PhaaS（EvilTokens）による商品化と37倍増の実態、条件付きアクセスでのフロー遮断・サインインログ監視・新規デバイス登録検知・トークン失効による対策を整理します。",
+      "正規のOAuthデバイスコードフローを悪用してMicrosoft Entra ID／Microsoft 365アカウントを乗っ取る手口を解説し、自社の利用実態を確認する手順まで扱います。被害者本人がMFAを完了してしまうためMFAが効かない仕組み、Storm-2372によるデバイス登録とPRT奪取、条件付きアクセスの「認証フロー」条件での遮断とデバイス登録サービスの除外設定。あわせて、Microsoft 管理ポリシー「Block device code flow」がレポート専用で自動作成され放置すると30日以上経過後に自動有効化されること、サインインログの保持が最長30日しかないこと、デバイスコード認証に特化したリスク検知は存在しないことを、公式ドキュメントに基づいて整理します。",
   },
   "supply-chain-attacks": {
     title: "ソフトウェアサプライチェーン攻撃2026 - npm/PyPIの6類型と防御（タイポスクワッティング〜自己増殖ワーム）",
@@ -1072,12 +1073,12 @@ export const articles: Article[] = [
   {
     slug: "device-code-phishing",
     category: "security",
-    title: "デバイスコードフィッシングとは - MFAを回避するEntra ID乗っ取りの手口と対策",
+    title: "デバイスコードフィッシングとは - 手口と、利用実態を棚卸しする手順",
     description:
-      "正規のOAuthデバイスコードフローを悪用してMicrosoft Entra ID／M365アカウントを乗っ取る手口を解説。被害者本人がMFAを完了するためMFAが効かない仕組み、リフレッシュトークン/PRTの悪用、ロシア系Storm-2372の標的型、PhaaS（EvilTokens）による商品化と37倍増、条件付きアクセスでのフロー遮断・ログ監視・デバイス登録検知・トークン失効による対策を日本語で整理します。",
+      "正規のOAuthデバイスコードフローを悪用してEntra ID／M365を乗っ取る手口と、自社の利用実態を確認する手順をまとめます。Microsoft 管理ポリシー「Block device code flow」はレポート専用で自動作成され、放置すると30日以上経過後に自動で有効化されます。サインインログの保持は最長30日しかない点、専用のリスク検知は存在しない点も扱います。",
     date: "2026-05-30",
-    updated: "2026-08-22",
-    readingMinutes: 10,
+    updated: "2026-12-04",
+    readingMinutes: 15,
     relatedTools: [],
   },
   {

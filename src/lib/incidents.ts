@@ -205,6 +205,33 @@ Get-ItemProperty "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run" |
       "新規ダウンロードだけでなくアップデート経由でも感染する。アンインストールしても RAT は残る。指摘後に公開された 12.84 / 12.85 も汚染されていた。",
   },
   {
+    slug: "device-code-phishing",
+    name: "デバイスコードフィッシング",
+    aka: "Storm-2372 / EvilTokens",
+    period: "継続中",
+    surface: "Microsoft Entra ID / Microsoft 365 を使っている組織",
+    affected: ["デバイスコードフローを条件付きアクセスで遮断していないテナント"],
+    exploited: "ongoing",
+    firstCheck:
+      "サインインログを認証プロトコル = Device code で絞り、利用実態を棚卸しする",
+    command: {
+      shell: "bash",
+      code: `# Entra 管理センター → 監視とヘルス → サインイン ログ
+#   フィルター: Authentication Protocol = Device code
+#   正規利用がほぼ無いはずなら、出現すること自体が異常シグナル。
+#
+# ⚠️ 遡れるのは Free 7日 / P1・P2 30日まで。
+# ⚠️ 更新後のセッションは現在の認証プロトコルに出ないことがある。
+#    その場合は Original transfer method を見る。
+#
+# 侵害の疑い: デバイスコード認証から48時間以内の新規デバイス登録
+#   User-Agent に Dsreg/10.0 や DeviceRegistrationClient`,
+    },
+    ioc: false,
+    caveat:
+      "Microsoft 管理ポリシー「Block device code flow」はレポート専用で自動作成され、放置すると導入から30日以上経過後に Microsoft が有効化する（2週間前に通知、Off でオプトアウト可）。正規利用がある環境は通知を見逃すと業務が止まる。またデバイスコード認証に特化したリスク検知は存在しないため、専用アラートが出ていないことを安全の根拠にしない。",
+  },
+  {
     slug: "infostealer-session-hijacking",
     name: "セッションCookie窃取（pass-the-cookie）",
     aka: "Lumma / StealC / REMUS / Storm / Vidar など",
