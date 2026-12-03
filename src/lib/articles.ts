@@ -1016,12 +1016,12 @@ export const articles: Article[] = [
   {
     slug: "clickfix",
     category: "security",
-    title: "ClickFix攻撃とは - 偽CAPTCHAで「自分で感染させる」手口とFileFix亜種・対策",
+    title: "ClickFix攻撃とは - 手口と、感染したかを確認する手順",
     description:
-      "偽CAPTCHA・偽エラーでWin+RやPowerShellにコマンドを貼り付け実行させ、Lumma/StealCなどを自分で感染させるClickFix攻撃を解説。Run無効化を回避するFileFix亜種、700サイト改ざん（CVE-2026-26980）などの実例、利用者教育・GPO・ASR・ログ監視による多層防御を日本語で整理します。",
+      "偽CAPTCHA・偽エラーでWin+RやPowerShellにコマンドを貼り付け実行させる手口を解説し、「やってしまったかも」を確認する手順まで載せます。Win+R版はRunMRUに痕跡が残りますが、2026年10月以降に主流となったWin+X版は残りません。亜種ごとに見るべき場所が違います。",
     date: "2026-05-30",
-    updated: "2026-08-22",
-    readingMinutes: 12,
+    updated: "2026-12-04",
+    readingMinutes: 16,
     relatedTools: [],
   },
   {

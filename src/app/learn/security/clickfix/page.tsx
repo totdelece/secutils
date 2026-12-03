@@ -136,7 +136,7 @@ powershell ... ;  # C:\\会社共有\\レポート.pdf`}</code>
       <h3>エンドポイントの技術的対策</h3>
       <ul>
         <li>
-          <strong>Run ダイアログの無効化</strong>：グループポリシー／Intune で一般ユーザーの Win + R を制限。ただし FileFix（アドレスバー経由）は別途対策が要る点に注意。
+          <strong>Run ダイアログの無効化</strong>：グループポリシー／Intune で一般ユーザーの Win + R を制限。<strong>⚠️ ただし、これだけでは足りなくなりました。</strong>FileFix（エクスプローラーのアドレスバー経由）に加え、<strong>2026年10月以降は Win + X → I でターミナルを直接開かせる亜種</strong>が主流になっています（後述）。Run の無効化は「ひとつの経路を塞ぐ」対策であって、ClickFix 全体への対策ではありません。
         </li>
         <li>
           <strong>アプリケーション制御（WDAC / AppLocker）と ASR ルール</strong>：ブラウザやエクスプローラーから <code>powershell.exe</code> / <code>mshta.exe</code> / <code>nslookup.exe</code> / <code>rundll32.exe</code> が子プロセスとして起動する挙動をブロック・監視する。
@@ -164,6 +164,96 @@ powershell ... ;  # C:\\会社共有\\レポート.pdf`}</code>
           DNS を悪用する亜種に備え、<a href="/learn/network/dns-basics">DNS</a>の問い合わせログを監視し、不審なドメインへの段階配信を検知する。
         </li>
       </ul>
+
+      <h2>「やってしまったかも」を確認する手順</h2>
+      <p>
+        ClickFix は<strong>利用者自身がコマンドを実行する</strong>攻撃なので、他の攻撃と違って<strong>端末に「人が入力した」痕跡が残ります</strong>。心当たりがある場合は、次の順で確認してください。
+      </p>
+      <p>
+        <strong>⚠️ 先に重要な前提</strong>：確認すべき場所は<strong>亜種によって違います</strong>。もっとも有名な <code>RunMRU</code> は <strong>Win + R 版にしか残りません</strong>。2026年10月以降に主流となった Win + X 版では、ここは空のままです。
+      </p>
+
+      <h3>1. Win + R 版：RunMRU（最も決定的）</h3>
+      <p>
+        Windows は、Win + R で入力された内容を<strong>レジストリに履歴として保存</strong>します。貼り付けたコマンドが、Base64 ごとそのまま残ります。
+      </p>
+      <pre><code>{`# PowerShell で確認
+Get-ItemProperty "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\RunMRU" |
+  Format-List
+
+# 最終更新時刻（＝おおよその感染時刻）
+(Get-Item "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\RunMRU").LastWriteTime`}</code></pre>
+      <p>
+        <strong>次のような文字列が含まれていたら、ほぼ確定</strong>です。
+      </p>
+      <ul>
+        <li>コマンド名：<code>powershell</code> / <code>mshta</code> / <code>curl</code> / <code>msiexec</code> / <code>rundll32</code></li>
+        <li>隠蔽オプション：<code>-w h</code>（<code>-WindowStyle Hidden</code> の短縮形）</li>
+        <li>ダウンロード実行：<code>iex</code> / <code>irm</code> / <code>iwr</code> / <code>DownloadString</code> / <code>[char]</code></li>
+        <li><strong>先頭に ✅（緑のチェックマーク絵文字）</strong>が付いている ── 「認証成功」に見せるための演出で、ClickFix の強い指標です</li>
+        <li><strong>キリル文字・アラビア文字・タイ文字</strong>が紛れている ── 検知の正規表現を外すための難読化</li>
+      </ul>
+      <p>
+        <strong>RunMRU の LastWriteTime が、そのまま感染時刻の目安になります。</strong>ログを遡る起点として使ってください。
+      </p>
+      <p>
+        <strong>ただし、空でも安全とは限りません。</strong>コマンドの起動自体が失敗した場合、Windows はレジストリに書き込みません。他の痕跡がある状態で RunMRU が空なら、それは「矛盾」ではなく「そういうもの」と考えてください。
+      </p>
+
+      <h3>2. Win + X 版：RunMRU には残らない</h3>
+      <p>
+        2026年10月以降、攻撃は <strong>Win + X → I でターミナルを直接開かせる</strong>方式に移りました。公開されている分析では、<strong>10月のペイロードの96%が「開いた PowerShell ウィンドウ向け」</strong>に作られていたと報告されています。
+      </p>
+      <p>
+        この方式では <code>powershell -w hidden -c</code> のような前置きが不要になるため、コマンドは <code>IRM ...| IEX</code> のように短くなります。さらに <code>g&quot;h&quot;</code> のように<strong>途中に引用符を挟んで正規表現での検知を外す</strong>手法も確認されています。
+      </p>
+      <p>
+        <strong>この亜種では、次の3か所を見ます。</strong>
+      </p>
+      <pre><code>{`# ① PSReadLine の履歴（最も手軽）
+Get-Content "$env:APPDATA\\Microsoft\\Windows\\PowerShell\\PSReadLine\\ConsoleHost_history.txt" |
+  Select-String -Pattern "irm|iwr|iex|DownloadString|-w h"
+
+# 全ユーザー分を見る場合
+Get-ChildItem "C:\\Users\\*\\AppData\\Roaming\\Microsoft\\Windows\\PowerShell\\PSReadLine\\*_history.txt"`}</code></pre>
+      <pre><code>{`# ② スクリプトブロックログ（有効化されていれば最も確実）
+Get-WinEvent -FilterHashtable @{
+  LogName='Microsoft-Windows-PowerShell/Operational'; Id=4104
+} -MaxEvents 500 |
+  Where-Object { $_.Message -match '(?i)\\b(irm|iwr)[^|]{0,300}\\|\\s*(iex|invoke-expression)' } |
+  Select-Object TimeCreated, Message`}</code></pre>
+      <p>
+        <strong>③ クリップボード（Sysmon Event ID 24）</strong>：導入していれば、これが両方の亜種に効きます。<strong>ブラウザがクリップボードに書き込み、その直後にターミナルが起動する</strong>という並びが見えれば、経路を問わず捉えられます。コマンドをそこに置いたのはブラウザだからです。
+      </p>
+
+      <h3>3. プロセスの親子関係</h3>
+      <p>
+        EDR やプロセス監視があるなら、<strong>起動元（親プロセス）が決定的</strong>です。
+      </p>
+      <ul>
+        <li><strong>Win + R 版</strong>：<code>explorer.exe</code> → <code>powershell.exe</code></li>
+        <li><strong>Win + X 版</strong>：<code>WindowsTerminal.exe</code> → <code>pwsh.exe</code> → <code>powershell.exe</code></li>
+      </ul>
+      <p>
+        <strong>通常の業務で explorer.exe が powershell.exe を直接起動することは、ほぼありません。</strong>この1本だけでも検知ルールとして機能します。
+      </p>
+
+      <h3>4. 該当した場合</h3>
+      <p>
+        ClickFix で実際に配られるのは<strong>インフォスティーラー</strong>が主体です。実行されていた場合、<strong>ブラウザに保存した認証情報とセッションCookieが抜かれた前提</strong>で動いてください。
+      </p>
+      <ol>
+        <li><strong>端末をネットワークから隔離</strong>する</li>
+        <li><strong>クリーンな別端末から</strong>、パスワードの変更と<strong>セッションの失効</strong>を行う（パスワード変更だけでは、有効なセッションCookieを持つ攻撃者を追い出せません → <a href="/learn/security/infostealer-session-hijacking">インフォスティーラーとセッションCookie窃取</a>）</li>
+        <li>多要素認証を<strong>フィッシング耐性のある方式</strong>へ（<a href="/learn/security/mfa-totp-fido2">MFA・TOTP・FIDO2・Passkey の違い</a>）</li>
+        <li>任意コードが実行されているため、<strong>端末の再構築</strong>が確実</li>
+        <li>業務端末で個人データが関わる場合、<strong>不正アクセスは件数に関係なく報告対象</strong>になり得ます（<a href="/learn/security/personal-data-breach-report">報告義務の記事</a>）</li>
+      </ol>
+      <p>
+        対応全体の流れは{" "}
+        <a href="/learn/security/incident-response-guide">セキュリティインシデント対応手順</a>{" "}
+        にまとめています。
+      </p>
 
       <h2>実体験：ClickFixの手口を知って警戒するようになったこと</h2>
       <p>
