@@ -28,6 +28,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${base}/learn/incidents`,
+      lastModified: latestPublished,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
       url: `${base}/about`,
       changeFrequency: "monthly",
       priority: 0.5,

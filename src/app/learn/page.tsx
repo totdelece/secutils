@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { indexedArticleCount } from "@/lib/articles";
 import { LearnBrowser } from "./_components/LearnBrowser";
 
@@ -21,6 +22,16 @@ export default function LearnPage() {
           <h1 className="mx-auto text-[24px] font-bold leading-[1.2] tracking-tight text-fg-primary sm:text-[30px]">
             Security Knowledge Base
           </h1>
+          <p className="mt-5 text-[13.5px] leading-7 text-fg-muted">
+            話題のインシデントについて「自分が該当するか」を確認したい場合は{" "}
+            <Link
+              href="/learn/incidents"
+              className="font-semibold text-accent underline-offset-2 hover:underline"
+            >
+              インシデント確認リファレンス
+            </Link>{" "}
+            に、影響条件と確認コマンドをまとめています。
+          </p>
         </header>
 
         {/* 検索 → カテゴリ → Featured → Latest → All */}
