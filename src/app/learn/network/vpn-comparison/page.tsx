@@ -7,13 +7,20 @@ import { getArticle } from "@/lib/articles";
      - NordVPN     … 総合力の大手・10台・Threat Protection/Double VPN・30日返金
      - ExpressVPN  … 速度/ハード安全性・全RAM TrustedServer・最大14台・30日返金
      - Proton VPN  … 透明性(毎年監査/OSS)・データ無制限の無料プラン・スイス
-     - Glocal VPN  … 日本の動画視聴特化・日本語完結・779円〜・7日無料・1台
+     - Glocal VPN  … 日本の動画視聴特化・日本語完結（料金・無料お試し・台数は未検証）
    ・事実はすべて裏取り済みの各単体レビュー（nordvpn-review / expressvpn-review /
      proton-vpn-review / glocal-vpn-review, 2026-07確認）の記載に合わせる。
      レビューで検証していないこと（Nord/Expressの運営拠点・具体料金、Protonの
      日本サーバー有無など）はこの記事でも書かない。
-   ・Nord/Express の料金は変動するため金額を断定せず公式確認へ寄せる。
-     Proton(公式API定価)/Glocal(公式LP)のみ具体額を記載。
+   ・🔴 2026-12-04 再検証（前回 2026-07 から約5ヶ月）。結果:
+       - Proton: 公式サイトは日本語ページでもUSD表示。VPN Plus 24ヶ月 $3.49/月
+                （最初の24ヶ月 $83.76 を一括請求）・無料プラン $0・30日返金。
+                ※ 旧記載の「624円/月・24ヶ月14,976円」は公式に円建て表示がなく削除。
+                ※ 以前使っていた公式Pricing APIは認証必須(401)になり匿名取得不可。
+       - Glocal: glocalnet.jp が 403 で取得不可。料金・無料お試し・同時接続台数は
+                いずれも裏取りできなかったため、具体値を削除し「公式で確認」に変更。
+   ・Nord/Express の料金は変動するため金額を断定せず公式確認へ寄せる（従来どおり）。
+     裏取りできた数値だけを書き、取れなかったものは書かない。
    ・「必ず視聴できる」等の断定はしない。景表法/ステマ規制・ASP規約対策の注意書きを明記。
    ・Server Component のまま（onClick 等は使わない）。metadata は layout.tsx に委譲。
    ======================================================================= */
@@ -87,12 +94,12 @@ const tldr = [
   {
     no: "03",
     title: "無料で始める・透明性重視なら Proton VPN",
-    body: "データ無制限の無料プランを持つ数少ないVPN。ノーログは毎年の外部監査（5年連続）で検証され、アプリは100%オープンソース。有料プランも月あたり624円〜（24ヶ月一括）と手頃。",
+    body: "データ無制限の無料プランを持つ数少ないVPN。ノーログは毎年の外部監査（5年連続）で検証され、アプリは100%オープンソース。有料のVPN Plusは24ヶ月プランで月あたり$3.49（24ヶ月分$83.76を一括請求）と手頃。",
   },
   {
     no: "04",
     title: "日本の動画視聴だけなら Glocal VPN",
-    body: "海外から日本のVODを観ることに特化した日本製VPN。申し込みからサポートまで日本語で、月779円〜・7日間の無料お試しつき。ただし同時接続は1台で、総合的なセキュリティ用途には不向き。",
+    body: "海外から日本のVODを観ることに特化した日本製VPN。申し込みからサポートまで日本語で完結するのが強み。料金・無料お試し・同時接続台数は公式サイトでご確認ください。",
   },
 ];
 
@@ -107,15 +114,15 @@ type Cmp = {
 
 const comparisonRows: Cmp[] = [
   { label: "主な位置づけ", nord: "総合力の大手", express: "速度・安全性の質を重視する大手", proton: "透明性・無料プランのプライバシー特化", glocal: "日本の動画視聴に特化" },
-  { label: "月額の目安", nord: "長期プランで割安（変動・公式で確認）", express: "長期プランで割安（変動・公式で確認）", proton: "624円〜（24ヶ月一括14,976円）", glocal: "779円〜（12ヶ月一括）" },
-  { label: "無料で試す", nord: "30日間 返金保証", express: "30日間 返金保証", proton: "無料プランあり（データ無制限）＋有料は30日返金", glocal: "7日間 無料お試し", highlight: "proton" },
-  { label: "同時接続", nord: "10台", express: "10〜14台（プラン別）", proton: "10台（無料プランは1台）", glocal: "1台", highlight: "express" },
+  { label: "月額の目安", nord: "長期プランで割安（変動・公式で確認）", express: "長期プランで割安（変動・公式で確認）", proton: "$3.49/月〜（VPN Plus・24ヶ月$83.76）", glocal: "公式で確認" },
+  { label: "無料で試す", nord: "30日間 返金保証", express: "30日間 返金保証", proton: "無料プランあり（データ無制限）＋有料は30日返金", glocal: "公式で確認", highlight: "proton" },
+  { label: "同時接続", nord: "10台", express: "10〜14台（プラン別）", proton: "10台（無料プランは1台）", glocal: "公式で確認", highlight: "express" },
   { label: "サーバー網", nord: "110カ国以上・日本あり", express: "105カ国以上・日本あり", proton: "148か国・2万台以上", glocal: "日本向け中心" },
   { label: "ノーログの裏付け", nord: "独立監査を複数回", express: "KPMGが2025年に検証・全RAMサーバー", proton: "毎年外部監査（5年連続）＋アプリはオープンソース", glocal: "記載なし（動画用途向け）", highlight: "proton" },
   { label: "特徴的な機能", nord: "Threat Protection・Double VPN・Meshnet", express: "TrustedServer・Lightway・ML-KEM", proton: "Secure Core・NetShield・Stealth", glocal: "ボタン1つで日本IPに接続" },
   { label: "日本語対応", nord: "対応あり", express: "対応あり", proton: "サイトは日本語・サポートは英語中心", glocal: "すべて日本語（国内運営）", highlight: "glocal" },
   { label: "日本の動画視聴", nord: "日本サーバー経由で利用（各サービス次第）", express: "日本サーバー経由で利用（各サービス次第）", proton: "有料プランで対応（各サービス次第）", glocal: "公式が幅広い対応を明記", highlight: "glocal" },
-  { label: "返金・お試し", nord: "30日返金保証", express: "30日返金保証", proton: "無料プラン＋30日返金保証", glocal: "7日無料（途中解約は返金なし）" },
+  { label: "返金・お試し", nord: "30日返金保証", express: "30日返金保証", proton: "無料プラン＋30日返金保証", glocal: "公式で確認" },
 ];
 
 const scenarios = [
@@ -157,7 +164,7 @@ const scenarios = [
     pick: "Glocal VPN",
     href: GLOCAL_URL,
     title: "海外から日本の動画を手軽に観たい",
-    body: "「観たいのは日本の動画だけ」「難しい設定は避けたい」「日本語でサポートしてほしい」という人に。1台で十分なら、月779円〜・7日間の無料お試しで最も手軽に始められます。",
+    body: "「観たいのは日本の動画だけ」「難しい設定は避けたい」「日本語でサポートしてほしい」という人に。日本語で完結するぶん、最も手軽に始められます。料金と無料お試しの条件は公式でご確認ください。",
     accent: "text-indigo-700",
     ring: "ring-indigo-200",
     bg: "bg-indigo-50",
@@ -172,7 +179,7 @@ const faqs = [
   },
   {
     q: "無料で使えるVPNはありますか？",
-    a: "この4社では、Proton VPNだけがデータ通信量無制限の無料プランを常設しています（1台のみ・速度は中程度・接続先の国は自動割り当て）。NordVPNとExpressVPNに無料プランはありませんが30日間の返金保証があり、Glocal VPNは7日間の無料お試しがあります。",
+    a: "この4社では、Proton VPNだけがデータ通信量無制限の無料プランを常設しています（1台のみ・速度は中程度・接続先の国は自動割り当て）。NordVPNとExpressVPNに無料プランはありませんが30日間の返金保証があります。Glocal VPNの無料お試しの有無と条件は公式サイトでご確認ください。",
   },
   {
     q: "「無料VPNは危険」と聞きましたが大丈夫ですか？",
@@ -278,7 +285,7 @@ function Hero() {
             { label: "総合力重視", pick: "NordVPN", note: "10台・機能豊富・30日返金", href: NORD_URL, btn: "bg-emerald-600 hover:bg-emerald-700" },
             { label: "速度・安全重視", pick: "ExpressVPN", note: "全RAM・最大14台・30日返金", href: EXPRESS_URL, btn: "bg-sky-600 hover:bg-sky-700" },
             { label: "無料で始める", pick: "Proton VPN", note: "無料プラン・毎年監査・OSS", href: PROTON_URL, btn: "bg-violet-600 hover:bg-violet-700" },
-            { label: "日本の動画特化", pick: "Glocal VPN", note: "日本語・779円〜・7日無料", href: GLOCAL_URL, btn: "bg-indigo-600 hover:bg-indigo-700" },
+            { label: "日本の動画特化", pick: "Glocal VPN", note: "日本語で完結・料金は公式で確認", href: GLOCAL_URL, btn: "bg-indigo-600 hover:bg-indigo-700" },
           ].map((c) => (
             <div key={c.pick} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
               <span className="text-[11px] font-black uppercase tracking-wide text-slate-500">{c.label}</span>
@@ -292,7 +299,7 @@ function Hero() {
         </div>
 
         <p className="mt-3 text-xs leading-5 text-slate-500">
-          ※ 本ページのリンクには広告（A8.net）を含みます。価格・機能・対応状況は記事確認時点の情報です。最新条件は各公式サイトでご確認ください。
+          ※ 本ページのリンクには広告（A8.net）を含みます。掲載内容は<strong>2026年12月4日に各社の公式サイトで確認した情報</strong>です。Proton VPN の料金は<strong>公式サイトが米ドル表示のため USD で記載</strong>しており、日本円での請求額は為替と決済方法で変動します。<strong>料金・キャンペーンは随時変わります。</strong>申し込み前に必ず各公式サイトで最新の条件をご確認ください。公式サイトで確認できなかった項目は、本記事では記載せず「公式で確認」としています。
         </p>
       </div>
     </section>
@@ -476,7 +483,7 @@ function BrandsSection() {
             eyebrow="透明性・無料プラン"
             name="Proton VPN"
             lead="Proton Mailと同じスイスのProton AGが運営するプライバシー特化VPN。データ無制限の無料プランを常設し、ノーログは毎年の外部監査（5年連続）で検証、アプリは100%オープンソースです。"
-            points={["データ通信量無制限の無料プランあり（1台・国は自動割り当て）", "ノーログを毎年外部監査・レポート公開＋オープンソース", "Secure Core多段接続・NetShield広告ブロック（有料）", "有料プランは月あたり624円〜（24ヶ月一括）・30日返金保証"]}
+            points={["データ通信量無制限の無料プランあり（1台・国は自動割り当て）", "ノーログを毎年外部監査・レポート公開＋オープンソース", "Secure Core多段接続・NetShield広告ブロック（有料）", "有料のVPN Plusは月あたり$3.49〜（24ヶ月$83.76）・30日返金保証"]}
             href={PROTON_URL}
             reviewHref="/learn/network/proton-vpn-review"
             banner={protonBanner}
@@ -487,7 +494,7 @@ function BrandsSection() {
             eyebrow="動画視聴特化・日本製"
             name="Glocal VPN"
             lead="海外から日本のVOD視聴に特化した日本製VPN。申し込みからサポートまで日本語で、アプリのボタン1つで日本のIPに接続できます。「日本の動画を観たいだけ」の人に最も手軽な選択肢です。"
-            points={["TVer・ABEMA・Netflix（日本）など幅広い日本のVODに対応", "運営・サポートがすべて日本語で安心", "月779円〜・7日間の無料お試し（同時接続は1台）"]}
+            points={["TVer・ABEMA・Netflix（日本）など幅広い日本のVODに対応", "運営・サポートがすべて日本語で安心", "料金・無料お試し・同時接続台数は公式で確認"]}
             href={GLOCAL_URL}
             reviewHref="/learn/network/glocal-vpn-review"
             banner={glocalBanner}
@@ -513,12 +520,12 @@ function HowToChooseSection() {
             {
               no: "1",
               title: "「試してから決められるか」を確認する",
-              body: "VPNの体感速度は回線・時間帯・接続先で大きく変わるため、スペック表だけでは決められません。無料プラン（Proton）・無料お試し（Glocal 7日）・返金保証（NordVPN/ExpressVPN 30日）を使い、自分の回線で試してから継続を判断しましょう。",
+              body: "VPNの体感速度は回線・時間帯・接続先で大きく変わるため、スペック表だけでは決められません。無料プラン（Proton）や返金保証（NordVPN/ExpressVPN 30日）を使い、自分の回線で試してから継続を判断しましょう。Glocalの無料お試しの有無は公式でご確認ください。",
             },
             {
               no: "2",
               title: "同時接続台数を先に数える",
-              body: "スマホ・PC・タブレット、家族の端末まで守るなら台数が効いてきます。Glocal VPNは1台のみ、NordVPNは10台、Proton VPN有料は10台、ExpressVPNはプランにより最大14台。使う端末を先に数えると選択肢が絞れます。",
+              body: "スマホ・PC・タブレット、家族の端末まで守るなら台数が効いてきます。NordVPNは10台、Proton VPN有料は10台、ExpressVPNはプランにより最大14台（Glocalの台数は公式でご確認ください）。使う端末を先に数えると選択肢が絞れます。",
             },
             {
               no: "3",
