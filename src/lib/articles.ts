@@ -26,6 +26,12 @@ type ArticleSeo = {
 };
 
 const articleSeo: Record<string, ArticleSeo> = {
+  "ovhcloud-cli-supply-chain-2026": {
+    title:
+      "OVHcloud CLI 改ざん事件 - checksums.txt も差し替えられ、ピン留めハッシュが見つけた（2026年10月）",
+    description:
+      "2026年10月19日、ovhcloud-cli v0.11.0〜v0.15.0 のリリースバイナリが94分間だけ差し替えられ、約250件がダウンロードされました。公式の checksums.txt も同時に差し替えられていたため照合は一致してしまいますが、自分のリポジトリにSHA-256をピン留めしていた利用者のCIが不一致を検知しました。同じハッシュ検証が、期待値の置き場所で有効にも無効にもなった事例です。起点は約1年前にインストールされた悪性VS Code拡張（GlassWorm）で、C2の解決にSolana RPCが使われていました。MD5・IP・envchecker フォルダなどのIoCと、失効の優先順序をまとめます。",
+  },
   "litellm-supply-chain-2026": {
     title:
       "LiteLLM 1.107.0 汚染事件の全容 - 攻撃チェーンとIoC、import不要で動く仕組み（2026年10月）",
@@ -398,6 +404,16 @@ const articleSeo: Record<string, ArticleSeo> = {
 };
 
 export const articles: Article[] = [
+  {
+    slug: "ovhcloud-cli-supply-chain-2026",
+    category: "security",
+    title: "OVHcloud CLI 改ざん事件 - 公式チェックサムも差し替えられていた",
+    description:
+      "94分だけ差し替えられたリリースバイナリ。公式の checksums.txt も同時に書き換えられていたので照合は一致します。それでも見つかったのは、ある利用者が自分のCIにSHA-256をピン留めしていたからでした。期待値をどこに置くかで結果が変わります。IoCと失効の優先順序つき。",
+    date: "2026-12-03",
+    readingMinutes: 18,
+    relatedTools: ["sri-hash", "hash-generator"],
+  },
   {
     slug: "litellm-supply-chain-2026",
     category: "security",

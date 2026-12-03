@@ -173,7 +173,7 @@ export default function Page() {
           <tr>
             <td>10月19日</td>
             <td>OVHcloud CLI v0.11.0〜v0.15.0</td>
-            <td>コントリビュータのアカウント乗っ取りで、<strong>公式リリースページの成果物とチェックサムを同時に差し替え</strong>。影響は94分間のインストール分</td>
+            <td>コントリビュータのアカウント乗っ取りで、<strong>公式リリースページの成果物とチェックサムを同時に差し替え</strong>。影響は94分間のインストール分（<Link href="/learn/security/ovhcloud-cli-supply-chain-2026">詳細記事</Link>）</td>
           </tr>
           <tr>
             <td>10月21日</td>
@@ -184,6 +184,12 @@ export default function Page() {
       </table>
       <p>
         10月19日の事例がとくに示唆的です。<strong>チェックサムによる検証は、攻撃者が成果物と検証ファイルの両方を差し替えられる位置にいれば機能しません。</strong>「ハッシュを確認したから安全」も、provenance と同じ構造の推論です。
+      </p>
+      <p>
+        ただし<strong>この事案を見つけたのも、ハッシュ検証でした。</strong>ある利用者が<strong>自分のリポジトリにSHA-256をピン留め</strong>しており、そのCIが不一致で落ちたことが発覚のきっかけです。<strong>配布元の <code>checksums.txt</code> と照合する</strong>のと、<strong>期待値を自分側に持つ</strong>のとでは、同じ作業に見えて結果が正反対になりました。期待値の置き場所が勝負を決めています。
+      </p>
+      <p>
+        → <Link href="/learn/security/ovhcloud-cli-supply-chain-2026">OVHcloud CLI 改ざん事件 - 公式チェックサムも差し替えられていた</Link>
       </p>
       <p>
         11月も続いています。11月10〜12日には複数のリポジトリで<strong>GitHub Actions のワークフローに悪性コードが注入</strong>され、11月16日には npm の <code>@wppconnect-team/wppconnect</code> 2.4.1、11月18日には PyPI の <code>agent-framework</code> にインフォスティーラーが仕込まれました。
