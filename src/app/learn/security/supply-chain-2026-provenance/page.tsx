@@ -178,7 +178,7 @@ export default function Page() {
           <tr>
             <td>10月21日</td>
             <td>LiteLLM 1.107.0（PyPI / Docker Hub）</td>
-            <td>GitHub CLI の<strong>OAuthトークン窃取</strong>により攻撃者リポジトリからビルド。7つのwheelと複数のコンテナイメージが汚染</td>
+            <td>GitHub CLI の<strong>OAuthトークン窃取</strong>により攻撃者リポジトリからビルド。7つのwheelと複数のコンテナイメージが汚染（<Link href="/learn/security/litellm-supply-chain-2026">詳細記事</Link>）</td>
           </tr>
         </tbody>
       </table>

@@ -26,6 +26,12 @@ type ArticleSeo = {
 };
 
 const articleSeo: Record<string, ArticleSeo> = {
+  "litellm-supply-chain-2026": {
+    title:
+      "LiteLLM 1.107.0 汚染事件の全容 - 攻撃チェーンとIoC、import不要で動く仕組み（2026年10月）",
+    description:
+      "2026年10月21日、LiteLLM 1.107.0 が PyPI の7つのwheelと Docker イメージ（latest タグを含む）で汚染されました。根本原因は5月27日に公開リポジトリへコミットされ、削除はされたが失効されなかった管理キーです。マルウェアは cook.pth と sitecustomize.py を使うため import 不要でPython起動時に実行されます。ブラウザ保存パスワード最大3,000件、SSH/GPG鍵、IMDS経由のクラウド認証情報、Claude Code・Cursor・Copilot などAI開発ツールの認証情報を含む16カテゴリを収集し、1時間ごとに外部コードを実行するローダーも仕込まれていました。公式ポストモーテムの分単位タイムライン、完全なSHA-256とIoC、確認手順をまとめます。",
+  },
   "qdir-desktopok-supply-chain": {
     title:
       "Q-Dir・DesktopOK 改ざん事件 - 公式サイトとアップデート経由でPython RAT感染（2026年11月）",
@@ -392,6 +398,16 @@ const articleSeo: Record<string, ArticleSeo> = {
 };
 
 export const articles: Article[] = [
+  {
+    slug: "litellm-supply-chain-2026",
+    category: "security",
+    title: "LiteLLM 1.107.0 汚染事件の全容 - 攻撃チェーンとIoC",
+    description:
+      "公開リポジトリに消し忘れた鍵1本から、組織オーナーのトークン・3人のメンテナ権限・リリースパイプラインが順に落ちました。マルウェアは import 不要でPython起動時に動きます。公式ポストモーテムの分単位タイムライン、完全なIoC、確認手順をまとめます。",
+    date: "2026-12-03",
+    readingMinutes: 21,
+    relatedTools: ["hash-generator", "json-formatter"],
+  },
   {
     slug: "qdir-desktopok-supply-chain",
     category: "security",

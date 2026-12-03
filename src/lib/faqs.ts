@@ -1,6 +1,32 @@
 export type Faq = { q: string; a: string };
 
 export const articleFaqs: Record<string, Faq[]> = {
+  "litellm-supply-chain-2026": [
+    {
+      q: "LiteLLM のどのバージョンが危険ですか？",
+      a: "汚染されたのは 1.107.0 の正式版です。PyPI 上の7つのwheelすべてと、同バージョンの Docker イメージ（ghcr.io/berriai/litellm、litellm-database、litellm-non_root、docker.io/litellm/litellm）が対象で、タグは v1.107.0 のほか latest、main-latest、main-stable も含まれます。公開時間は PyPI が11:39〜13:23 UTC、Docker が11:46〜14:20 UTC（いずれも2026年10月21日）です。リリース候補版の 1.107.0rc1 と 1.107.0rc2 はクリーンです。クリーンな版は 1.106.4 / 1.106.3 / 1.106.2 / 1.106.1 と、バックポートの 1.105.5 / 1.104.7 / 1.103.9 です。",
+    },
+    {
+      q: "インストールしただけで、まだ使っていません。安全ですか？",
+      a: "安全ではありません。このマルウェアは .pth ファイルと sitecustomize.py を使っており、どちらも Python インタプリタの起動時に site モジュールによって自動処理されます。import litellm は不要で、その環境で python コマンドを実行しただけ、あるいは pip list を叩いただけでも動作します。インストールまたはイメージの起動が行われた時点で、実行されたと考えて対応してください。",
+    },
+    {
+      q: "自分の環境がLiteLLMの件で感染しているか、どう確認すればよいですか？",
+      a: "site-packages を確認するのが最も確実です。python -c \"import site; print(site.getsitepackages())\" で場所を調べ、cook.pth、cook.py、そして自分で置いた覚えのない sitecustomize.py がないかを見てください。あわせて /tmp/.pc_once_72129118c59f5636c0bb と /tmp/remote_code_loader.lock の有無、docker images --digests での該当ダイジェストの確認、そして2026年10月21日以降のログで litellm.dev（.ai ではありません）への通信を検索してください。",
+    },
+    {
+      q: "LiteLLM 汚染の根本原因は何だったのですか？",
+      a: "2026年5月27日に、LiteLLM Agent Platform の管理キーが公開リポジトリ LiteLLM-Labs/lite-harness へ opencode.json としてコミットされたことです。3時間後にファイルは削除されましたが、コミット履歴には残り、かつ鍵が失効されませんでした。攻撃者は10月10日にこの鍵で Agent Platform の API にアクセスし、組織オーナーの GitHub CLI OAuth トークンを取得しています。そこから CI ワークフローを追加して他のメンテナのシークレットを外部へ送出させ、最終的にリリースパイプラインを掌握しました。公開リポジトリに秘密情報を入れてしまった場合、削除では対応になりません。まず失効と再発行を行ってください。",
+    },
+    {
+      q: "パッケージを入れ替えれば対応は完了ですか？",
+      a: "完了しません。スティーラーはブラウザ保存パスワード（最大3,000件を復号）、SSH鍵、GPG鍵、クラウド認証情報、IMDS経由のロール認証情報、Kubernetes・Vault・Jenkins の資格情報、AI開発ツールのトークン、LiteLLM プロキシのDBに保管された認証情報など広範囲を収集します。さらに1時間ごとに外部から取得したコードを実行するローダーも仕込まれていたため、環境ごとに追加で何が実行されたか分かりません。該当ホストやコンテナは隔離して作り直し、収集対象になりうる認証情報をすべてローテーションしてください。",
+    },
+    {
+      q: "Docker で latest を使っていました。影響はありますか？",
+      a: "可能性があります。汚染対象には v1.107.0 だけでなく latest、main-latest、main-stable のタグも含まれていました。2026年10月21日の11:46〜14:20 UTC にこれらのタグを pull していた場合は該当します。docker images --digests でダイジェストを確認し、GHCR index の sha256:1bbcb1443bc962e45f5aad53fe3d2c30600e0379715fb6c664cdd3ac126c339e などと照合してください。今後の対策としては、タグではなくダイジェストでイメージを固定することが有効です。",
+    },
+  ],
   "qdir-desktopok-supply-chain": [
     {
       q: "Q-Dir や DesktopOK のどのバージョンが危険ですか？",
