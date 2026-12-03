@@ -332,9 +332,10 @@ const articleSeo: Record<string, ArticleSeo> = {
       "Perplexity CometやChatGPT AtlasなどのAIブラウザ（エージェントブラウザ）を狙う間接プロンプトインジェクションを日本語で解説。Webページに隠した指示でAIを操り、ログイン中のGmailや1Passwordを横断悪用してOTP・認証情報を窃取するBraveのPoC、Zenityのゼロクリック乗っ取り（PleaseFix/CometJacking）、Same-Origin Policy/CORSが無力化される理由、Braveが示す入力分離・出力検証・操作ゲート・モード分離などの対策を整理します。",
   },
   "infostealer-session-hijacking": {
-    title: "インフォスティーラーとセッションCookie窃取 - MFAを回避するpass-the-cookieと対策",
+    title:
+      "インフォスティーラーとセッションCookie窃取 - pass-the-cookieと、盗まれたかを確認する手順",
     description:
-      "インフォスティーラー（情報窃取マルウェア）がMFAを「突破」ではなく「迂回」する仕組みを日本語で解説。Lumma/StealC/RedLineが数十秒で全ブラウザのセッションCookieと保存パスワードを盗み、攻撃者がpass-the-cookie（セッションリプレイ）で本人になりすます流れ、3.9億件規模の被害、ClickFix等の感染経路、Chromeのデバイスバインドセッション認証（DBSC）やFIDO2・短命セッション・条件付きアクセス・異常検知による多層防御を整理します。",
+      "インフォスティーラーがMFAを「突破」ではなく「迂回」する仕組みと、盗まれたかどうかを自分で確認する手順をまとめます。2026年時点では検知の前提が2つ崩れており、地理的に一致するプロキシのせいで impossible travel が出ず、App-Bound Encryption 以降はスティーラーが端末で復号しなくなったため端末側の痕跡も減りました。Microsoft Entra ID の Anomalous token 検知と非対話型サインインの読み方（機密クライアントのIPが当てにならない点を含む）、Googleアカウントでのセッション確認、そして「パスワード変更より先にセッション失効」という順序、DBSC・FIDO2・短命セッションによる防御まで整理します。",
   },
   quishing: {
     title: "Quishing（QRコードフィッシング）とは - 急増する手口と回避テクニック・対策",
@@ -1040,10 +1041,10 @@ export const articles: Article[] = [
     category: "security",
     title: "インフォスティーラーとセッションCookie窃取 - MFAを回避するpass-the-cookie",
     description:
-      "情報窃取マルウェアがMFAを突破ではなく迂回する仕組みを解説。Lumma/StealCが数十秒で全ブラウザのCookieと保存パスワードを盗み、攻撃者がpass-the-cookieで本人になりすます流れ、3.9億件規模の被害、ClickFix等の感染経路、ChromeのDBSC・FIDO2・短命セッション・条件付きアクセス・異常検知による多層防御を日本語で整理します。",
+      "情報窃取マルウェアがMFAを突破ではなく迂回する仕組みと、盗まれたかどうかを確認する手順をまとめます。impossible travel は地理的に一致するプロキシで出なくなり、App-Bound Encryption 以降は端末側の復号痕跡も減りました。Entra ID の Anomalous token と非対話型サインインの読み方、Googleアカウントのセッション確認、そして「パスワード変更より先にセッション失効」という順序まで扱います。",
     date: "2026-05-30",
-    updated: "2026-08-22",
-    readingMinutes: 12,
+    updated: "2026-12-04",
+    readingMinutes: 18,
     relatedTools: ["cookie-parser"],
   },
   {

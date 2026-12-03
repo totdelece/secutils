@@ -205,6 +205,33 @@ Get-ItemProperty "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run" |
       "新規ダウンロードだけでなくアップデート経由でも感染する。アンインストールしても RAT は残る。指摘後に公開された 12.84 / 12.85 も汚染されていた。",
   },
   {
+    slug: "infostealer-session-hijacking",
+    name: "セッションCookie窃取（pass-the-cookie）",
+    aka: "Lumma / StealC / REMUS / Storm / Vidar など",
+    period: "継続中",
+    surface: "ブラウザに認証情報・セッションを保存しているすべての端末",
+    affected: ["バージョンではなく、スティーラーに感染したかで決まる"],
+    exploited: "ongoing",
+    firstCheck:
+      "端末ではなくアカウント側を見る。サインイン中のセッション一覧と、IdP のサインインログ",
+    command: {
+      shell: "bash",
+      code: `# 個人（ブラウザで開く）
+# Google: アカウント → セキュリティ → お使いのデバイス → すべてのデバイスを管理
+#   身に覚えのないセッションはサインアウト。
+#   同じデバイス名が複数あるときは、その名前のセッションを全部切る。
+
+# 組織（Microsoft Entra ID）
+# ID Protection の検知を確認:
+#   - Anomalous token            ... トークン再生の指標
+#   - Unfamiliar sign-in properties ... 非対話型で出たら要精査
+#   - Attacker in the Middle     ... セッション失効が必要になる場合あり`,
+    },
+    ioc: false,
+    caveat:
+      "検知の前提が2つ崩れている。① 地理的に一致するプロキシを使われるため impossible travel が出ない。② App-Bound Encryption 以降、スティーラーは端末で復号せず暗号化データを攻撃者サーバへ送るため、端末側の痕跡が減った。また機密クライアントの非対話型サインインのIPは、実際の送信元ではなく最初にトークンが発行されたときのIPが表示される。対応は「パスワード変更より先にセッション失効」。",
+  },
+  {
     slug: "clickfix",
     name: "ClickFix（偽CAPTCHAによる自己感染）",
     aka: "FileFix / GlitchFix / CrashFix",
