@@ -26,6 +26,12 @@ type ArticleSeo = {
 };
 
 const articleSeo: Record<string, ArticleSeo> = {
+  "rakuten-securities-data-breach-2026": {
+    title:
+      "楽天証券の情報漏えい、原因はSQLインジェクション - WAF迂回とマスキングなしの本番データ（2026年11月）",
+    description:
+      "楽天証券の情報漏えい（個人情報約441万件・ログインID等約1,198万口座）の原因を、2026年12月4日の第3報をもとに技術的に解説します。ステージング環境にあった外部業者提供のAPIへSQLインジェクションで不正なプログラムが埋め込まれ、WAFを経由しないアクセスの遮断設定が漏れており、そこにマスキングしていない本番データが置かれていました。攻撃開始から20日間気づかれなかった時系列、SQLiがコード実行に発展する条件、WAF迂回の仕組み、「1639万件」報道の読み方、利用者の確認手順、エンジニア向けの自己点検コマンドまでまとめます。",
+  },
   "ovhcloud-cli-supply-chain-2026": {
     title:
       "OVHcloud CLI 改ざん事件 - checksums.txt も差し替えられ、ピン留めハッシュが見つけた（2026年10月）",
@@ -387,6 +393,16 @@ const articleSeo: Record<string, ArticleSeo> = {
 };
 
 export const articles: Article[] = [
+  {
+    slug: "rakuten-securities-data-breach-2026",
+    category: "security",
+    title: "楽天証券の情報漏えい - SQLインジェクションとWAF迂回、本番データの3つの不備",
+    description:
+      "入口はステージング環境の外部API。WAFは入っていたのに迂回でき、そこにはマスキングしていない本番の顧客データがありました。第3報の一次情報から、20日間気づかれなかった時系列、SQLiが「プログラムの埋め込み」まで行く条件、利用者とエンジニアの確認手順を解説します。",
+    date: "2026-12-05",
+    readingMinutes: 22,
+    relatedTools: [],
+  },
   {
     slug: "ovhcloud-cli-supply-chain-2026",
     category: "security",

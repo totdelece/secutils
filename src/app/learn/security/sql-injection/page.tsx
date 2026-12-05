@@ -33,6 +33,11 @@ export default function Page() {
         <Link href="/learn/security/japan-security-incidents">国内の主要セキュリティインシデント事例（2020–2026）</Link>{" "}
         にまとめました。
       </p>
+      <p>
+        2026年11月には<strong>楽天証券</strong>で、ステージング環境にあった外部業者提供の API が SQL インジェクションで突かれ、<strong>個人情報約441万件</strong>が持ち出されました。WAF は導入されていたのに迂回経路が塞がれておらず、そこにマスキングしていない本番データが置かれていたという、<strong>SQLi 単体ではなく防御の重なりが崩れた</strong>事例です。詳しくは{" "}
+        <Link href="/learn/security/rakuten-securities-data-breach-2026">楽天証券の情報漏えい - SQLインジェクションとWAF迂回、本番データの3つの不備</Link>{" "}
+        で解説しています。
+      </p>
 
       <h2>原因はたった一つ: 文字列連結でクエリを組み立てる</h2>
       <p>
@@ -189,7 +194,7 @@ SELECT * FROM products ORDER BY \${col}
           <strong>エラーメッセージの本番非表示</strong>: <code>SQLSTATE</code> やカラム名がエラーで漏れると Blind SQLi の手間が大幅に減る
         </li>
         <li>
-          <strong>WAF</strong>: 既知のシグネチャを弾く時間稼ぎ
+          <strong>WAF</strong>: 既知のシグネチャを弾く時間稼ぎ。<strong>オリジン側で WAF 以外からの通信を拒否</strong>しておかないと、迂回されて意味がなくなる（楽天証券の事案はこのパターン）
         </li>
         <li>
           <strong>監査ログ</strong>: 異常なクエリパターン（複数 UNION、長すぎる WHERE 句）の検知
