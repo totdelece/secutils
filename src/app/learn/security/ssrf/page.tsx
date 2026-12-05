@@ -8,7 +8,7 @@ export default function Page() {
     <ArticleLayout article={article}>
       <h2>SSRF とは何か</h2>
       <p>
-        <strong>SSRF（Server-Side Request Forgery）</strong>は、攻撃者が用意した URL をサーバー側に取得させ、本来アクセスできないはずの内部リソースへ接続させる攻撃です。OWASP Top 10 2021 では <strong>A10:2021 - Server-Side Request Forgery</strong> として単独項目に格上げされました（2017年版にはなく、調査で多数報告された結果の格上げ）。
+        <strong>SSRF（Server-Side Request Forgery）</strong>は、攻撃者が用意した URL をサーバー側に取得させ、本来アクセスできないはずの内部リソースへ接続させる攻撃です。OWASP Top 10 2021 では <strong>A10:2021 - Server-Side Request Forgery</strong> として単独項目に格上げされ（2017年版にはなく、調査で多数報告された結果の格上げ）、最新の <strong>2025年版では A01:2025 Broken Access Control に統合</strong>されました。本来アクセスできない場所に、サーバーの権限でアクセスできてしまうという点で、アクセス制御の問題として整理し直された形です。
       </p>
       <p>
         鍵となるのは <strong>「サーバーはクライアントよりも強い権限とネットワーク到達範囲を持つ」</strong>という点です。クラウド環境では特に致命的で、AWS/GCP/Azure のメタデータサービスを経由して認証情報（一時クレデンシャル）を奪われると、そのクラウドアカウント全体が侵害されます。

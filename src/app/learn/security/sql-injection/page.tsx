@@ -12,7 +12,7 @@ export default function Page() {
         <strong>SQL インジェクション（SQLi）</strong>は、Web アプリケーションが受け取った文字列をそのまま SQL クエリに連結することで、攻撃者が任意の SQL を実行できてしまう脆弱性です。1998 年に <em>Phrack Magazine</em> で広く知られて以降、四半世紀経った今でも上位の攻撃カテゴリに残り続けています。
       </p>
       <p>
-        OWASP Top 10 - 2021 では <strong>A03:2021 Injection</strong> として XSS と統合されたカテゴリの中心。情報漏洩・データ改ざん・認証回避・場合によってはサーバー OS への侵入まで、被害の幅広さでは XSS を上回ることもあります。
+        OWASP Top 10:2025 では <strong>A05:2025 Injection</strong> に分類されます（2021年版の A03 から順位は下がりましたが、全カテゴリで最も多くの CVE が紐づくカテゴリです）。OWASP は XSS を「高頻度・低影響」、SQL インジェクションを「低頻度・高影響」と整理しています。情報漏洩・データ改ざん・認証回避・場合によってはサーバー OS への侵入まで、被害の幅広さでは XSS を上回ることもあります。
       </p>
       <p>
         この記事では、<strong>攻撃例3種を実際のクエリで追い</strong>、プレースホルダがなぜ効くのかを<strong>「構文をいつ確定させるか」</strong>という観点から説明します。そのうえで、現場でよく見かける<strong>「対策になっていない対策」</strong>——エスケープ、ブラックリスト、内部APIだから不要——がなぜ破られるのかを具体的に示します。
@@ -227,8 +227,8 @@ SELECT * FROM products ORDER BY \${col}
           </a>
         </li>
         <li>
-          <a href="https://owasp.org/Top10/A03_2021-Injection/" target="_blank" rel="noopener noreferrer">
-            OWASP Top 10 — A03:2021 Injection
+          <a href="https://owasp.org/Top10/2025/A05_2025-Injection/" target="_blank" rel="noopener noreferrer">
+            OWASP Top 10 — A05:2025 Injection
           </a>
         </li>
         <li>
@@ -241,7 +241,7 @@ SELECT * FROM products ORDER BY \${col}
         SQLi の根は「SQL クエリを文字列連結で組み立てる」だけ。<strong>プリペアドステートメント / ORM 経由のクエリビルダ</strong>を徹底すれば原理的に発生しません。本当に難しい部分は「すでに書かれた数千行のレガシーコードに散らばる文字列連結を、すべて洗い出して直す」という<strong>運用面</strong>であって、技術的にはとてもシンプルな話です。
       </p>
       <p>
-        SQLi は <Link href="/learn/security/xss">XSS</Link> と並ぶ Injection 系の代表で、両方とも <Link href="/learn/security/owasp-top-10">OWASP Top 10 の A03</Link> に分類されます。「ユーザー入力を別言語の構文として解釈する場所に出力する時は必ずエスケープ／パラメータ化」という共通原則を意識してみてください。
+        SQLi は <Link href="/learn/security/xss">XSS</Link> と並ぶ Injection 系の代表で、両方とも <Link href="/learn/security/owasp-top-10">OWASP Top 10:2025 の A05</Link> に分類されます。「ユーザー入力を別言語の構文として解釈する場所に出力する時は必ずエスケープ／パラメータ化」という共通原則を意識してみてください。
       </p>
     </ArticleLayout>
   );

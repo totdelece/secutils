@@ -272,7 +272,7 @@ SHA-256("password123") = ef92b778bafe771e89245b89ecbc08a44a4e166c06659911881f383
         新規プロジェクトでは <strong>Argon2id</strong>（or 言語ライブラリの最新推奨）一択でOK。本サイトの <Link href="/tools/bcrypt">Bcrypt Hasher</Link> でコストファクターを変えながら計算時間を体感したり、<Link href="/tools/hash-generator">Hash Generator</Link> で SHA-256 と比較して「速さの違い」を実機で確認すると、なぜパスワード専用ハッシュが必要なのか直感的に掴めます。
       </p>
       <p>
-        パスワード保存は <Link href="/learn/security/owasp-top-10">OWASP Top 10 の A02（Cryptographic Failures）</Link> に分類される重要分野。ユーザー側の対策としての「強いパスワード作成」は <Link href="/learn/security/password-strength">パスワード強度はどう決まるか</Link> で、認証強化の観点では <Link href="/learn/security/mfa-totp-fido2">多要素認証</Link> も合わせて読んでみてください。
+        パスワード保存は <Link href="/learn/security/owasp-top-10">OWASP Top 10:2025 の A04（Cryptographic Failures）</Link> に分類される重要分野。ユーザー側の対策としての「強いパスワード作成」は <Link href="/learn/security/password-strength">パスワード強度はどう決まるか</Link> で、認証強化の観点では <Link href="/learn/security/mfa-totp-fido2">多要素認証</Link> も合わせて読んでみてください。
       </p>
     </ArticleLayout>
   );

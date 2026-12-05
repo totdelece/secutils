@@ -11,7 +11,7 @@ export default function Page() {
         <strong>XSS（Cross-Site Scripting）</strong>は、攻撃者が用意した JavaScript を被害者のブラウザ上で実行させる脆弱性です。被害者から見ると正規サイト内で動いているスクリプトに見えるため、Cookie の窃取、フォーム改ざん、なりすまし操作などあらゆる悪用に繋がります。
       </p>
       <p>
-        OWASP Top 10 では <strong>A03:2021 Injection</strong> の中に分類される、Web アプリ脆弱性の最古参にして最頻出。「ユーザー入力をそのまま HTML に出力した」が根本原因のすべてです。
+        OWASP Top 10:2025 では <strong>A05:2025 Injection</strong>（2021年版では A03）の中に分類される、Web アプリ脆弱性の最古参にして最頻出。「ユーザー入力をそのまま HTML に出力した」が根本原因のすべてです。
       </p>
 
       <h2>3つの種類</h2>
