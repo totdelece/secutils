@@ -206,10 +206,6 @@ const faqs = [
 ];
 
 const related = [
-  { href: "/learn/network/xserver-review", title: "エックスサーバー レビュー — 王道の定番", eyebrow: "Review" },
-  { href: "/learn/network/shin-rental-server-review", title: "シンレンタルサーバー レビュー — 新世代のコスパ", eyebrow: "Review" },
-  { href: "/learn/network/conoha-wing-review", title: "ConoHa WING レビュー — 高速WordPress", eyebrow: "Review" },
-  { href: "/learn/network/xserver-vps-review", title: "XServer VPS レビュー — root権限の自由", eyebrow: "Review" },
   { href: "/learn/network/xserver-vs-conoha-wing", title: "エックスサーバー vs ConoHa WING 比較", eyebrow: "Compare" },
   { href: "/learn/network/xserver-vps-guide", title: "XServer VPSとは？初心者向けの始め方", eyebrow: "Guide" },
 ];
@@ -425,7 +421,7 @@ function BrandCard({
   lead: string;
   points: string[];
   href: string;
-  reviewHref: string;
+  reviewHref?: string;
   banner: BannerAd;
   btn: string;
   ring: string;
@@ -448,9 +444,11 @@ function BrandCard({
               ))}
             </ul>
             <CtaButton href={href} className={btn}>公式サイトで最新料金を確認</CtaButton>
-            <Link href={reviewHref} className="text-center text-xs font-bold text-slate-500 underline-offset-2 hover:text-slate-800 hover:underline">
-              → {name} の詳しいレビューを読む
-            </Link>
+            {reviewHref && (
+              <Link href={reviewHref} className="text-center text-xs font-bold text-slate-500 underline-offset-2 hover:text-slate-800 hover:underline">
+                → {name} の詳しいレビューを読む
+              </Link>
+            )}
           </div>
         </div>
       </div>
@@ -473,7 +471,6 @@ function BrandsSection() {
             lead="迷ったらまず候補になる定番レンタルサーバー。利用者が多く情報も豊富で、初心者がつまずいたときに解決策を見つけやすいのが実は大きな強みです。"
             points={["月額990円〜（スタンダード・36ヶ月契約時・税込）・初期費用0円", "NVMe SSD 500〜700GB・Xアクセラレータで高速", "自動バックアップ全プラン無料・独自ドメイン永年無料（条件あり）", "10日間の無料お試しつき"]}
             href={XSERVER_URL}
-            reviewHref="/learn/network/xserver-review"
             banner={xserverBanner}
             btn="bg-blue-600 hover:bg-blue-700"
             ring="ring-blue-100"
@@ -484,7 +481,6 @@ function BrandsSection() {
             lead="エックスサーバー株式会社が手がける「新世代版」。定番の運営基盤はそのままに、月額はより安く、ベーシックプランからNVMe SSD 700GBと大容量です。"
             points={["月額1,078円〜（ベーシック・税込）", "全プラン NVMe SSD・700GB〜1,200GBの大容量", "独自ドメイン永年無料（.com/.net など）・電話/メールサポート", "無料お試しの有無は公式で確認"]}
             href={SHIN_URL}
-            reviewHref="/learn/network/shin-rental-server-review"
             banner={shinBanner}
             btn="bg-emerald-600 hover:bg-emerald-700"
             ring="ring-emerald-100"
@@ -495,7 +491,6 @@ function BrandsSection() {
             lead="GMOインターネットグループが運営。LiteSpeed×WEXAL®による高速化と「かんたんセットアップ」で、WordPressブログを最短で快適に始めたい人に人気です。"
             points={["WINGパック36ヶ月で月額968円〜（33%OFF・税込）／通常料金は最大1,452円", "LiteSpeed＋WEXAL®の高速化・転送量無制限", "独自ドメインが全プラン2つ永年無料・自動バックアップ無料", "無料お試しの有無は公式で確認"]}
             href={CONOHA_URL}
-            reviewHref="/learn/network/conoha-wing-review"
             banner={conohaBanner}
             btn="bg-violet-600 hover:bg-violet-700"
             ring="ring-violet-100"
@@ -506,7 +501,6 @@ function BrandsSection() {
             lead="共有サーバーでは物足りない人向けの仮想専用サーバー。AMD EPYC×NVMe SSDの性能を月額1,265円〜（2GB・36ヶ月契約時・税込）で使え、テンプレートでMinecraftサーバーやDocker環境を手軽に構築できます。"
             points={["月額1,265円〜（2GB・36ヶ月契約時・税込）・初期費用0円", "AMD EPYC×NVMe SSD・root権限で自由にカスタマイズ", "Minecraft・Docker・WordPress等のテンプレート", "無料で試せる仕組みの有無は公式で確認"]}
             href={VPS_URL}
-            reviewHref="/learn/network/xserver-vps-review"
             banner={vpsBanner}
             btn="bg-orange-600 hover:bg-orange-700"
             ring="ring-orange-100"

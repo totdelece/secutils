@@ -276,26 +276,6 @@ const articleSeo: Record<string, ArticleSeo> = {
     description:
       "お名前.comとXServerドメインを料金・TLD数・WHOIS代行・サーバー連携の観点で比較。XServerを使うなら一元管理が強み、XServer以外なら豊富なTLDと低コストのお名前.comが有利。用途別の選び方を解説します。",
   },
-  "conoha-wing-review": {
-    title: "ConoHa WINGの評判は？料金・速度・スペックを徹底検証【2026年】",
-    description:
-      "GMO運営の高速レンタルサーバー「ConoHa WING」をレビュー。LiteSpeed×WEXAL®の速度、通常月額1,451円〜（長期契約＋キャンペーンで659円〜の例）、初期費用0円・独自ドメイン2つ永年無料・自動バックアップ無料・転送量無制限を公式情報から整理します。",
-  },
-  "xserver-review": {
-    title: "エックスサーバーの評判は？料金・速度・スペックを徹底検証【2026年】",
-    description:
-      "国内シェアNo.1の定番レンタルサーバー「エックスサーバー」をレビュー。NVMe SSD×Xアクセラレータの速度、通常月額990円〜（割引キャンペーン時は実質693円〜）、初期費用0円・10日間の無料お試し・独自ドメイン永年無料（最大2個）を公式情報から整理します。",
-  },
-  "shin-rental-server-review": {
-    title: "シンレンタルサーバーの評判は？料金・速度・スペックを徹底検証【2026年】",
-    description:
-      "エックスサーバーが運営する新世代レンタルサーバー「シンレンタルサーバー」を解説。NVMe SSDの高速性、月額1,078円〜（割引キャンペーンで862円〜の例）の料金、独自ドメイン永年無料、10日間の無料お試しといった特徴を、公式スペックをもとに整理します。",
-  },
-  "xserver-vps-review": {
-    title: "XServer VPSの評判は？料金・スペック・使い道を徹底検証【2026年】",
-    description:
-      "エックスサーバーの仮想専用サーバー XServer VPS をレビュー。AMD EPYC×NVMe SSDの性能、月額990円〜の料金、初期費用0円、Minecraft/Docker等のテンプレート、root権限での自由な用途を公式情報から整理します。",
-  },
   clickjacking: {
     title: "クリックジャッキング詳解 - 透明iframe攻撃とX-Frame-Options/CSP対策",
     description:
@@ -916,53 +896,6 @@ export const articles: Article[] = [
     affiliate: true,
   },
   {
-    slug: "conoha-wing-review",
-    category: "network",
-    title: "ConoHa WINGの評判は？料金・速度・スペックを徹底検証",
-    description:
-      "GMO運営の高速レンタルサーバーの料金・スペック・特徴をまとめたレビュー。LiteSpeed×WEXAL®・通常月額1,451円〜（長期契約＋キャンペーンで659円〜の例）・独自ドメイン2つ永年無料・自動バックアップ無料を公式情報から整理します。",
-    date: "2026-06-23",
-    updated: "2026-07-13",
-    readingMinutes: 8,
-    relatedTools: [],
-    affiliate: true,
-  },
-  {
-    slug: "xserver-review",
-    category: "network",
-    title: "エックスサーバーの評判は？料金・速度・スペックを徹底検証",
-    description:
-      "国内シェアNo.1の定番レンタルサーバーの料金・スペック・特徴をまとめたレビュー。NVMe SSD×Xアクセラレータ・通常月額990円〜（割引時 実質693円〜）・独自ドメイン永年無料（最大2個）・10日間の無料お試しを公式情報から整理します。",
-    date: "2026-06-23",
-    readingMinutes: 8,
-    relatedTools: [],
-    affiliate: true,
-  },
-  {
-    slug: "shin-rental-server-review",
-    category: "network",
-    title: "シンレンタルサーバーの評判は？料金・速度・スペックを徹底検証",
-    description:
-      "エックスサーバー運営の新世代レンタルサーバーの料金・スペック・特徴をまとめたレビュー。NVMe SSD・月額1,078円〜（割引時862円〜の例）・独自ドメイン永年無料・10日間の無料お試しを公式情報から整理します。",
-    date: "2026-06-19",
-    updated: "2026-07-13",
-    readingMinutes: 8,
-    relatedTools: [],
-    affiliate: true,
-  },
-  {
-    slug: "xserver-vps-review",
-    category: "network",
-    title: "XServer VPSの評判は？料金・スペック・使い道を徹底検証",
-    description:
-      "エックスサーバーの仮想専用サーバー XServer VPS のレビュー。AMD EPYC×NVMe SSDの性能、月額990円〜の料金、初期費用0円、Minecraft/Docker等のテンプレート、root権限での用途を公式情報から整理します。",
-    date: "2026-06-20",
-    updated: "2026-06-24",
-    readingMinutes: 8,
-    relatedTools: [],
-    affiliate: true,
-  },
-  {
     slug: "clickjacking",
     category: "security",
     title: "クリックジャッキング詳解 - 透明iframeとX-Frame-Options/CSPで防ぐ",
@@ -1216,17 +1149,6 @@ export const articles: Article[] = [
     affiliate: true,
   },
   {
-    slug: "glocal-vpn-review",
-    category: "network",
-    title: "Glocal VPNの評判は？海外から日本の動画が見れないを解決【2026年】",
-    description:
-      "海外から日本の動画配信サービスが観られない…を解消する、動画視聴に特化した日本製VPN「Glocal VPN」をレビュー。TVer・ABEMA・Netflix（日本）などの対応VOD、月779円〜のシンプル料金、7日間の無料お試し、同時接続1台といった特徴・注意点を公式情報から整理します。",
-    date: "2026-07-08",
-    readingMinutes: 9,
-    relatedTools: [],
-    affiliate: true,
-  },
-  {
     slug: "overseas-japan-streaming-vpn",
     category: "network",
     title: "海外から日本の動画を観るVPN比較 - Glocal VPN・NordVPN・ExpressVPNどれ？",
@@ -1256,17 +1178,6 @@ export const articles: Article[] = [
       "主要VPN4社（NordVPN・ExpressVPN・Proton VPN・Glocal VPN）を料金・同時接続・ノーログ監査・無料で試せるかで徹底比較。総合力・安全性の質・無料と透明性・日本の動画視聴という4つの強みから、用途別にあなたに合う1本を解説します。",
     date: "2026-07-13",
     readingMinutes: 12,
-    relatedTools: [],
-    affiliate: true,
-  },
-  {
-    slug: "proton-vpn-review",
-    category: "network",
-    title: "Proton VPNの評判は？データ無制限の無料プランと安全性を徹底検証【2026年】",
-    description:
-      "スイス発のプライバシー特化VPN「Proton VPN」をレビュー。データ通信量無制限で使える無料プラン、Securitumによる毎年のノーログ監査、100%オープンソースのアプリ、Secure Core多段接続、10台同時接続、30日間返金保証など、機能・料金・注意点を公式情報から整理します。",
-    date: "2026-07-13",
-    readingMinutes: 10,
     relatedTools: [],
     affiliate: true,
   },
@@ -1348,10 +1259,6 @@ export const noindexArticleSlugs = new Set<string>([
   // レンタルサーバー・VPS（rental-server-comparison を残す）
   "xserver-vs-conoha-wing",
   "shin-vs-xserver",
-  "xserver-review",
-  "conoha-wing-review",
-  "shin-rental-server-review",
-  "xserver-vps-review",
   "xserver-vps-guide",
   // ドメイン
   "xserver-domain-guide",
@@ -1361,8 +1268,6 @@ export const noindexArticleSlugs = new Set<string>([
   "nordvpn-vs-expressvpn",
   "nordvpn-review",
   "expressvpn-review",
-  "proton-vpn-review",
-  "glocal-vpn-review",
   "overseas-japan-streaming-vpn",
   // ウイルス対策（norton-vs-virusbuster を残す）
   "norton-360-review",

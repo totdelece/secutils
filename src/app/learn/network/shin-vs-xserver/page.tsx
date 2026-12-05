@@ -724,8 +724,7 @@ function References() {
 
 function RelatedLinks() {
   const links = [
-    { href: "/learn/network/xserver-review", title: "エックスサーバー 単体レビュー", eyebrow: "Review" },
-    { href: "/learn/network/shin-rental-server-review", title: "シン・レンタルサーバー 単体レビュー", eyebrow: "Review" },
+    { href: "/learn/network/xserver-vs-conoha-wing", title: "エックスサーバー vs ConoHa WING 比較", eyebrow: "Compare" },
     { href: "/learn/network/rental-server-comparison", title: "レンタルサーバー4サービス比較", eyebrow: "Comparison" },
   ];
   return (

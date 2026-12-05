@@ -9,7 +9,7 @@ import { getArticle } from "@/lib/articles";
      - Proton VPN  … 透明性(毎年監査/OSS)・データ無制限の無料プラン・スイス
      - Glocal VPN  … 日本の動画視聴特化・日本語完結（料金・無料お試し・台数は未検証）
    ・事実はすべて裏取り済みの各単体レビュー（nordvpn-review / expressvpn-review /
-     proton-vpn-review / glocal-vpn-review, 2026-07確認）の記載に合わせる。
+     proton-vpn-review / glocal-vpn-review, 2026-07確認。後者2本は2026-12に本記事へ統合し削除）の記載に合わせる。
      レビューで検証していないこと（Nord/Expressの運営拠点・具体料金、Protonの
      日本サーバー有無など）はこの記事でも書かない。
    ・🔴 2026-12-04 再検証（前回 2026-07 から約5ヶ月）。結果:
@@ -198,8 +198,6 @@ const faqs = [
 const related = [
   { href: "/learn/network/nordvpn-review", title: "NordVPN レビュー — 世界最大級の総合VPN", eyebrow: "Review" },
   { href: "/learn/network/expressvpn-review", title: "ExpressVPN レビュー — 安全性で選ぶVPN", eyebrow: "Review" },
-  { href: "/learn/network/proton-vpn-review", title: "Proton VPN レビュー — 無料プランと透明性", eyebrow: "Review" },
-  { href: "/learn/network/glocal-vpn-review", title: "Glocal VPN レビュー — 海外から日本の動画を観る", eyebrow: "Review" },
   { href: "/learn/network/nordvpn-vs-expressvpn", title: "NordVPN vs ExpressVPN 比較", eyebrow: "Compare" },
   { href: "/learn/network/overseas-japan-streaming-vpn", title: "海外から日本の動画を観るVPN比較", eyebrow: "Compare" },
 ];
@@ -415,7 +413,7 @@ function BrandCard({
   lead: string;
   points: string[];
   href: string;
-  reviewHref: string;
+  reviewHref?: string;
   banner: BannerAd;
   btn: string;
   ring: string;
@@ -438,9 +436,11 @@ function BrandCard({
               ))}
             </ul>
             <CtaButton href={href} className={btn}>公式サイトで最新料金を確認</CtaButton>
-            <Link href={reviewHref} className="text-center text-xs font-bold text-slate-500 underline-offset-2 hover:text-slate-800 hover:underline">
-              → {name} の詳しいレビューを読む
-            </Link>
+            {reviewHref && (
+              <Link href={reviewHref} className="text-center text-xs font-bold text-slate-500 underline-offset-2 hover:text-slate-800 hover:underline">
+                → {name} の詳しいレビューを読む
+              </Link>
+            )}
           </div>
         </div>
       </div>
@@ -485,7 +485,6 @@ function BrandsSection() {
             lead="Proton Mailと同じスイスのProton AGが運営するプライバシー特化VPN。データ無制限の無料プランを常設し、ノーログは毎年の外部監査（5年連続）で検証、アプリは100%オープンソースです。"
             points={["データ通信量無制限の無料プランあり（1台・国は自動割り当て）", "ノーログを毎年外部監査・レポート公開＋オープンソース", "Secure Core多段接続・NetShield広告ブロック（有料）", "有料のVPN Plusは月あたり$3.49〜（24ヶ月$83.76）・30日返金保証"]}
             href={PROTON_URL}
-            reviewHref="/learn/network/proton-vpn-review"
             banner={protonBanner}
             btn="bg-violet-600 hover:bg-violet-700"
             ring="ring-violet-100"
@@ -496,7 +495,6 @@ function BrandsSection() {
             lead="海外から日本のVOD視聴に特化した日本製VPN。申し込みからサポートまで日本語で、アプリのボタン1つで日本のIPに接続できます。「日本の動画を観たいだけ」の人に最も手軽な選択肢です。"
             points={["TVer・ABEMA・Netflix（日本）など幅広い日本のVODに対応", "運営・サポートがすべて日本語で安心", "料金・無料お試し・同時接続台数は公式で確認"]}
             href={GLOCAL_URL}
-            reviewHref="/learn/network/glocal-vpn-review"
             banner={glocalBanner}
             btn="bg-indigo-600 hover:bg-indigo-700"
             ring="ring-indigo-100"

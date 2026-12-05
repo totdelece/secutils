@@ -7,7 +7,7 @@ import { getArticle } from "@/lib/articles";
      - Glocal VPN … 動画視聴特化・日本製・日本語・ボタン1つ・7日無料（同時接続1台）
      - NordVPN     … 総合大手・10台・30日返金・日本サーバーあり
      - ExpressVPN  … 速度/ハード安全性・全RAMサーバー・30日返金
-   ・事実は各公式および裏取り済みの既存記事（glocal-vpn-review / nordvpn-review /
+   ・事実は各公式および裏取り済みの既存記事（glocal-vpn-review〔2026-12削除〕 / nordvpn-review /
      expressvpn-review, 2026-07確認）から。料金は変動するため断定せず公式確認へ寄せる。
    ・「必ず視聴できる」等の断定はしない（各VODの利用規約・仕様変更に依存）。景表法/
      ステマ規制・ASP規約対策として注意書きを明記。
@@ -152,7 +152,6 @@ const faqs = [
 ];
 
 const related = [
-  { href: "/learn/network/glocal-vpn-review", title: "Glocal VPN レビュー — 海外から日本の動画を観る", eyebrow: "Review" },
   { href: "/learn/network/nordvpn-review", title: "NordVPN レビュー — 世界最大級の総合VPN", eyebrow: "Review" },
   { href: "/learn/network/expressvpn-review", title: "ExpressVPN レビュー — 安全性で選ぶVPN", eyebrow: "Review" },
   { href: "/learn/network/nordvpn-vs-expressvpn", title: "NordVPN vs ExpressVPN 比較", eyebrow: "Compare" },
@@ -366,7 +365,7 @@ function BrandCard({
   lead: string;
   points: string[];
   href: string;
-  reviewHref: string;
+  reviewHref?: string;
   banner: BannerAd;
   btn: string;
   ring: string;
@@ -389,9 +388,11 @@ function BrandCard({
               ))}
             </ul>
             <CtaButton href={href} className={btn}>公式サイトで最新料金を確認</CtaButton>
-            <Link href={reviewHref} className="text-center text-xs font-bold text-slate-500 underline-offset-2 hover:text-slate-800 hover:underline">
-              → {name} の詳しいレビューを読む
-            </Link>
+            {reviewHref && (
+              <Link href={reviewHref} className="text-center text-xs font-bold text-slate-500 underline-offset-2 hover:text-slate-800 hover:underline">
+                → {name} の詳しいレビューを読む
+              </Link>
+            )}
           </div>
         </div>
       </div>
@@ -414,7 +415,6 @@ function BrandsSection() {
             lead="海外から日本のVOD視聴に特化した日本製VPN。申し込みからサポートまで日本語で、アプリのボタン1つで日本のIPに接続できます。「日本の動画を観たいだけ」の人に最も手軽な選択肢です。"
             points={["TVer・ABEMA・Netflix（日本）など幅広い日本のVODに対応", "運営・サポートがすべて日本語で安心", "月779円〜・7日間の無料お試し（同時接続は1台）"]}
             href={GLOCAL_URL}
-            reviewHref="/learn/network/glocal-vpn-review"
             banner={glocalBanner}
             btn="bg-indigo-600 hover:bg-indigo-700"
             ring="ring-indigo-100"

@@ -178,6 +178,24 @@ const hubRedirects = [
   permanent: true,
 }));
 
+// 2026-12: アフィリエイトのレビュー記事6本を比較記事へ統合して削除。
+// 理由は維持コスト。各記事が十数件の価格を抱え、料金は月単位で変わるのに
+// noindex のため検索流入がなく、実際に144〜178日放置されて誤った金額が残っていた。
+// A8 の各プログラムへの導線は統合先の比較記事が同じ a8mat をすでに持っているため、
+// 直リンクで来た読者も広告主ページへ到達できる。
+const reviewConsolidationRedirects = [
+  { slug: "xserver-review", to: "rental-server-comparison" },
+  { slug: "shin-rental-server-review", to: "rental-server-comparison" },
+  { slug: "conoha-wing-review", to: "rental-server-comparison" },
+  { slug: "xserver-vps-review", to: "rental-server-comparison" },
+  { slug: "proton-vpn-review", to: "vpn-comparison" },
+  { slug: "glocal-vpn-review", to: "vpn-comparison" },
+].map(({ slug, to }) => ({
+  source: `/learn/network/${slug}`,
+  destination: `/learn/network/${to}`,
+  permanent: true,
+}));
+
 const nextConfig: NextConfig = {
   async headers() {
     return [
@@ -197,6 +215,7 @@ const nextConfig: NextConfig = {
       },
       ...consolidatedRedirects,
       ...hubRedirects,
+      ...reviewConsolidationRedirects,
     ];
   },
 };
