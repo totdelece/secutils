@@ -185,7 +185,7 @@ const articleSeo: Record<string, ArticleSeo> = {
   "secure-randomness": {
     title: "安全な乱数の基本 - CSPRNG・Math.random・modulo bias の違い",
     description:
-      "暗号学的に安全な乱数、CSPRNG、Math.randomの危険性、modulo bias、rejection samplingを開発者向けに解説します。",
+      "暗号学的に安全な乱数（CSPRNG）とMath.randomの違い、Debian OpenSSLやAndroidのBitcoinウォレットなど実際の事故を解説します。62文字から1文字選ぶ処理を1,000万回実測し、byte % 62で先頭8文字が約25%多く出る偏りと、rejection samplingで偏りが消える様子、偏りが強さに与える本当の影響まで数字で示します。",
   },
   "cidr-notation": {
     title: "CIDR記法の読み方 - /24・サブネットマスク・ホスト数の計算",
@@ -667,8 +667,8 @@ export const articles: Article[] = [
     description:
       "CSPRNG と Math.random の違い、modulo bias、rejection sampling を実装者視点で説明します。",
     date: "2026-05-08",
-    updated: "2026-08-22",
-    readingMinutes: 7,
+    updated: "2026-12-12",
+    readingMinutes: 10,
     relatedTools: ["password-generator", "uuid-generator"],
   },
   {
