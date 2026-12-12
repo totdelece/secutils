@@ -342,7 +342,7 @@ const articleSeo: Record<string, ArticleSeo> = {
   "sc-exam-guide": {
     title: "情報処理安全確保支援士 勉強方法・合格率・おすすめ参考書【独学対策】",
     description:
-      "情報処理安全確保支援士（登録セキスペ）の勉強方法を独学で合格した観点から解説。合格率約20%の難易度、午前I・午前II・午後の試験形式、スケジュールの立て方、おすすめ参考書・学習サイト、午後の記述対策まで実務目線でまとめます。",
+      "情報処理安全確保支援士（登録セキスペ）の勉強方法を独学向けに解説。合格率約20%の難易度、午前I・午前II・午後の試験形式、スケジュールの立て方、おすすめ参考書・学習サイト、午後の記述対策まで実務目線でまとめます。",
   },
   "cissp-guide": {
     title:
@@ -997,7 +997,7 @@ export const articles: Article[] = [
     description:
       "情報処理安全確保支援士・CISSP・CompTIA Security+・CEH・OSCP・AWS Security Specialtyなど主要セキュリティ資格を難易度・費用・実務経験要件・キャリアへの影響で比較します。",
     date: "2026-06-01",
-    updated: "2026-08-22",
+    updated: "2026-12-12",
     readingMinutes: 14,
     relatedTools: [],
   },
@@ -1008,7 +1008,7 @@ export const articles: Article[] = [
     description:
       "情報処理安全確保支援士（登録セキスペ）の難易度・合格率・試験形式・独学スケジュール・おすすめ参考書・午後対策を実務目線で解説します。",
     date: "2026-06-01",
-    updated: "2026-08-22",
+    updated: "2026-12-12",
     readingMinutes: 15,
     relatedTools: [],
   },
@@ -1019,7 +1019,7 @@ export const articles: Article[] = [
     description:
       "CISSPの難易度、必要な実務経験、勉強時間、支援士との比較を解説します。日本語試験は「250問・6時間の線形形式」という情報が広く残っていますが、現在は全言語がCAT（100〜150問・3時間）に統一されています。2027年4月15日からの新試験要綱と、ドメイン比率の変更もまとめました。",
     date: "2026-06-01",
-    updated: "2026-12-04",
+    updated: "2026-12-12",
     readingMinutes: 17,
     relatedTools: [],
   },
