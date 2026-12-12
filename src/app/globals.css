@@ -1010,7 +1010,7 @@ body::after {
   letter-spacing: 0.03em;
 }
 
-.reading-prose > h2 {
+.reading-prose h2 {
   counter-increment: reading-section;
   margin-top: 4rem;
   margin-bottom: 1.25rem;
@@ -1024,7 +1024,7 @@ body::after {
   font-feature-settings: "palt";
   scroll-margin-top: 96px;
 }
-.reading-prose > h2::before {
+.reading-prose h2::before {
   content: counter(reading-section) ".";
   display: inline-block;
   min-width: 1.6em;
@@ -1317,3 +1317,68 @@ body::after {
 .reading-link-list span { display: block; color: var(--fg-muted); font-size: 0.875rem; line-height: 1.7; }
 .reading-footer a.reading-back { text-decoration: none; font-weight: 600; }
 .reading-table code { white-space: nowrap; overflow-wrap: normal; }
+
+/* --- 従来の書き方の記事本文（素の table / pre / blockquote）にも同じ見た目を当てる --- */
+.reading-prose table:not(.reading-table) {
+  width: 100%;
+  margin: 1.5rem 0 1.75rem;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+}
+.reading-prose table:not(.reading-table) th,
+.reading-prose table:not(.reading-table) td {
+  padding: 0.7rem 0.85rem;
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: left;
+  vertical-align: top;
+}
+.reading-prose table:not(.reading-table) thead th {
+  border-bottom: 2px solid var(--border-strong);
+  color: var(--fg-primary);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+.reading-prose table code { white-space: nowrap; overflow-wrap: normal; }
+@media (max-width: 640px) {
+  /* 列の多い表は横にスクロールさせ、1文字ずつ折り返されるのを防ぐ */
+  .reading-prose table:not(.reading-table--stack) { display: block; overflow-x: auto; }
+  .reading-prose table:not(.reading-table--stack) th,
+  .reading-prose table:not(.reading-table--stack) td { min-width: 7.5em; }
+}
+
+.reading-prose > pre {
+  margin: 1.5rem 0 1.75rem;
+  padding: 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--reading-code-bg);
+  color: var(--reading-code-fg);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.7;
+  letter-spacing: 0;
+}
+.reading-prose pre code {
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.reading-prose blockquote {
+  margin: 2rem 0;
+  padding: 1.1rem 1.35rem 0.2rem;
+  border-left: 3px solid var(--fg-subtle);
+  border-radius: 8px;
+  background: var(--bg-sunken);
+  font-size: 0.96875rem;
+  line-height: 1.85;
+}
+:root.dark .reading-prose blockquote { background: var(--bg-elevated); }
+.reading-prose blockquote p { margin-bottom: 0.9em; }
+/* 本文が見出しから始まる記事は、ヘッダー下の線と二重にならないようにする */
+.reading-prose > h2:first-child { margin-top: 2rem; padding-top: 0; border-top: 0; }

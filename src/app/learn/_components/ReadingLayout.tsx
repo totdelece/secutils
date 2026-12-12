@@ -10,10 +10,10 @@ import { tools } from "@/lib/tools";
 import { ArticleTocDesktop, ArticleTocMobile } from "./ArticleToc";
 
 /* ------------------------------------------------------------------ *
- * 読み物として組み直した記事レイアウト（試験導入中）。
- * 従来の ArticleLayout と違い、装飾（グロー・英語ラベル・サイドパネル）を外し、
+ * 記事ページのレイアウト。装飾（グロー・英語ラベル・サイドパネル）を外し、
  * 本文の読みやすさを優先する。スタイルは globals.css の `.reading-*`。
- * いまは XSS 記事だけが使う。OK が出たら他の記事へ展開する。
+ * 全記事が ArticleLayout 経由でこれを使う。書き直した記事は直接使い、
+ * lede（導入文）・related（関連記事）と本文用の部品を指定する。
  * ------------------------------------------------------------------ */
 
 const categoryLabelJa: Record<ArticleCategory, string> = {
@@ -28,8 +28,8 @@ export function ReadingLayout({
   children,
 }: {
   article: Article;
-  /** タイトル直下の導入文（この記事が誰の何に答えるか） */
-  lede: React.ReactNode;
+  /** タイトル直下の導入文（この記事が誰の何に答えるか）。未指定なら記事の説明文を使う */
+  lede?: React.ReactNode;
   /** 「あわせて読みたい」に出す記事の slug（読む順に並べる）。未指定なら自動で選ぶ */
   related?: string[];
   children: React.ReactNode;
@@ -76,7 +76,7 @@ export function ReadingLayout({
 
           <header className="reading-header">
             <h1>{article.title}</h1>
-            <div className="reading-lede">{lede}</div>
+            <div className="reading-lede">{lede ?? <p>{article.description}</p>}</div>
             <p className="reading-meta">
               <span>
                 文・
@@ -93,6 +93,15 @@ export function ReadingLayout({
               <span>約{article.readingMinutes}分で読めます</span>
             </p>
           </header>
+
+          {article.affiliate && (
+            <aside role="note" aria-label="広告表記" className="reading-note">
+              <p className="reading-aside-label">広告表記</p>
+              <p>
+                この記事には広告リンクが含まれます。リンク経由で申し込みがあった場合、当サイトに紹介料が支払われることがあります。比較内容は編集判断に基づき、価格やキャンペーンは記事執筆時点の情報です。
+              </p>
+            </aside>
+          )}
 
           <article className="reading-prose">{children}</article>
 
