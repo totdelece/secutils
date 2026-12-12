@@ -353,7 +353,7 @@ const articleSeo: Record<string, ArticleSeo> = {
   "zero-trust-security": {
     title: "ゼロトラストとは？わかりやすく解説 - 従来型セキュリティとの違い・導入製品・実践手順",
     description:
-      "「信頼しない、常に確認する（Never Trust, Always Verify）」を原則とするゼロトラストセキュリティを初心者向けにわかりやすく解説。なぜ境界型防御では不十分なのか、NIST SP 800-207の7原則、SASEとの違い、Zscaler・Microsoft Entra ID・Google BeyondCorpなど代表的な製品・サービス、日本企業の導入ステップを整理します。",
+      "「信頼しない、常に確認する（Never Trust, Always Verify）」を原則とするゼロトラストセキュリティを初心者向けにわかりやすく解説。なぜ境界型防御では不十分なのか、NIST SP 800-207の7原則、SASEとの違い、Zscaler・Microsoft Entra ID・Chrome Enterprise Premiumなど代表的な製品、導入ステップを整理します。手元のWindows PCで、ネットワークの種類で切り替わるファイアウォールや全インターフェースで待ち受けるサービスなど「境界型」の名残を実測した結果も載せています。",
   },
   "incident-response-guide": {
     title: "セキュリティインシデント対応手順 - 初動から報告書作成まで【CSIRTフロー・テンプレート】",
@@ -1030,8 +1030,8 @@ export const articles: Article[] = [
     description:
       "Never Trust, Always Verify を原則とするゼロトラストセキュリティを初心者向けに解説。従来型との違い、NIST SP 800-207、代表製品、導入ステップをまとめます。",
     date: "2026-06-01",
-    updated: "2026-08-22",
-    readingMinutes: 13,
+    updated: "2026-12-12",
+    readingMinutes: 15,
     relatedTools: [],
   },
   {
