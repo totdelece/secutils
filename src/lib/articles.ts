@@ -245,7 +245,7 @@ const articleSeo: Record<string, ArticleSeo> = {
   "ipv4-vs-ipv6": {
     title: "IPv4 と IPv6 の違い - アドレス表記・NAT・SLAAC・NDPを比較",
     description:
-      "IPv4とIPv6の違いを、アドレス長、表記、NAT、SLAAC、NDP、デュアルスタック、移行方式からわかりやすく解説します。",
+      "IPv4とIPv6の違いを、アドレス長・表記・NAT・SLAAC・NDP・デュアルスタックから解説します。Google・GitHub・Yahoo! JAPAN・Vercelなど主要サイトのAAAAレコードの有無と、IPv6が有効でもリンクローカルしかなくインターネットにはIPv4で出ていたPCの実測も載せています。",
   },
   "firewall-basics": {
     title: "ファイアウォールの基本 - ステートフル・WAF・セキュリティグループ",
@@ -799,8 +799,8 @@ export const articles: Article[] = [
     description:
       "アドレス長、表記、SLAAC、NDP、デュアルスタック、NAT不要という設計思想を解説します。",
     date: "2026-05-03",
-    updated: "2026-08-22",
-    readingMinutes: 7,
+    updated: "2026-12-12",
+    readingMinutes: 10,
     relatedTools: ["cidr-calculator"],
   },
   {

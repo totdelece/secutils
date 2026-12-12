@@ -73,6 +73,10 @@ export default function Page() {
         また、自分が普段使っているネットワークでも IPv6 が使われている可能性があることを意識するようになりました。以前は IP アドレスというと <code>192.168.x.x</code> のような IPv4 しかイメージしていませんでしたが、ネットワーク設定を確認すると IPv6 アドレスが実際に存在しており、「普段意識していないだけで IPv6 は身近に使われているんだな」と感じました。
       </p>
 
+      <p>
+        ※ 補足すると、OS の設定画面で見える IPv6 アドレスが <code>fe80::</code> で始まる場合、それは同じネットワーク内だけで使う<strong>リンクローカルアドレス</strong>です。IPv6 が有効なインターフェースには必ず付くもので、インターネットに IPv6 でつながっていることを意味するわけではありません（下の実測を参照）。
+      </p>
+
       <h2>IPv6 のアドレス種類</h2>
       <table>
         <thead>
@@ -124,7 +128,7 @@ export default function Page() {
 
       <h3>② SLAAC による自動構成</h3>
       <p>
-        IPv6 では <strong>SLAAC（Stateless Address Autoconfiguration）</strong>という仕組みで、DHCP サーバーがなくても自動的にアドレス取得できます。ルーターが流すプレフィックス + 自分の MAC アドレスから生成する仕組みです。
+        IPv6 では <strong>SLAAC（Stateless Address Autoconfiguration）</strong>という仕組みで、DHCP サーバーがなくても自動的にアドレス取得できます。ルーターが流すプレフィックス（ネットワーク部の上位64ビット）に、端末が自分で決めた下位64ビットを組み合わせます。昔は下位64ビットを MAC アドレスから作っていましたが（EUI-64）、それでは端末がどのネットワークに移っても同じ値になり追跡に使えてしまうため、今の主要な OS はランダムな値を使います（RFC 8981 の一時アドレス、RFC 7217 の安定した不透明な識別子）。後述の実測でも、Windows 11 の既定はランダム化が有効でした。
       </p>
       <p>
         家庭で IPv6 が使えるルーターを買うと、設定なしで全機器に IPv6 アドレスが振られているのはこのためです。
@@ -143,6 +147,71 @@ export default function Page() {
       <h3>⑤ ARP が NDP に</h3>
       <p>
         IPv6 では ARP の代わりに <strong>NDP（Neighbor Discovery Protocol）</strong>が使われます。仕組みは似ていますが、ICMPv6 上で動き、プレフィックス通知や近隣到達性検出など機能が増えています。
+      </p>
+
+      <h2>実測: 主要サイトと手元の環境は IPv6 に対応しているか</h2>
+      <p>
+        「IPv6 は身近に使われている」はどこまで本当か、2026年12月12日に実際に確かめました。まず、各サイトが IPv6 のアドレス（AAAA レコード）を DNS に登録しているかを Google Public DNS で調べた結果です。
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>サイト</th>
+            <th>AAAA レコード（IPv6）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>www.google.com</td>
+            <td>あり（<code>2001:4860:…</code> を8個）</td>
+          </tr>
+          <tr>
+            <td>www.cloudflare.com</td>
+            <td>あり（<code>2606:4700::…</code> を2個）</td>
+          </tr>
+          <tr>
+            <td>github.com</td>
+            <td><strong>なし</strong></td>
+          </tr>
+          <tr>
+            <td>www.yahoo.co.jp</td>
+            <td><strong>なし</strong></td>
+          </tr>
+          <tr>
+            <td>vercel.com</td>
+            <td><strong>なし</strong></td>
+          </tr>
+          <tr>
+            <td>secutils.jp（このサイト）</td>
+            <td><strong>なし</strong></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Google と Cloudflare は IPv6 で到達できますが、GitHub、Yahoo! JAPAN、そしてこのサイトとホスティング先の Vercel は、IPv4 のアドレスしか登録していませんでした。日常的に使う大手サービスでも、IPv6 だけの環境からは直接届かないサイトがまだ多いということです。<strong>サーバー側が IPv4 だけで足りてしまう</strong>ことが、移行が進まない理由の一番の実例です。
+      </p>
+      <p>
+        次に、この記事を書いている Windows 11 の PC 側を確かめました。
+      </p>
+      <pre><code>{`> curl -6 https://www.google.com/
+（接続できず。curl の終了コード 6 = 名前解決できない）
+
+> curl -4 https://www.google.com/
+200
+
+> Get-NetIPAddress -AddressFamily IPv6 （種類ごとに集計。アドレス自体は伏せています）
+  リンクローカル（fe80::〜）  … 複数
+  ループバック（::1）          … 1個
+  グローバルアドレス           … なし
+
+> Get-NetIPv6Protocol
+UseTemporaryAddresses : Enabled
+RandomizeIdentifiers  : Enabled`}</code></pre>
+      <p>
+        PC には IPv6 のアドレスが「ある」ものの、すべてリンクローカル（<code>fe80::</code>）とループバックで、インターネット用のグローバルアドレスはありませんでした。そのため IPv6 では Google にも届かず、すべての通信は IPv4 で行われています。Google の AAAA レコードは DNS に存在するのに curl が「名前解決できない」と終了したのは、グローバルな IPv6 アドレスを持たない端末では、OS が名前解決の結果から IPv6 の宛先を外して返すためです（使えない宛先に接続を試みて待たされないようにする仕組み）。回線と契約によっては、このように <strong>IPv6 が有効でもインターネットには IPv6 で出ていない</strong>環境は珍しくありません。自分の環境が IPv6 でインターネットにつながっているかは、OS の設定画面ではなく <code>curl -6</code> などで実際に外へ接続して確かめるのが確実です。
+      </p>
+      <p>
+        なお <code>RandomizeIdentifiers : Enabled</code> は、前述の SLAAC で下位64ビットを MAC アドレスからではなくランダムに作る設定で、Windows 11 では既定で有効でした。
       </p>
 
       <h2>移行が進まない理由</h2>
@@ -178,7 +247,7 @@ export default function Page() {
       <h2>セキュリティ視点</h2>
       <ul>
         <li>
-          <strong>IPv6 はスキャンされにくい</strong>: アドレス空間が広すぎて全数スキャンが現実的でない（IPv4 なら数時間で全 4G 個スキャン可能）
+          <strong>IPv6 はスキャンされにくい</strong>: アドレス空間が広すぎて全数スキャンが現実的でない（IPv4 の約43億個は、2013年に発表された ZMap なら1台のマシンから45分かからずに全数スキャンできる）
         </li>
         <li>
           <strong>逆に「直接アクセス可能」になる</strong>: NAT で隠れていた機器が剥き出しになる。明示的なファイアウォールが必須
