@@ -175,7 +175,7 @@ const articleSeo: Record<string, ArticleSeo> = {
   "oauth-oidc": {
     title: "OAuth 2.0 と OpenID Connect 入門 - 認可・認証・PKCE の違い",
     description:
-      "OAuth 2.0とOpenID Connectの違い、Authorization Code Flow、PKCE、id_token、access_tokenの役割を実装者向けに解説します。",
+      "OAuth 2.0とOpenID Connectの違い、Authorization Code Flow + PKCE、id_tokenとaccess_tokenの役割を実装者向けに解説します。RFC 9700（2025年）に基づくフローの扱いと、GoogleとMicrosoftのディスカバリー文書・JWKSを実際に取得して分かった実装上の注意点（非推奨フローの残存、issuerのテンプレート、鍵のローテーション）も載せています。",
   },
   "http-security-headers": {
     title: "HTTPセキュリティヘッダー詳解 - CSP・HSTS・X-Frame-Options の設定",
@@ -645,8 +645,8 @@ export const articles: Article[] = [
     description:
       "認可と認証の違い、Authorization Code + PKCE、id_token と access_token の役割を説明します。",
     date: "2026-05-08",
-    updated: "2026-08-22",
-    readingMinutes: 9,
+    updated: "2026-12-12",
+    readingMinutes: 12,
     relatedTools: ["jwt-decoder"],
   },
   {

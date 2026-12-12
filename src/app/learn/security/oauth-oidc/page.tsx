@@ -147,19 +147,19 @@ export default function Page() {
         <li>認可サーバ側で <code>SHA256(code_verifier) == code_challenge</code> を検証</li>
       </ol>
       <p>
-        これで「認可コードを傍受しても、code_verifier を知らない攻撃者はトークンに交換できない」状態になります。<strong>2025年現在は SPA/モバイルだけでなく、すべての OAuth クライアントで PKCE 必須</strong>というのが OAuth 2.1 の方針です。
+        これで「認可コードを傍受しても、code_verifier を知らない攻撃者はトークンに交換できない」状態になります。現行の OAuth のセキュリティ指針である <strong>RFC 9700（2025年1月）</strong>は、client_secret を持てない公開クライアント（SPA・モバイル）に PKCE を<strong>必須（MUST）</strong>とし、サーバーサイドの機密クライアントにも推奨しています。方式は <code>S256</code> を使います（<code>plain</code> は code_verifier をそのまま送るので、傍受されると意味がありません）。さらに、策定中の <strong>OAuth 2.1</strong>（2026年9月時点でまだドラフト第16版で、RFC にはなっていません）は、すべてのクライアントで PKCE を必須にする方針です。
       </p>
 
       <h2>使ってはいけないフロー</h2>
 
-      <h3>Implicit Flow（廃止）</h3>
+      <h3>Implicit Flow（使うべきでない）</h3>
       <p>
-        SPA向けに「ブラウザに直接アクセストークンを返す」シンプル版でしたが、URL fragment にトークンが出る、リフレッシュトークン取れない、リプレイ攻撃に弱い等の問題で<strong>廃止</strong>されました。代わりに Authorization Code + PKCE を使います。
+        SPA向けに「ブラウザに直接アクセストークンを返す」シンプル版でしたが、URL fragment にトークンが出る、リフレッシュトークン取れない、リプレイ攻撃に弱い等の問題があり、RFC 9700 で<strong>使うべきでない（SHOULD NOT）</strong>とされ、OAuth 2.1 のドラフトからは削除されています。代わりに Authorization Code + PKCE を使います。なお、仕様上は非推奨でも、互換性のために提供側がまだ受け付けていることはあります（後述の実測を参照）。「使えるから使ってよい」わけではありません。
       </p>
 
-      <h3>Resource Owner Password Credentials Flow（廃止予定）</h3>
+      <h3>Resource Owner Password Credentials Flow（使ってはならない）</h3>
       <p>
-        ユーザーのID・パスワードをアプリが直接受け取って認可サーバに送る方式。<strong>パスワードを渡さない</strong>という OAuth 本来の目的に反する。レガシー対応以外で使ってはいけません。
+        ユーザーのID・パスワードをアプリが直接受け取って認可サーバに送る方式。<strong>パスワードを渡さない</strong>という OAuth 本来の目的に反する。RFC 9700 は<strong>使ってはならない（MUST NOT）</strong>としています。
       </p>
 
       <h2>OpenID Connect（OIDC）: OAuth に「あなたは誰」を加える</h2>
@@ -261,6 +261,67 @@ Authorization: Bearer ya29.A0ARrdaM...
         ID トークンを軽量に保ちつつ、必要に応じて詳細を取得する設計です。
       </p>
 
+      <h2>実測: Google と Microsoft のディスカバリー文書を読む</h2>
+      <p>
+        OIDC に対応した認可サーバーは、自分の設定を <code>/.well-known/openid-configuration</code> という決まった URL で公開しています（ディスカバリー文書）。ライブラリはここを読んでエンドポイントや署名方式を自動設定するので、実装する前に一度自分の目で読んでおくと、何が検証されているのかが分かります。2026年12月12日に、Google と Microsoft の文書を実際に取得しました（主要な項目の抜粋）。
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>項目</th>
+            <th>Google</th>
+            <th>Microsoft（common）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>issuer</code></td>
+            <td><code>https://accounts.google.com</code></td>
+            <td><code>{"https://login.microsoftonline.com/{tenantid}/v2.0"}</code></td>
+          </tr>
+          <tr>
+            <td><code>code_challenge_methods_supported</code>（PKCE）</td>
+            <td><code>plain</code>, <code>S256</code></td>
+            <td>（項目なし）</td>
+          </tr>
+          <tr>
+            <td><code>response_types_supported</code></td>
+            <td><code>code</code> のほか <code>token</code>・<code>id_token</code> など8種類</td>
+            <td><code>code</code>, <code>id_token</code>, <code>code id_token</code>, <code>id_token token</code></td>
+          </tr>
+          <tr>
+            <td><code>id_token_signing_alg_values_supported</code></td>
+            <td><code>RS256</code></td>
+            <td><code>RS256</code></td>
+          </tr>
+          <tr>
+            <td><code>token_endpoint_auth_methods_supported</code></td>
+            <td><code>client_secret_post</code>, <code>client_secret_basic</code></td>
+            <td>左の2つ＋ <code>private_key_jwt</code>, <code>self_signed_tls_client_auth</code></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        ここから、実装で気をつけるべき点が4つ読み取れます。
+      </p>
+      <ul>
+        <li>
+          <strong>非推奨のフローもまだ受け付けている</strong>: Google は Implicit Flow 用の <code>token</code> や、PKCE の <code>plain</code> も対応一覧に載せています。提供側は古いアプリとの互換性のために残しているだけで、新しく作るなら <code>code</code> と <code>S256</code> を選びます
+        </li>
+        <li>
+          <strong>ディスカバリー文書がすべてを語るわけではない</strong>: Microsoft の文書には PKCE の項目自体がありませんが、Microsoft の認可サーバーは PKCE に対応しており、SPA では必須です。項目がないことを「非対応」と判断せず、公式ドキュメントで確認します
+        </li>
+        <li>
+          <strong>署名方式は固定して検証する</strong>: どちらも ID トークンの署名は <code>RS256</code> だけです。トークンのヘッダーに書かれた <code>alg</code> をそのまま信じず、<code>RS256</code> 以外（特に <code>none</code>）は拒否するようにライブラリを設定します（詳しくは <Link href="/learn/security/jwt-security-issues">JWT のセキュリティ問題</Link>）
+        </li>
+        <li>
+          <strong>issuer がテンプレートになっている場合がある</strong>: Microsoft の <code>common</code> エンドポイントの issuer は <code>{"{tenantid}"}</code> という置き換え前の文字列です。複数の組織のアカウントを受け付けるアプリでは、ID トークンの <code>tid</code> を当てはめて issuer を検証する必要があり、ここを文字列の単純比較で済ませると、検証が常に失敗するか、逆に検証を省いてしまう原因になります
+        </li>
+      </ul>
+      <p>
+        署名の検証に使う公開鍵の一覧（JWKS、<code>jwks_uri</code> の先）も取得しました。Google は RSA 2048 ビットの鍵を<strong>2つ</strong>公開しており、応答には <code>Cache-Control: max-age=24868</code>（約7時間）が付いていました。鍵が2つあるのは、新しい鍵へ切り替える途中でも、古い鍵で署名されたトークンを検証できるようにするためです。実装では、JWKS をこのキャッシュ時間に従って保持し、トークンの <code>kid</code> に一致する鍵が手元にないときだけ取り直す、という動きにします。鍵をソースコードに貼り付けて固定すると、Google が鍵を切り替えた日にログインが一斉に失敗します。
+      </p>
+
       <h2>セキュリティで必ず守ること</h2>
 
       <h3>1. state パラメータで CSRF 対策</h3>
@@ -295,7 +356,7 @@ Authorization: Bearer ya29.A0ARrdaM...
 
       <h3>5. PKCE を使う</h3>
       <p>
-        2025年以降、SPA/モバイルだけでなくサーバサイドでも PKCE は必須化の流れ。最初から有効化しておきましょう。
+        公開クライアントでは RFC 9700 で必須、機密クライアントでも推奨で、OAuth 2.1 では全クライアント必須の方針です。サーバーサイドでも最初から <code>S256</code> で有効化しておきましょう。
       </p>
 
       <h2>実装は自前で書かない</h2>
