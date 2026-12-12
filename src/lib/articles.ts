@@ -225,7 +225,7 @@ const articleSeo: Record<string, ArticleSeo> = {
   "icmp-ping-traceroute": {
     title: "ICMP・ping・traceroute の基本 - 疎通確認と経路調査の読み方",
     description:
-      "ICMP、ping、tracerouteの仕組み、TTL、パケットロス、遅延、経路調査の読み方をネットワーク調査の入口として解説します。",
+      "ICMP、ping、tracerouteの仕組みと結果の読み方を、実際のpingとtracertの出力で解説します。* * *の意味、pingのTTLとtracerouteで経路の長さが食い違う理由（行きと帰りの経路の違い）、DFフラグ付きpingで経路のMTU（1492バイト）を測る実験と、ICMPを全部遮断するとPMTUブラックホールになる理由まで扱います。",
   },
   "mac-arp": {
     title: "MACアドレスとARPの仕組み - L2通信・ARP Request・ARP spoofing",
@@ -753,10 +753,10 @@ export const articles: Article[] = [
     category: "network",
     title: "ICMP / ping / traceroute の基本",
     description:
-      "疎通確認、TTL、経路調査、パケットロスの読み方など、ネットワーク調査の入口を説明します。",
+      "実際のpingとtracertの出力で、TTL・経路・パケットロスの読み方と、pingで経路のMTUを測る方法を説明します。",
     date: "2026-05-02",
-    updated: "2026-08-22",
-    readingMinutes: 7,
+    updated: "2026-12-12",
+    readingMinutes: 10,
     relatedTools: [],
   },
   {
