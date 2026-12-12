@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "プライバシーポリシー",
   description:
-    "secutils のプライバシーポリシー。ツール入力データはサーバーに送信されません。アクセス解析・Cookie・広告（Google AdSense）・アフィリエイト（A8.net）の取扱いを明示します。",
+    "secutils のプライバシーポリシー。ツール入力データはサーバーに送信されません。アクセス解析・Cookie・広告（Google AdSense）の取扱いを明示します。",
   alternates: { canonical: "/privacy" },
 };
 
@@ -21,7 +21,7 @@ export default function PrivacyPage() {
         プライバシーポリシー
       </h1>
       <p className="text-xs text-black/50 dark:text-white/50 mb-8">
-        最終更新: 2026-09-12
+        最終更新: 2026-12-12
       </p>
 
       <section className="space-y-6 text-sm leading-relaxed">
@@ -97,7 +97,7 @@ export default function PrivacyPage() {
           5. Cookie
         </h2>
         <p>
-          本サイト自身は Cookie を発行していません。ただし、第6項の Google AdSense と第7項の A8.net は、それぞれ広告の配信や成果の計測のために Cookie を使用することがあります。Cookie はブラウザの設定で無効にしたり削除したりできます。
+          本サイト自身は Cookie を発行していません。ただし、第6項の Google AdSense は広告の配信のために Cookie を使用することがあります。Cookie はブラウザの設定で無効にしたり削除したりできます。
         </p>
 
         <h2 className="text-xl font-bold tracking-tight mt-8 mb-3">
@@ -168,44 +168,21 @@ export default function PrivacyPage() {
         </p>
 
         <h2 className="text-xl font-bold tracking-tight mt-8 mb-3">
-          7. アフィリエイトプログラム（A8.net）
-        </h2>
-        <p>
-          本サイトは、アフィリエイトサービス <strong>A8.net</strong>{" "}
-          のプログラムに参加しており、一部の記事に広告リンクを掲載しています。広告リンクを含む記事には、記事の冒頭にその旨を表示しています。
-        </p>
-        <p>
-          広告リンクをクリックすると、成果を計測するために A8.net のサーバーから固有の ID を含む Cookie が発行され、お使いのブラウザに保存されます。また、広告を含むページでは、表示回数を計測するために A8.net の計測用画像を読み込みます。
-        </p>
-        <p>
-          詳細は{" "}
-          <a
-            href="https://support.a8.net/a8/as/faq/2008/08/post_6.html"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline hover:text-emerald-600 dark:hover:text-emerald-400"
-          >
-            A8.net ヘルプ「クッキー（Cookie）とは？」
-          </a>{" "}
-          をご参照ください。
-        </p>
-
-        <h2 className="text-xl font-bold tracking-tight mt-8 mb-3">
-          8. 外部リンク
+          7. 外部リンク
         </h2>
         <p>
           本サイトは外部サイトへのリンクを含むことがあります。リンク先のプライバシーポリシーについては各サイトの規定をご確認ください。
         </p>
 
         <h2 className="text-xl font-bold tracking-tight mt-8 mb-3">
-          9. ポリシーの改定
+          8. ポリシーの改定
         </h2>
         <p>
           本ポリシーは予告なく改定することがあります。改定後の内容は本ページに掲載した時点で効力を生じます。重要な変更があった場合は、トップページ等で告知します。
         </p>
 
         <h2 className="text-xl font-bold tracking-tight mt-8 mb-3">
-          10. お問い合わせ
+          9. お問い合わせ
         </h2>
         <p>
           本ポリシーに関するご質問は{" "}

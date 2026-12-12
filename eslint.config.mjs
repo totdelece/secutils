@@ -25,6 +25,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // 非公開にしたページの保管場所（gitignore 済み・ビルド対象外）
+    "unpublished/**",
   ]),
 ]);
 

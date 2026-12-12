@@ -162,9 +162,6 @@ export default function AboutPage() {
           免責事項
         </h2>
         <p>{disclaimerText}</p>
-        <p className="text-black/60 dark:text-white/60">
-          一部の記事には広告・アフィリエイトリンクを含みます。該当記事には広告を含む旨を明記しています。
-        </p>
       </section>
     </div>
   );

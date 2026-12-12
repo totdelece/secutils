@@ -30,12 +30,6 @@ const adsenseImgHosts = [
   "https://*.gstatic.com",
 ].join(" ");
 
-// A8.net アフィリエイト用（バナー画像・計測ピクセル両方）
-const a8ImgHosts = [
-  "https://*.a8.net",
-  "https://*.a8.com",
-].join(" ");
-
 const adsenseFrameHosts = [
   "https://googleads.g.doubleclick.net",
   "https://tpc.googlesyndication.com",
@@ -56,7 +50,7 @@ const cspDirectives = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com ${adsenseScriptHosts}${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: blob: ${adsenseImgHosts} ${a8ImgHosts}`,
+  `img-src 'self' data: blob: ${adsenseImgHosts}`,
   "font-src 'self' data:",
   `connect-src 'self' https://vitals.vercel-insights.com ${adsenseConnectHosts}`,
   `frame-src 'self' ${adsenseFrameHosts}`,
@@ -178,23 +172,8 @@ const hubRedirects = [
   permanent: true,
 }));
 
-// 2026-12: アフィリエイトのレビュー記事6本を比較記事へ統合して削除。
-// 理由は維持コスト。各記事が十数件の価格を抱え、料金は月単位で変わるのに
-// noindex のため検索流入がなく、実際に144〜178日放置されて誤った金額が残っていた。
-// A8 の各プログラムへの導線は統合先の比較記事が同じ a8mat をすでに持っているため、
-// 直リンクで来た読者も広告主ページへ到達できる。
-const reviewConsolidationRedirects = [
-  { slug: "xserver-review", to: "rental-server-comparison" },
-  { slug: "shin-rental-server-review", to: "rental-server-comparison" },
-  { slug: "conoha-wing-review", to: "rental-server-comparison" },
-  { slug: "xserver-vps-review", to: "rental-server-comparison" },
-  { slug: "proton-vpn-review", to: "vpn-comparison" },
-  { slug: "glocal-vpn-review", to: "vpn-comparison" },
-].map(({ slug, to }) => ({
-  source: `/learn/network/${slug}`,
-  destination: `/learn/network/${to}`,
-  permanent: true,
-}));
+// 2026-12-12: アフィリエイト記事をすべて非公開にした。統合先だった比較記事も消えたので、
+// 2026-12 にレビュー記事6本から比較記事へ張っていた 301 は外し、旧URLは 404 で返す。
 
 const nextConfig: NextConfig = {
   async headers() {
@@ -215,7 +194,6 @@ const nextConfig: NextConfig = {
       },
       ...consolidatedRedirects,
       ...hubRedirects,
-      ...reviewConsolidationRedirects,
     ];
   },
 };

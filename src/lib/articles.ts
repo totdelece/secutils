@@ -257,31 +257,6 @@ const articleSeo: Record<string, ArticleSeo> = {
     description:
       "DHCPの仕組み、DORA、IPアドレスの自動割り当て、リース、DHCPリレー、トラブルシュートの観点を初心者向けに解説します。",
   },
-  "xserver-vs-conoha-wing": {
-    title: "エックスサーバー vs ConoHa WING 比較 - WordPress初心者におすすめはどっち？",
-    description:
-      "エックスサーバーとConoHa WINGを料金、無料お試し、WordPressの始めやすさ、表示速度、サポート、更新時の注意点で比較します。",
-  },
-  "xserver-vps-guide": {
-    title: "XServer VPSとは？初心者向けの始め方とレンタルサーバーとの違い",
-    description:
-      "VPSとは何かを初心者向けに解説。共有レンタルサーバーとの違い、マイクラサーバーやDiscord Botなどの代表的な用途、XServer VPSを選ぶ判断材料を整理します。",
-  },
-  "xserver-domain-guide": {
-    title: "独自ドメインの取得方法 - XServerドメインで.jp/.com/.devを選ぶ判断と設定手順",
-    description:
-      "独自ドメインのメリット、.jp/.com/.devなどTLDの違い、XServerドメインでの取得手順、Vercel・レンタルサーバーとのDNS連携設定、AdSense承認との関係を実体験ベースで日本語で解説します。",
-  },
-  "onamae-domain-guide": {
-    title: "お名前.comでドメインを取得する方法 - 手順・料金・注意点を解説",
-    description:
-      "国内シェアNo.1のお名前.comで独自ドメインを取得する方法を解説。主要TLDの初回・更新料金、Whois情報公開代行の設定、申し込み時の注意点、ネームサーバー変更手順を初心者向けにまとめます。",
-  },
-  "onamae-vs-xserver-domain": {
-    title: "お名前.com vs XServerドメイン 比較 - どちらで取得すべきか",
-    description:
-      "お名前.comとXServerドメインを料金・TLD数・WHOIS代行・サーバー連携の観点で比較。XServerを使うなら一元管理が強み、XServer以外なら豊富なTLDと低コストのお名前.comが有利。用途別の選び方を解説します。",
-  },
   clickjacking: {
     title: "クリックジャッキング詳解 - 透明iframe攻撃とX-Frame-Options/CSP対策",
     description:
@@ -358,11 +333,6 @@ const articleSeo: Record<string, ArticleSeo> = {
     title: "プロンプトインジェクション総論 - 直接/間接の違い・Lethal Trifecta・実例と対策",
     description:
       "OWASP LLM Top 10の第1位 プロンプトインジェクション（LLM01）を日本語で体系解説。LLMが「指示」と「データ」を区別できないという根本原因、直接（ジェイルブレイク）と間接（外部コンテンツ由来、2026年は55%超）の違い、EchoLeak（CVE-2025-32711）やMCP経由のゼロクリックRCE・KYC文書からのPII漏えいといった実例、危険な組み合わせ「Lethal Trifecta」、Spotlighting・ガードレール・CaMeL・最小権限・人間による承認といった多層防御とその限界を整理します。",
-  },
-  "nordvpn-vs-expressvpn": {
-    title: "NordVPN vs ExpressVPN 比較2026 - ITエンジニアが選ぶVPNの違いと結論",
-    description:
-      "NordVPNとExpressVPNを料金・プロトコル・サーバー安全性・追加機能で正直に比較。NordLynx vs Lightway+耐量子暗号Kyber、TrustedServer（全RAM動作）の意味、Double VPN・Threat Protection、2年プランの実際のコスト、シナリオ別おすすめをIT担当者向けに整理します。",
   },
   "security-certification-guide": {
     title: "セキュリティ資格 比較・一覧 - 情報処理安全確保支援士・CISSP・CompTIA Security+の選び方",
@@ -856,62 +826,6 @@ export const articles: Article[] = [
     relatedTools: [],
   },
   {
-    slug: "xserver-vs-conoha-wing",
-    category: "network",
-    title: "エックスサーバー vs ConoHa WING 比較 - 初心者向けおすすめ診断",
-    description:
-      "無料お試し、料金の見方、WordPressの始めやすさ、サポート、更新時の注意点を比較し、初心者が納得して選べる判断基準を整理します。",
-    date: "2026-05-11",
-    updated: "2026-06-24",
-    readingMinutes: 10,
-    relatedTools: [],
-    affiliate: true,
-  },
-  {
-    slug: "xserver-vps-guide",
-    category: "network",
-    title: "XServer VPSとは？初心者向けの始め方とレンタルサーバーとの違い",
-    description:
-      "VPSと共有レンタルサーバーの違い、マイクラサーバーやDiscord Botなど代表的な用途、XServer VPSを選ぶときの判断材料を初心者向けに整理します。",
-    date: "2026-05-17",
-    readingMinutes: 11,
-    relatedTools: ["cidr-calculator"],
-    affiliate: true,
-  },
-  {
-    slug: "xserver-domain-guide",
-    category: "network",
-    title: "独自ドメイン取得ガイド - XServerドメインで .jp / .com / .dev を選ぶ判断",
-    description:
-      "独自ドメインのメリット、TLDの選び方、XServerドメインでの取得手順、Vercelとの連携、AdSense承認との関係を実体験ベースで整理します。",
-    date: "2026-05-26",
-    readingMinutes: 10,
-    relatedTools: [],
-    affiliate: true,
-  },
-  {
-    slug: "onamae-domain-guide",
-    category: "network",
-    title: "お名前.com でドメインを取得する方法 - 料金・手順・注意点を解説",
-    description:
-      "国内シェアNo.1のお名前.comで独自ドメインを取得する手順、主要TLDの料金比較（初回 vs 更新）、Whois代行の設定方法、申し込み時の注意点を初心者向けに解説します。",
-    date: "2026-06-06",
-    readingMinutes: 10,
-    relatedTools: [],
-    affiliate: true,
-  },
-  {
-    slug: "onamae-vs-xserver-domain",
-    category: "network",
-    title: "お名前.com vs XServerドメイン 比較 - どちらで取得すべきか",
-    description:
-      "お名前.comとXServerドメインを料金・TLD数・WHOIS代行・サーバー連携の観点で徹底比較。XServerを使うなら一元管理が強み、XServer以外なら豊富なTLDと低コストのお名前.comが有利。用途別の選び方を解説します。",
-    date: "2026-06-06",
-    readingMinutes: 8,
-    relatedTools: [],
-    affiliate: true,
-  },
-  {
     slug: "clickjacking",
     category: "security",
     title: "クリックジャッキング詳解 - 透明iframeとX-Frame-Options/CSPで防ぐ",
@@ -1131,116 +1045,6 @@ export const articles: Article[] = [
     readingMinutes: 19,
     relatedTools: [],
   },
-  {
-    slug: "nordvpn-vs-expressvpn",
-    category: "network",
-    title: "NordVPN vs ExpressVPN 比較2026 - ITエンジニアが選ぶVPNの違いと結論",
-    description:
-      "NordVPNとExpressVPNを料金・プロトコル・安全性・機能で比較。NordLynx vs Lightway+耐量子暗号Kyber、TrustedServer（全RAM動作）の意味、Double VPN・Threat Protection、シナリオ別おすすめをIT担当者向けに整理します。",
-    date: "2026-06-02",
-    readingMinutes: 12,
-    relatedTools: [],
-    affiliate: true,
-  },
-  {
-    slug: "nordvpn-review",
-    category: "network",
-    title: "NordVPNの評判は？料金・速度・機能を徹底検証【2026年】",
-    description:
-      "世界最大級のVPN「NordVPN」をレビュー。WireGuardベースの高速プロトコルNordLynx、広告・マルウェアを遮断するThreat Protection、Double VPN、Meshnet、10台同時接続、30日間返金保証など、機能・プラン・注意点を公式情報から整理します。",
-    date: "2026-07-06",
-    readingMinutes: 10,
-    relatedTools: [],
-    affiliate: true,
-  },
-  {
-    slug: "expressvpn-review",
-    category: "network",
-    title: "ExpressVPNの評判は？料金・速度・安全性を徹底検証【2026年】",
-    description:
-      "セキュリティに定評のあるVPN「ExpressVPN」をレビュー。全サーバーがRAMのみで動作するTrustedServer、Rust製プロトコルLightway、耐量子暗号ML-KEMの標準採用、105カ国以上のサーバー、Basic/Advanced/Proの3プラン、30日間返金保証など、機能・プラン・注意点を公式情報から整理します。",
-    date: "2026-07-06",
-    readingMinutes: 10,
-    relatedTools: [],
-    affiliate: true,
-  },
-  {
-    slug: "overseas-japan-streaming-vpn",
-    category: "network",
-    title: "海外から日本の動画を観るVPN比較 - Glocal VPN・NordVPN・ExpressVPNどれ？",
-    description:
-      "海外赴任・留学・旅行中に日本のTVerやNetflix（日本）が「地域制限で見れない」を解決するVPNを、動画視聴特化のGlocal VPNと総合大手のNordVPN・ExpressVPNで比較。目的・料金・同時接続・サポートの違いから、あなたに合う1本を用途別に解説します。",
-    date: "2026-07-08",
-    readingMinutes: 11,
-    relatedTools: [],
-    affiliate: true,
-  },
-  {
-    slug: "rental-server-comparison",
-    category: "network",
-    title: "レンタルサーバーおすすめ比較 - エックスサーバー・シン・ConoHa WING・XServer VPSどれを選ぶ？【2026年】",
-    description:
-      "主要レンタルサーバー4サービス（エックスサーバー・シン・レンタルサーバー・ConoHa WING・XServer VPS）を料金・ストレージ・無料お試し・独自ドメイン特典で徹底比較。定番の安心・コスパ・高速WordPress・root権限という4つの強みから、用途別にあなたに合う1台を解説します。",
-    date: "2026-07-13",
-    readingMinutes: 12,
-    relatedTools: [],
-    affiliate: true,
-  },
-  {
-    slug: "vpn-comparison",
-    category: "network",
-    title: "VPNおすすめ比較 - NordVPN・ExpressVPN・Proton VPN・Glocal VPNどれを選ぶ？【2026年】",
-    description:
-      "主要VPN4社（NordVPN・ExpressVPN・Proton VPN・Glocal VPN）を料金・同時接続・ノーログ監査・無料で試せるかで徹底比較。総合力・安全性の質・無料と透明性・日本の動画視聴という4つの強みから、用途別にあなたに合う1本を解説します。",
-    date: "2026-07-13",
-    readingMinutes: 12,
-    relatedTools: [],
-    affiliate: true,
-  },
-  {
-    slug: "virusbuster-cloud-review",
-    category: "security",
-    title: "ウイルスバスター クラウド レビュー - 機能・料金・特徴を解説",
-    description:
-      "トレンドマイクロのウイルスバスタークラウドの機能・料金プランを解説。AI検知・ランサムウェア対策（フォルダシールド）・Pay Guard・フィッシング対策など、国内シェアNo.1セキュリティソフトの全体像をまとめます。",
-    date: "2026-06-07",
-    readingMinutes: 10,
-    relatedTools: [],
-    affiliate: true,
-  },
-  {
-    slug: "norton-360-review",
-    category: "security",
-    title: "ノートン 360 レビュー - 機能・料金・特徴を解説【世界No.1】",
-    description:
-      "世界販売台数No.1のノートン（Norton 360）の機能・料金プランを解説。リアルタイム保護・VPN・パスワードマネージャー・クラウドバックアップ・ダークウェブモニタリングなど、オールインワンセキュリティの全体像をまとめます。",
-    date: "2026-06-07",
-    readingMinutes: 10,
-    relatedTools: [],
-    affiliate: true,
-  },
-  {
-    slug: "norton-vs-virusbuster",
-    category: "security",
-    title: "ノートン vs ウイルスバスター 比較2026 - どちらを選ぶべきか",
-    description:
-      "Norton 360とウイルスバスタークラウドを料金・機能・サポート・動作の軽さで比較。VPN・バックアップ内蔵のオールインワンか、Pay Guard・24時間日本語電話サポートの国内安心感か。用途別の選び方を解説します。",
-    date: "2026-06-09",
-    readingMinutes: 12,
-    relatedTools: [],
-    affiliate: true,
-  },
-  {
-    slug: "shin-vs-xserver",
-    category: "network",
-    title: "シン・レンタルサーバー vs エックスサーバー 比較2026 - 同じ会社の2つ、どっちを選ぶ？",
-    description:
-      "エックスサーバー株式会社が運営する2つのレンタルサーバー「シン・レンタルサーバー」と「エックスサーバー」を、料金・割引方式・ストレージ容量・独自ドメイン特典・実績で徹底比較。王道の安心感か、新世代のコスパ・大容量か。用途別の選び方を解説します。",
-    date: "2026-07-14",
-    readingMinutes: 12,
-    relatedTools: [],
-    affiliate: true,
-  },
 ];
 
 export function getArticle(
@@ -1265,30 +1069,9 @@ export function getArticleSeoDescription(article: Article): string {
  * 記事ページ自体は残るので、直リンクや比較記事からのリンクでは引き続き読める。
  * 再 index したくなったら、その slug をこの集合から外すだけでよい。
  * ------------------------------------------------------------------ */
-// 2026-09-12: 重複するアフィリエイト記事 18 本を noindex 化。
-// 同じテーマの単体レビュー・2社比較が乱立し（VPN 7本・サーバー/ドメイン 11本・
-// ウイルス対策 3本）、Google が名指しする thin affiliate・似たページの量産に
-// 見えるため。各テーマの総合比較 3 本（rental-server-comparison / vpn-comparison /
-// norton-vs-virusbuster）だけを index に残す。A8 リンクは各ページに残している。
-// （速報型記事の noindex は 2026-06 に pillar へ統合・削除して解消済み）
-export const noindexArticleSlugs = new Set<string>([
-  // レンタルサーバー・VPS（rental-server-comparison を残す）
-  "xserver-vs-conoha-wing",
-  "shin-vs-xserver",
-  "xserver-vps-guide",
-  // ドメイン
-  "xserver-domain-guide",
-  "onamae-domain-guide",
-  "onamae-vs-xserver-domain",
-  // VPN（vpn-comparison を残す）
-  "nordvpn-vs-expressvpn",
-  "nordvpn-review",
-  "expressvpn-review",
-  "overseas-japan-streaming-vpn",
-  // ウイルス対策（norton-vs-virusbuster を残す）
-  "norton-360-review",
-  "virusbuster-cloud-review",
-]);
+// 2026-12-12: アフィリエイト記事をすべて非公開にしたため、いまは空。
+// （2026-09-12 に noindex 化していた重複アフィリエイト記事は、ページごと非公開にした）
+export const noindexArticleSlugs = new Set<string>([]);
 
 export function isArticleNoindexed(slug: string): boolean {
   return noindexArticleSlugs.has(slug);
@@ -1306,10 +1089,7 @@ export function getArticleMetadata(article: Article): Metadata {
   const path = `/learn/${article.category}/${article.slug}`;
   const title = getArticleSeoTitle(article);
   const description = getArticleSeoDescription(article);
-  const imagePath =
-    article.slug === "xserver-vs-conoha-wing"
-      ? `${path}/opengraph-image.png`
-      : `${path}/opengraph-image`;
+  const imagePath = `${path}/opengraph-image`;
   return {
     title,
     description,

@@ -45,3 +45,6 @@ AFFILIATE_NOTES.md
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# 非公開にしたページの保管場所（ローカルのみ）
+/unpublished/
