@@ -150,7 +150,7 @@ const articleSeo: Record<string, ArticleSeo> = {
   "mfa-totp-fido2": {
     title: "MFA・TOTP・FIDO2・Passkey の違い - 多要素認証の選び方",
     description:
-      "MFA、TOTP、FIDO2、Passkeyの違いを比較。フィッシング耐性、運用負荷、復旧手段、認証方式の選び方を開発者向けに整理します。",
+      "MFA、TOTP、FIDO2、Passkeyの違いを比較し、フィッシング耐性・復旧手段・選び方を整理します。TOTPの計算コードをRFC 6238のテストベクタ18件で検証した結果、30秒の区切りでコードが変わる様子、回数制限がないと6桁が1日で約92%の確率で破られる計算も載せています。",
   },
   "password-hashing": {
     title: "パスワードハッシュの選び方 - bcrypt・scrypt・Argon2・salt の基本",
@@ -590,8 +590,8 @@ export const articles: Article[] = [
     description:
       "多要素認証の方式ごとの強み、フィッシング耐性、復旧手段を比較して選び方を整理します。",
     date: "2026-05-08",
-    updated: "2026-12-05",
-    readingMinutes: 8,
+    updated: "2026-12-12",
+    readingMinutes: 11,
     relatedTools: ["totp"],
   },
   {
