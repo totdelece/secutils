@@ -885,10 +885,10 @@ export const articles: Article[] = [
     category: "security",
     title: "ClickFix攻撃とは - 手口と、感染したかを確認する手順",
     description:
-      "偽CAPTCHA・偽エラーでWin+RやPowerShellにコマンドを貼り付け実行させる手口を解説し、「やってしまったかも」を確認する手順まで載せます。Win+R版はRunMRUに痕跡が残りますが、2026年10月以降に主流となったWin+X版は残りません。亜種ごとに見るべき場所が違います。",
+      "偽CAPTCHA・偽エラーでWin+RやPowerShellにコマンドを貼り付け実行させる手口を解説し、「やってしまったかも」を確認する手順まで載せます。Win+R版はRunMRUに痕跡が残りますが、2026年10月以降に主流となったWin+X版は残りません。亜種ごとに見るべき場所が違います。手元のPCで試すと、検知パターンに一致したのは正規ツールのインストール手順で、ポリシーなしでもiexを含むコマンドは自動でログに残っていました。",
     date: "2026-05-30",
-    updated: "2026-12-04",
-    readingMinutes: 16,
+    updated: "2026-12-12",
+    readingMinutes: 18,
     relatedTools: [],
   },
   {

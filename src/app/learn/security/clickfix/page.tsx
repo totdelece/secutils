@@ -10,7 +10,7 @@ export default function Page() {
         <strong>ClickFix</strong>は、2025年から2026年にかけて爆発的に増えた新型のソーシャルエンジニアリング攻撃です。手口を一言でいえば、<strong>「被害者自身に、自分のPCでマルウェアを実行させる」</strong>。偽のCAPTCHAや偽のエラー画面で「これを貼り付けて実行すれば直ります」と指示し、ユーザーが言われたとおりにコマンドを実行してしまう——それだけで感染が成立します。
       </p>
       <p>
-        Microsoftの観測では、<strong>ClickFixは2025年上半期だけで517%増加し、追跡する侵入の47%を占める</strong>までになりました。CAPTCHAを悪用したフィッシングは2026年3月の1か月で倍増し、<strong>1,190万件</strong>に達したと報じられています。本記事は、なぜこの「単純な手口」がこれほど効くのか、実際の攻撃事例、そして組織と個人がとるべき具体的な防御を、実務目線で整理します。
+        ESET の観測では、ClickFix の検知数は2025年上半期（2024年12月〜2025年5月）に直前の半年から<strong>517%増加</strong>しました。Microsoft の Digital Defense Report 2025 では、同社の Defender Experts が過去1年に通知した攻撃のうち<strong>侵入の入口の47%が ClickFix</strong>で、フィッシング（35%）を上回って最多でした。さらに Microsoft によると、CAPTCHA を挟んでセキュリティ製品の検査をすり抜けるフィッシングメールは、2026年3月に前月から125%増えて<strong>1,190万件</strong>に達しています。本記事は、なぜこの「単純な手口」がこれほど効くのか、実際の攻撃事例、そして組織と個人がとるべき具体的な防御を、実務目線で整理します。
       </p>
 
       <h2>ClickFixとは何か</h2>
@@ -89,21 +89,21 @@ powershell ... ;  # C:\\会社共有\\レポート.pdf`}</code>
       <h2>実際の攻撃事例</h2>
       <h3>700以上のサイトが改ざん（2026年5月）</h3>
       <p>
-        Ghost CMS の SQL インジェクション脆弱性 <strong>CVE-2026-26980</strong>（影響：3.24.0〜6.19.0）を悪用し、<strong>700以上の大学・テック企業のサイト</strong>が侵害されました。攻撃者は認証なしでデータベースから<strong>管理APIキーを読み取り</strong>、投稿やページに不正な JavaScript を注入。訪問者に偽の Cloudflare/CAPTCHA を見せてコマンドを貼り付けさせる、典型的な ClickFix フローへ誘導しました。根っこは古典的な{" "}
+        Ghost CMS の SQL インジェクション脆弱性 <strong>CVE-2026-26980</strong>（影響：3.24.0〜6.19.0、2026年2月に修正版公開）を悪用し、報道によれば<strong>700以上の大学・テック企業のサイト</strong>が侵害されました（Qianxin XLab の調査として報じられた数字）。修正版が出てから3か月たっても、パッチを当てていないサイトが大量に残っていたことになります。攻撃者は認証なしでデータベースから<strong>管理APIキーを読み取り</strong>、投稿やページに不正な JavaScript を注入。訪問者に偽の Cloudflare/CAPTCHA を見せてコマンドを貼り付けさせる、典型的な ClickFix フローへ誘導しました。根っこは古典的な{" "}
         <a href="/learn/security/sql-injection">SQLインジェクション</a>{" "}
         であり、修正版 6.19.1 が公開されています。
       </p>
       <h3>ClearFake亜種で14万台超が感染</h3>
       <p>
-        改ざんサイトに偽更新・偽CAPTCHAを差し込む ClearFake 系のキャンペーンは、<strong>2025年8月から2026年初頭にかけて147,521台以上を感染</strong>させたと報告されています。配布されたのは <strong>LummaC2 や StealC といったインフォスティーラー</strong>で、保存済みパスワード・Cookie・暗号資産ウォレットなどを根こそぎ窃取します。
+        改ざんサイトに偽更新・偽CAPTCHAを差し込む ClearFake 系のキャンペーンは、<strong>2025年8月以降で約15万台（CloudSEK の集計で147,521台）を感染</strong>させたと報告されています。ClickFix 経由で配られるのは <strong>LummaC2 や StealC といったインフォスティーラー</strong>が中心で、保存済みパスワード・Cookie・暗号資産ウォレットなどを根こそぎ窃取します。
       </p>
       <h3>配布されるマルウェアの広がり</h3>
       <p>
         2026年第1四半期に ClickFix/FileFix 経由で観測されたペイロードは多岐にわたります：<strong>LummaC2、StealC、Rhadamanthys</strong>（情報窃取）、<strong>NetSupport RAT、AsyncRAT、Interlock RAT、Cobalt Strike</strong>（遠隔操作・侵入足場）、<strong>Latrodectus、MintsLoader</strong>（ローダー）、そして macOS を狙う <strong>AMOS Stealer</strong> まで。ClickFix は「入口」であり、その先にランサムウェアまで連鎖し得ます。
       </p>
 
-      <h2>図解案：ClickFixの攻撃フロー</h2>
-      <p>記事に添える概念図として、次の流れを1枚にすると理解が早まります。</p>
+      <h2>図解：ClickFixの攻撃フロー</h2>
+      <p>ここまでの流れを1枚にまとめると、次のようになります。</p>
       <pre>
         <code>{`[改ざんサイト/偽広告]
       │ 偽CAPTCHA・偽エラーを表示
@@ -202,7 +202,7 @@ Get-ItemProperty "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\
 
       <h3>2. Win + X 版：RunMRU には残らない</h3>
       <p>
-        2026年10月以降、攻撃は <strong>Win + X → I でターミナルを直接開かせる</strong>方式に移りました。公開されている分析では、<strong>10月のペイロードの96%が「開いた PowerShell ウィンドウ向け」</strong>に作られていたと報告されています。
+        2026年10月以降、攻撃は <strong>Win + X → I でターミナルを直接開かせる</strong>方式に移りました。9,000件以上のペイロードを分類した Offensys の分析では、<strong>10月以降のペイロードの9割以上が「開いた PowerShell ウィンドウに貼り付けたときだけ動く」</strong>形になっていました。Microsoft はこの亜種を TerminalFix と呼んでいます。
       </p>
       <p>
         この方式では <code>powershell -w hidden -c</code> のような前置きが不要になるため、コマンドは <code>IRM ...| IEX</code> のように短くなります。さらに <code>g&quot;h&quot;</code> のように<strong>途中に引用符を挟んで正規表現での検知を外す</strong>手法も確認されています。
@@ -253,6 +253,37 @@ Get-WinEvent -FilterHashtable @{
         対応全体の流れは{" "}
         <a href="/learn/security/incident-response-guide">セキュリティインシデント対応手順</a>{" "}
         にまとめています。
+      </p>
+
+      <h2>実測: 上の確認手順を手元の PC で試した</h2>
+      <p>
+        上の確認手順が実際にどう見えるかを、2026年12月12日に手元の Windows 11 の PC で試しました（中身の文字列は載せず、件数と結果だけを書きます）。
+      </p>
+      <pre><code>{`RunMRU                      : 1件（powershell・mshta・http などは含まれない）
+PSReadLine の履歴           : 222行、うち "irm|iwr|iex|DownloadString|-w h" に一致 1行
+スクリプトブロックログ      : グループポリシーでの有効化なし
+Sysmon                      : 未導入`}</code></pre>
+
+      <h3>1. 検知パターンに一致したのは、正規ツールのインストール手順だった</h3>
+      <p>
+        PSReadLine の履歴で一致した1行は、ある開発ツールの公式サイトに書かれたインストール手順を実行したものでした。形は <code>{"irm https://（公式ドメイン）/install.ps1 | iex"}</code> で、<strong>ClickFix のペイロードとまったく同じ「ダウンロードしてそのまま実行」の構文</strong>です。
+      </p>
+      <p>
+        つまり「<code>{"irm ... | iex"}</code> があったら感染」とは言えません。最近は正規のツールもこの方法でインストールさせることが多く、利用者は「ターミナルに1行貼り付けて実行する」操作に慣らされています。ClickFix が効く理由の1つはここにあります。確認するときは、一致した行の<strong>接続先のドメイン</strong>を見て、それが自分で公式サイトから手順をコピーしたものかどうかで判断します。組織で検知ルールにするなら、よく使う正規ツールのドメインを除外しておかないと、誤検知が大量に出ます。
+      </p>
+
+      <h3>2. ログを有効にしていなくても、一部は記録されていた</h3>
+      <p>
+        スクリプトブロックログ（イベント ID 4104）は、グループポリシーで有効にしない限り記録されないと思われがちです。そこで、害のない次の2つのコマンドを実行して、4104 のイベントが残るかを確かめました。
+      </p>
+      <pre><code>{`# A: Invoke-Expression（iex）を使う
+powershell -NoProfile -Command "Invoke-Expression 'Write-Output secutils-test-1212'"
+# B: 普通の出力だけ
+powershell -NoProfile -Command "Write-Output secutils-plain-1212"
+
+→ 4104 に記録されたのは A だけ（レベル: 警告）。B は記録されなかった`}</code></pre>
+      <p>
+        Windows の PowerShell は、ポリシーで有効にしていなくても、<code>Invoke-Expression</code> のような<strong>攻撃によく使われる要素を含むスクリプトブロックを「警告」として自動で記録</strong>します。ClickFix のペイロードは <code>iex</code> を使うことが多いので、何も設定していない個人の PC でも、上の手順②で痕跡が見つかる可能性があります。ただし、自動で記録されるのは「怪しい」と判定されたものだけです。組織ではポリシーで全件の記録を有効にしておくのが前提です。
       </p>
 
       <h2>実体験：ClickFixの手口を知って警戒するようになったこと</h2>
