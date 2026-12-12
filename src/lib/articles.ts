@@ -200,7 +200,7 @@ const articleSeo: Record<string, ArticleSeo> = {
   "dns-basics": {
     title: "DNSの仕組み - 名前解決の流れ・レコード種別・キャッシュを解説",
     description:
-      "DNSの名前解決の流れ、A/AAAA/CNAME/MX/TXTレコード、リゾルバ、権威DNS、キャッシュ、TTLを初心者向けに解説します。",
+      "DNSの名前解決の流れを、secutils.jp をルート→.jp→権威サーバーの順に実際に引いた結果でたどります。A/AAAA/CNAME/MX/TXT/CAAレコードの実例、TTLが15秒ごとに減るキャッシュの観察、否定応答のキャッシュ（RFC 2308）、DNSSECのADフラグの確認方法まで解説します。",
   },
   "https-tls": {
     title: "HTTPS と TLS の仕組み - 証明書・暗号化・ハンドシェイクを解説",
@@ -698,10 +698,10 @@ export const articles: Article[] = [
     category: "network",
     title: "DNSの仕組みと名前解決の流れ",
     description:
-      "ブラウザにURLを入力してからIPアドレスが見つかるまでを、レコード種別とキャッシュ込みで追います。",
+      "このサイト secutils.jp を実際に名前解決して、委任・レコード種別・TTLとキャッシュの動きを実測で確かめます。",
     date: "2026-05-02",
-    updated: "2026-08-22",
-    readingMinutes: 8,
+    updated: "2026-12-12",
+    readingMinutes: 12,
     relatedTools: [],
   },
   {
