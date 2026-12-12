@@ -180,7 +180,7 @@ const articleSeo: Record<string, ArticleSeo> = {
   "http-security-headers": {
     title: "HTTPセキュリティヘッダー詳解 - CSP・HSTS・X-Frame-Options の設定",
     description:
-      "CSP、HSTS、X-Frame-Options、Permissions-Policy、Referrer-Policyなど、Webアプリを守るHTTPセキュリティヘッダーを解説します。",
+      "CSP、HSTS、X-Frame-Options、Permissions-Policy、Referrer-Policyなど主要ヘッダーを解説し、securityheaders.comでA評価のsecutils.jpの本番ヘッダーを実測で分解します。A+にならない理由、HSTSのpreloadが宣言だけで未登録だった件、許可リストが長いCSPの弱点など、採点に出ない課題も公開します。",
   },
   "secure-randomness": {
     title: "安全な乱数の基本 - CSPRNG・Math.random・modulo bias の違い",
@@ -656,8 +656,8 @@ export const articles: Article[] = [
     description:
       "CSP、HSTS、X-Frame-Options、Permissions-Policy など、ブラウザ防御に効くヘッダーを整理します。",
     date: "2026-05-08",
-    updated: "2026-08-22",
-    readingMinutes: 9,
+    updated: "2026-12-12",
+    readingMinutes: 13,
     relatedTools: ["security-headers", "http-status"],
   },
   {

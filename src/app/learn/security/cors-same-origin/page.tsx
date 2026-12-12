@@ -285,7 +285,7 @@ app.use((req, res, next) => {
 
       <h2>セキュリティ視点での CORS</h2>
       <p>
-        CORS の設定ミスは情報漏洩に直結する深刻な脆弱性です。OWASP も <Link href="/learn/security/owasp-top-10">A05 Security Misconfiguration</Link> として警告しています：
+        CORS の設定ミスは情報漏洩に直結する深刻な脆弱性です。OWASP も <Link href="/learn/security/owasp-top-10">A02:2025 Security Misconfiguration</Link> として警告しています：
       </p>
       <ul>
         <li>

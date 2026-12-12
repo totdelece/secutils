@@ -14,6 +14,9 @@ export default function Page() {
       <p>
         本サイト <code>secutils</code> 自身も <a href="https://securityheaders.com" target="_blank" rel="noopener noreferrer">securityheaders.com</a> で <strong>A評価</strong>を取得しており、本記事ではその実装例を交えながら主要ヘッダ7つを解説します。<strong>無料で、コード変更ほぼゼロで、すぐに導入できる</strong>のがセキュリティヘッダの最大の魅力です。
       </p>
+      <p>
+        後半では、secutils.jp の本番の応答ヘッダーを実際に取得し、<strong>A評価の裏に残っている弱点</strong>（採点では見えないもの）も正直に洗い出します。実測は 2026年12月12日に、<code>curl</code>・securityheaders.com・hstspreload.org で行いました。
+      </p>
 
       <h2>① Content-Security-Policy（CSP）- XSS の最後の砦</h2>
       <p>
@@ -151,7 +154,7 @@ export default function Page() {
           </tr>
           <tr>
             <td><code>preload</code></td>
-            <td><a href="https://hstspreload.org/" target="_blank" rel="noopener noreferrer">hstspreload.org</a> 経由でブラウザにバンドルされる宣言</td>
+            <td><a href="https://hstspreload.org/" target="_blank" rel="noopener noreferrer">hstspreload.org</a> のリストへの登録に同意する宣言。<strong>書くだけでは登録されない</strong>（後述の実測を参照）</td>
           </tr>
         </tbody>
       </table>
@@ -170,7 +173,7 @@ export default function Page() {
       <ul>
         <li><code>DENY</code>: 全てのサイトから iframe 埋め込み禁止（推奨）</li>
         <li><code>SAMEORIGIN</code>: 同一オリジンのみ iframe 埋め込み許可</li>
-        <li><code>ALLOW-FROM uri</code>: 特定オリジンを許可（廃止予定、CSP の <code>frame-ancestors</code> を使う）</li>
+        <li><code>ALLOW-FROM uri</code>: 特定オリジンを許可（<strong>廃止済み</strong>。現在の主要ブラウザは無視するので、書いても保護されない。特定オリジンだけ許可したいなら CSP の <code>frame-ancestors</code> を使う）</li>
       </ul>
       <p>
         <code>X-Frame-Options</code> と CSP の <code>frame-ancestors</code> は機能的に重複しており、現代では CSP 側が主流。ただし<strong>古いブラウザ互換</strong>のために両方設定するのが慣例で、本サイトも両方入れています。
@@ -247,7 +250,7 @@ export default function Page() {
       </p>
       <ul>
         <li>
-          <code>browsing-topics=()</code> / <code>interest-cohort=()</code>: Google が推進した広告ターゲティング技術（Topics API / FLoC）を無効化。プライバシー視点では推奨
+          <code>browsing-topics=()</code> / <code>interest-cohort=()</code>: Google が推進した広告ターゲティング技術（Topics API / FLoC）を無効化する指定。ただし FLoC はすでに打ち切られ、Topics API も 2025年11月に Chrome が廃止を表明しました（Chrome 144 で非推奨、150 で削除予定。この2つの指定自体も削除される予定）。本サイトのヘッダーにも残っていますが、今後は書いても効果のない項目になります
         </li>
         <li>
           <code>camera=()</code> / <code>microphone=()</code>: 不要なら必ず無効化。XSS された時に勝手にカメラを起動される攻撃を防ぐ
@@ -257,7 +260,7 @@ export default function Page() {
       <h2>⑦ X-DNS-Prefetch-Control - DNSプリフェッチ</h2>
       <pre><code>{`X-DNS-Prefetch-Control: on`}</code></pre>
       <p>
-        ページ内のリンク先ホスト名の DNS 解決を、ユーザーがクリックする前にブラウザに先回りさせる設定。<strong>セキュリティではなく速度のためのヘッダ</strong>ですが、securityheaders.com の評価項目に含まれているので合わせて設定します。
+        ページ内のリンク先ホスト名の DNS 解決を、ユーザーがクリックする前にブラウザに先回りさせる設定。<strong>セキュリティではなく速度のためのヘッダ</strong>で、securityheaders.com の採点対象にも入っていません（後述の実測では、採点対象は6ヘッダーでした）。本サイトは <code>next.config.ts</code> で明示的に設定しています。
       </p>
       <p>
         プライバシー重視なら <code>off</code> もあり（DNS クエリで興味関心が漏れる懸念）。本サイトは外部リンクが少ないので <code>on</code> でデフォルトの体験を優先しています。
@@ -267,7 +270,7 @@ export default function Page() {
 
       <h3>X-XSS-Protection（廃止）</h3>
       <p>
-        昔は <code>X-XSS-Protection: 1; mode=block</code> が推奨されていましたが、ブラウザ側のヒューリスティックが脆弱性を生むことが判明し、Chromeは2020年に削除。<strong>無くてOK、CSPで防御</strong>。
+        昔は <code>X-XSS-Protection: 1; mode=block</code> が推奨されていましたが、ブラウザ側のヒューリスティック（XSS Auditor）自体が情報漏えいの原因になりうることや、回避方法が広く知られていることから、Chrome は 2019年の Chrome 78 で削除しました（Edge も先に廃止、Firefox は元々未実装）。<strong>無くてOK、CSPで防御</strong>。
       </p>
 
       <h3>Server / X-Powered-By</h3>
@@ -284,6 +287,90 @@ export default function Page() {
         <li><code>HttpOnly</code>: JS から読めない（<Link href="/learn/security/xss">XSS</Link> での Cookie 窃取を防止）</li>
         <li><code>SameSite=Lax</code>（または <code>Strict</code>）: クロスサイトでの自動送信を制限（<Link href="/learn/security/csrf">CSRF</Link>対策）</li>
       </ul>
+
+      <h2>実測: secutils.jp の「A評価」を分解する</h2>
+      <p>
+        ここまでの説明を、本サイトの本番環境に当てはめて確かめます。securityheaders.com の判定結果は次のとおりでした（2026年12月12日）。
+      </p>
+      <pre><code>{`Security Report Summary:  A
+Headers:  Content-Security-Policy  Permissions-Policy  Referrer-Policy
+          Strict-Transport-Security  X-Content-Type-Options  X-Frame-Options
+Grade capped at A, please see warnings below.
+Warnings:
+  Content-Security-Policy  This policy contains 'unsafe-inline'
+                           which is dangerous in the script-src directive.`}</code></pre>
+      <p>
+        ここから分かるのは次の3点です。
+      </p>
+      <ul>
+        <li>
+          <strong>採点対象は6ヘッダー</strong>: CSP・Permissions-Policy・Referrer-Policy・HSTS・X-Content-Type-Options・X-Frame-Options。本サイトが返している <code>X-DNS-Prefetch-Control</code> は採点に関係しません
+        </li>
+        <li>
+          <strong>A+ にならない理由は1つだけ</strong>: 「Grade capped at A（A で頭打ち）」の原因は、上で説明した <code>script-src</code> の <code>{"'unsafe-inline'"}</code> です。6ヘッダーがそろっていても、この1点で上限が決まります
+        </li>
+        <li>
+          <strong>次に来るヘッダーも表示される</strong>: 「Upcoming Headers」として <code>Cross-Origin-Opener-Policy</code>・<code>Cross-Origin-Embedder-Policy</code>・<code>Cross-Origin-Resource-Policy</code> が挙がっていました。本サイトはまだ設定していません
+        </li>
+      </ul>
+
+      <h3>採点には出ない弱点1: HSTS の preload は「宣言しただけ」</h3>
+      <p>
+        本サイトの HSTS には <code>preload</code> が付いていますが、hstspreload.org の API で登録状況を確認すると、結果は次のとおりでした。
+      </p>
+      <pre><code>{`$ curl "https://hstspreload.org/api/v2/status?domain=secutils.jp"
+{ "name": "secutils.jp", "status": "unknown", ... }
+
+$ curl "https://hstspreload.org/api/v2/preloadable?domain=secutils.jp"
+{ "errors": [], "warnings": [] }`}</code></pre>
+      <p>
+        <code>status: unknown</code> は「リストに登録されていない（申請もされていない）」という意味です。一方で <code>preloadable</code> のエラーは0件なので、条件は満たしています。<strong><code>preload</code> はリストへの登録に同意する宣言にすぎず、hstspreload.org で申請しない限りブラウザには組み込まれません</strong>。
+      </p>
+      <p>
+        登録されていないと何が起きるかは、<code>http://</code> でアクセスすると分かります。
+      </p>
+      <pre><code>{`$ curl -I http://secutils.jp/
+HTTP/1.0 308 Permanent Redirect
+Location: https://secutils.jp/`}</code></pre>
+      <p>
+        初めて訪れるブラウザ（まだ HSTS を覚えていないブラウザ）は、最初の1回だけ暗号化されていない HTTP で接続し、そこで HTTPS へ転送されます。この最初の1回は経路上で改ざんされる余地があります。preload リストに載ると、ブラウザは最初から HTTPS で接続するので、この隙間がなくなります。ただし登録すると取り消しに数か月かかり、サブドメインもすべて HTTPS 必須になるので、申請は慎重に判断します。
+      </p>
+
+      <h3>採点には出ない弱点2: 許可リストが長い CSP</h3>
+      <p>
+        本サイトの <code>script-src</code> には、広告配信のためのドメインが10個以上並び、<code>https://*.googlesyndication.com</code> のようなワイルドカードも含まれています。許可したドメインのどこかに「任意の JavaScript を返せる仕組み」があると、XSS の攻撃者はそれを踏み台に CSP をすり抜けられます。Google の研究チームも、ドメインの許可リスト型の CSP は回避されやすく、nonce や hash を使う方式（strict CSP）の方が効果的だと報告しています。採点では「A」でも、CSP の実際の強さは許可リストの長さで変わる、という点は覚えておく価値があります。
+      </p>
+
+      <h3>その他、応答ヘッダーから読み取れること</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>実際の応答</th>
+            <th>読み取れること</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>Server: Vercel</code></td>
+            <td>ホスティング先は分かるが、バージョン番号は出ていない。攻撃の手がかりになるのはバージョンなので、この程度なら影響は小さい</td>
+          </tr>
+          <tr>
+            <td><code>X-Powered-By</code> なし</td>
+            <td>使っているフレームワーク（Next.js）は応答ヘッダーからは読み取れない</td>
+          </tr>
+          <tr>
+            <td><code>Access-Control-Allow-Origin: *</code></td>
+            <td>どのサイトの JavaScript からもページを読み込める。Cookie などの認証情報は送られない設定なので、誰でも見られる公開ページなら問題ないが、ログインが必要なページでは避けるべき設定（詳しくは <Link href="/learn/security/cors-same-origin">CORS の解説</Link>）</td>
+          </tr>
+          <tr>
+            <td><code>X-Vercel-Cache: PRERENDER</code></td>
+            <td>ビルド時に作った静的なページを配信している。<code>{"'unsafe-inline'"}</code> を許容してまで静的化を残した理由がここに表れている</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        自分のサイトでも、<code>curl -I https://自分のドメイン/</code> で応答ヘッダーを一覧し、securityheaders.com の判定と見比べると、「採点されている部分」と「採点されていない部分」を分けて把握できます。本サイトの <Link href="/tools/security-headers">Security Headers Analyzer</Link> に応答ヘッダーを貼り付けても、同じように確認できます。
+      </p>
 
       <h2>導入手順とテスト</h2>
       <p>
@@ -354,7 +441,7 @@ Permissions-Policy: camera=(), microphone=(), geolocation=()`}</code></pre>
 
       <h2>おわりに</h2>
       <p>
-        セキュリティヘッダは<strong>「コード変更ほぼゼロで A 評価が取れる」</strong>コスパ最強の対策です。<Link href="/learn/security/owasp-top-10">OWASP Top 10 の A05（Security Misconfiguration）</Link>を一発で改善できる、見過ごせない打ち手。
+        セキュリティヘッダは<strong>「コード変更ほぼゼロで A 評価が取れる」</strong>コスパ最強の対策です。<Link href="/learn/security/owasp-top-10">OWASP Top 10:2025 の A02（Security Misconfiguration）</Link>を一発で改善できる、見過ごせない打ち手。
       </p>
       <p>
         本サイトの <Link href="/tools/http-status">HTTP Status Code Reference</Link> や <Link href="/tools/cookie-parser">HTTP Cookie Parser</Link> で関連ヘッダの動作を確認できます。設定後は securityheaders.com でグレードチェックする習慣を付けてください。
