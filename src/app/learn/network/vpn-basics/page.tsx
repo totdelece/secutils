@@ -23,7 +23,7 @@ export default function Page() {
         本物の専用線（物理的に敷いた光ファイバー）は確実に安全ですが、敷設費用が膨大です。VPN は既存のインターネットを通しつつ、暗号化と認証で「仮想的にプライベート」な通信路を実現します。
       </p>
 
-      <h2>2 つの主な使い方</h2>
+      <h2>3 つの主な使い方</h2>
       <h3>① リモートアクセス VPN（個人 → 会社など）</h3>
       <p>
         在宅勤務で「会社のイントラネットに繋がる」のがこのタイプ。PC から会社の VPN ゲートウェイへトンネルを張り、社内リソース（社内 Wiki・DB・社内システム）にアクセスできます。
@@ -68,14 +68,6 @@ export default function Page() {
         </li>
       </ul>
 
-      <h2>実体験：PR記事でVPNを比較レビューして分かったこと</h2>
-      <p>
-        本サイトの PR 記事で複数の VPN サービスを比較・レビューする中で、以前より仕組みを意識するようになりました。最初は「VPN を使えばインターネット上で匿名になれる」というイメージが強かったのですが、実際に調べてみると、VPN はあくまで<strong>通信経路を VPN サーバー経由にする仕組み</strong>であって、完全な匿名化を保証するものではないと分かりました。上で触れた「絶対匿名ではない」という点は、まさにこの気づきそのものです。
-      </p>
-      <p>
-        接続先の Web サイトからは自分の回線の IP アドレスではなく VPN サーバー側の IP アドレスが見えるという点は分かりやすいメリットだと思います。一方で、VPN サーバーを経由する分、通信速度が落ちる場合があることや、VPN サービス自体を信頼する必要があるという点も実際に使ってみて重要だと感じました。公共 Wi-Fi などで通信経路を保護したい場合には便利ですが、<strong>「VPN を入れておけばセキュリティは全部 OK」というものではない</strong>という認識に変わりました。
-      </p>
-
       <h2>主な VPN プロトコル</h2>
       <h3>IPsec（IP Security）</h3>
       <ul>
@@ -91,18 +83,18 @@ export default function Page() {
       <ul>
         <li>OSS、TLS ベース、TCP/UDP 両対応</li>
         <li>柔軟だが設定が複雑、パフォーマンスは IPsec より劣る場合あり</li>
-        <li>長年の実績、ファイアウォール越えに強い（443/TCP を使えば普通の HTTPS と区別困難）</li>
+        <li>長年の実績、ファイアウォール越えに強い（443/TCP を使えばポート番号では止められにくい。ただし通信の特徴から OpenVPN だと見分ける DPI 製品はある）</li>
       </ul>
 
       <h3>WireGuard</h3>
       <ul>
-        <li>2018 年標準化、Linux カーネルに統合された新世代</li>
+        <li>2020年3月に Linux カーネル 5.6 へ統合された新世代（IETF の標準規格ではなく、作者が公開した仕様と実装が基準）</li>
         <li>
           <strong>軽量・高速・コードベースが小さい（数千行）</strong>: コード監査が容易
         </li>
         <li>UDP のみ、設定が極めてシンプル（公開鍵 + IP のリスト）</li>
         <li>
-          Tailscale や Cloudflare WARP の中身もこれ
+          Tailscale の通信も WireGuard がベース
         </li>
       </ul>
 
@@ -126,7 +118,7 @@ export default function Page() {
       <ul>
         <li>SaaS 化が進み「社内」と「社外」の境界が曖昧</li>
         <li>VPN アカウントが侵害されると<strong>横移動（lateral movement）</strong>で被害が拡大</li>
-        <li>VPN ゲートウェイ自体の脆弱性が大規模事故を引き起こす（Pulse Secure / Fortinet 等の事例）</li>
+        <li>VPN ゲートウェイ自体の脆弱性が大規模事故を引き起こす（Pulse Secure / Fortinet 等の事例）。警察庁の令和7年版警察白書によると、2024年にランサムウェアの被害に遭った企業・団体へのアンケート（100件）で、侵入経路は <strong>VPN 機器が55%</strong>、リモートデスクトップが31%でした</li>
       </ul>
       <p>
         これに対する解が <strong>ゼロトラスト（Zero Trust）</strong>。「ネットワーク的にどこにいるか」ではなく「<strong>毎リクエストで認証 + 認可</strong>」を徹底するモデルです。Google BeyondCorp、Cloudflare Access 等が代表的実装で、VPN を完全に置き換える方向性です。
@@ -141,12 +133,64 @@ export default function Page() {
           <strong>商用 VPN を使うなら独立監査済みのもの</strong>: Mullvad / IVPN / ProtonVPN など
         </li>
         <li>
-          <strong>HTTPS で本来守られている通信に VPN は不要</strong>: 公衆 Wi-Fi での盗聴対策は HTTPS 普及で限定的になっている
+          <strong>HTTPS で中身は守られている</strong>: 公衆 Wi-Fi で通信の中身を盗み見られる心配は、HTTPS の普及でかなり減っています。ただし、下の実測のとおり「どのサイトに接続しているか」はまだ見えることが多いので、それも隠したい場合に VPN が意味を持ちます
         </li>
         <li>
           <strong>地域回避目的の利用は規約違反の可能性</strong>: Netflix 等は VPN を検出してブロックする
         </li>
       </ol>
+
+      <h2>実測: HTTPS だけでは何が見えてしまうか</h2>
+      <p>
+        「HTTPS があれば VPN はいらない」とよく言われます。中身については正しいのですが、<strong>接続先のサイト名</strong>は話が別です。2026年12月12日に確かめました。
+      </p>
+
+      <h3>TLS の最初の挨拶で、サイト名は平文で送られる</h3>
+      <p>
+        HTTPS の接続を始めるとき、ブラウザはまず「どのサイトに接続したいか」をサーバーに伝えます（SNI）。これは暗号化が始まる前なので、同じ Wi-Fi にいる人やネットワークの管理者から見えます。Cloudflare の診断用 URL に curl で接続すると、サーバー側からは次のように見えていました。
+      </p>
+      <pre><code>{`$ curl -s https://www.cloudflare.com/cdn-cgi/trace
+tls=TLSv1.3
+sni=plaintext      ← サイト名が平文で届いている`}</code></pre>
+      <p>
+        TLS 1.3 でも同じです。これを暗号化するのが <strong>ECH（Encrypted Client Hello）</strong>という新しい仕組みで、対応するサイトは DNS の HTTPS レコードに <code>ech=</code> という鍵を公開します。主要なサイトの HTTPS レコードを調べると、次のとおりでした。
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>ドメイン</th>
+            <th>HTTPS レコード</th>
+            <th>ECH の鍵</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>crypto.cloudflare.com</code></td><td>あり</td><td><strong>あり</strong>（ECH の試験用）</td></tr>
+          <tr><td><code>www.cloudflare.com</code></td><td>あり</td><td>なし</td></tr>
+          <tr><td><code>www.google.com</code></td><td>あり</td><td>なし</td></tr>
+          <tr><td><code>github.com</code></td><td>なし</td><td>なし</td></tr>
+          <tr><td><code>secutils.jp</code>（本サイト）</td><td>なし</td><td>なし</td></tr>
+        </tbody>
+      </table>
+      <p>
+        ECH の鍵を公開していたのは、試験用のサイトだけでした。ブラウザ側が ECH に対応していても、サイトが鍵を公開していなければ使えないので、<strong>今のところ多くのサイトでは、接続先の名前は Wi-Fi の上から見えています</strong>。加えて、名前解決（DNS）を暗号化していない環境では、DNS の問い合わせからも接続先が分かります（<Link href="/learn/network/dns-basics">DNS の仕組み</Link>）。
+      </p>
+      <p>
+        VPN を使うと、SNI も DNS もまとめてトンネルの中に入るので、Wi-Fi の上で見えるのは「VPN サーバーと通信している」ことだけになります。ただし、見えなくなるのは<strong>Wi-Fi や回線事業者から</strong>であって、トンネルの出口にいる <strong>VPN 事業者からは同じものが見えます</strong>。VPN を使うことは、「誰にサイト名を見られるか」を回線側から VPN 事業者へ付け替えることでもあります。
+      </p>
+
+      <h3>VPN で包むと、1回に送れるデータが小さくなる</h3>
+      <p>
+        VPN はパケットを別のパケットで包むので、包む分だけヘッダーが増えます。WireGuard の場合、外側に IP ヘッダー（IPv4 なら20バイト、IPv6 なら40バイト）、UDP ヘッダー8バイト、WireGuard 自体のヘッダーと認証タグで32バイトが付きます。
+      </p>
+      <pre><code>{`WireGuard の既定の MTU = 1500 − (40 + 8 + 32) = 1420
+                         ↑ 外側が IPv6 の場合の最大のオーバーヘッド 80 バイトを見込んだ値
+
+PPPoE の回線（経路 MTU 1492）で使う場合:
+  外側が IPv4: 1420 + 60 = 1480 ≤ 1492 → 収まる
+  外側が IPv6: 1420 + 80 = 1500 > 1492 → 収まらない（MTU を 1412 以下にする必要あり）`}</code></pre>
+      <p>
+        経路 MTU の 1492 は、<Link href="/learn/network/icmp-ping-traceroute">ICMP・ping・traceroute の記事</Link>で、自宅の PPPoE 回線で実際に測った値です。外側が IPv6 で MTU が合っていないと、小さな通信は通るのに大きなファイルや一部のサイトだけが止まる、という分かりにくい症状になります。「VPN をつなぐと一部のサイトだけ開かない」ときは、まず MTU を疑います。
+      </p>
 
       <h2>おわりに</h2>
       <p>

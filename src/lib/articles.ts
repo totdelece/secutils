@@ -240,7 +240,7 @@ const articleSeo: Record<string, ArticleSeo> = {
   "vpn-basics": {
     title: "VPNの仕組み - IPsec・OpenVPN・WireGuard・プライバシーの基本",
     description:
-      "VPNの仕組み、IPsec、OpenVPN、WireGuard、リモートアクセス、通信暗号化、プライバシー面の誤解を初心者向けに解説します。",
+      "VPNの仕組み、IPsec・OpenVPN・WireGuard、リモートアクセス、プライバシー面の誤解を解説します。HTTPSでも接続先のサイト名（SNI）は平文で見えることと主要サイトのECH対応状況の実測、WireGuardのMTUがPPPoE回線で収まるかの計算、VPN機器がランサムウェアの侵入経路の55%を占めた警察庁の統計も載せています。",
   },
   "ipv4-vs-ipv6": {
     title: "IPv4 と IPv6 の違い - アドレス表記・NAT・SLAAC・NDPを比較",
@@ -786,10 +786,10 @@ export const articles: Article[] = [
     category: "network",
     title: "VPNの仕組み",
     description:
-      "IPsec、OpenVPN、WireGuard、リモートアクセス、プライバシー面の誤解を整理します。",
+      "IPsec、OpenVPN、WireGuard、リモートアクセス、プライバシー面の誤解を、SNI・ECH・MTUの実測を交えて整理します。",
     date: "2026-05-03",
-    updated: "2026-08-22",
-    readingMinutes: 8,
+    updated: "2026-12-12",
+    readingMinutes: 11,
     relatedTools: [],
   },
   {
