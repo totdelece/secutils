@@ -10,21 +10,21 @@ export default function Page() {
         多要素認証（MFA）を有効にしているのに、なぜアカウントが乗っ取られるのか——。その答えの多くは<strong>インフォスティーラー（情報窃取マルウェア）によるセッションCookieの窃取</strong>にあります。攻撃者はMFAを「突破」しているのではありません。<strong>すでに認証済みのセッションをまるごと盗んで、MFAを“迂回”している</strong>のです。
       </p>
       <p>
-        被害規模は桁違いです。2024年だけで<strong>4.3百万台の端末から39億件の認証情報</strong>が窃取され、1回の感染あたり平均<strong>1,861個のCookie</strong>が抜かれたと報告されています。2025年には窃取ログ（スティーラーログ）の流通が<strong>前年比72%増の5,170万件</strong>に達しました。本記事は、この「パスワードもMFAも要らない」侵入が成立する仕組みと、最新の防御（ChromeのDBSCなど）を実務目線で整理します。
+        被害規模は桁違いです。脅威インテリジェンス企業 KELA の報告では、2024年にインフォスティーラーに感染した端末は<strong>少なくとも430万台</strong>、そこから盗まれた認証情報は<strong>約3億3,000万件</strong>でした（これとは別に、認証情報のリストとして39億件が流通していたことも観測されています）。感染端末の約4割には企業の認証情報が含まれていました。本記事は、この「パスワードもMFAも要らない」侵入が成立する仕組みと、最新の防御（ChromeのDBSCなど）を実務目線で整理します。
       </p>
 
       <h2>インフォスティーラーとは</h2>
       <p>
-        インフォスティーラーは、感染した端末から認証情報を根こそぎ抜き取る情報窃取マルウェアです。2026年現在、<strong>LummaC2・StealC・RedLine・ACRStealer・Vidar</strong> といった系統が主流で、上位3種だけで感染の約75%を占めるとされます。多くは<strong>MaaS（Malware-as-a-Service）</strong>として月額250ドル前後で販売され、技術力の低い攻撃者でも使えます。
+        インフォスティーラーは、感染した端末から認証情報を根こそぎ抜き取る情報窃取マルウェアです。2026年現在、<strong>LummaC2・StealC・RedLine・ACRStealer・Vidar</strong> といった系統が主流で、KELA の2024年の集計では、Lumma・StealC・RedLine の上位3種で感染端末の75%以上を占めていました。多くは<strong>MaaS（Malware-as-a-Service）</strong>として月額数百ドル程度から販売され、技術力の低い攻撃者でも使えます。
       </p>
       <p>動作はおそろしく速く、静かです。典型的にはこう動きます。</p>
       <ol>
-        <li>端末で実行されると、<strong>30秒ほどで全ブラウザのセッションCookie・保存パスワード・オートフィル情報・暗号資産ウォレットを収集</strong>する。</li>
+        <li>端末で実行されると、<strong>短時間で、全ブラウザのセッションCookie・保存パスワード・オートフィル情報・暗号資産ウォレットを収集</strong>する。</li>
         <li>集めたデータ（スティーラーログ）を<strong>C2サーバへ送信</strong>する。</li>
         <li>痕跡を消すため<strong>自身を削除</strong>する。被害者は感染に気づかない。</li>
       </ol>
       <p>
-        盗まれたログは<strong>Telegramやダークウェブのマーケットで売買</strong>され、別の攻撃者が侵入の足場として使います。個人端末の感染から企業侵害までの平均日数は、わずか<strong>7日</strong>と報告されています。
+        盗まれたログは<strong>Telegramやダークウェブのマーケットで売買</strong>され、別の攻撃者が侵入の足場として使います。感染した人と、その Cookie で侵入する人は、別人であることが多いのです。
       </p>
 
       <h2>なぜMFAが効かないのか：pass-the-cookie</h2>
@@ -69,7 +69,7 @@ export default function Page() {
         この攻撃はクラウド環境でとくに厄介です。Varonis が報告した <strong>Cookie-Bite</strong> では、Microsoft Entra ID／Microsoft 365 のセッションCookie（ESTSAUTH 等）を盗んでリプレイし、<strong>MFAを回避したまま長期間クラウドにアクセスし続ける</strong>手口が示されました。SaaS全盛のいま、1枚のCookieが組織全体への通行証になり得ます。
       </p>
 
-      <h2>図解案：MFAの「守備範囲」と盗まれるポイント</h2>
+      <h2>図解：MFAの「守備範囲」と盗まれるポイント</h2>
       <pre>
         <code>{`時間 ──────────────────────────────────────────▶
  [ログイン] ←MFAが守る区間→ [認証完了] ── 以降はCookieで通過 ──
@@ -87,7 +87,7 @@ export default function Page() {
       <h2>防御策</h2>
       <h3>1. セッションを「端末に縛る」：DBSC とトークンバインディング</h3>
       <p>
-        最も本質的な対策が、<strong>Cookieを盗んでも他の端末では使えなくする</strong>ことです。Google は2026年4月、Chrome 146（Windows）で <strong>DBSC（Device Bound Session Credentials）</strong> を一般提供しました。DBSCは<strong>TPM などハードウェアに紐づく鍵でセッションを端末に暗号学的にバインド</strong>し、Cookieが流出しても<strong>別端末では無効</strong>にします。「盗まれてから検知する」発想から「盗まれても使えない」発想への転換です。
+        最も本質的な対策が、<strong>Cookieを盗んでも他の端末では使えなくする</strong>ことです。Google は2026年4月、Windows 版の Chrome 146 で <strong>DBSC（Device Bound Session Credentials）</strong> の一般提供を始め、5月には Google アカウント（Workspace と個人アカウント）で既定で有効にしました。DBSCは<strong>TPM などハードウェアに紐づく鍵でセッションを端末に暗号学的にバインド</strong>し、Cookieが流出しても<strong>別端末では無効</strong>にします。「盗まれてから検知する」発想から「盗まれても使えない」発想への転換です。
       </p>
       <p>
         ただし万能ではありません。<strong>攻撃者が感染端末そのもの上で操作する場合</strong>や、<strong>サイト側がDBSCに対応していない</strong>場合は守れません。サーバ・ブラウザ双方の実装が広がるまでは過渡期が続きます。
@@ -233,6 +233,29 @@ export default function Page() {
         にまとめています。扱った事案の確認手順は{" "}
         <a href="/learn/incidents">インシデント確認リファレンス</a>{" "}
         から横断で引けます。
+      </p>
+
+      <h2>実測: 手元の Chrome は何で守られているか</h2>
+      <p>
+        上の防御が、ふだん使っているブラウザで実際にどうなっているかを、2026年12月12日に手元の Windows 11 で確かめました（Cookie の中身は一切読んでいません）。
+      </p>
+      <pre><code>{`Chrome のバージョン            : 158
+Local State の os_crypt の鍵   : app_bound_encrypted_key あり / encrypted_key あり
+Cookie のファイル              : 約1.6MB（Default/Network/Cookies）
+起動中にコピーを試みる         : Device or resource busy（ロックされていてコピーできない）`}</code></pre>
+      <ul>
+        <li>
+          <strong>App-Bound Encryption は有効だった</strong>: 鍵の保存場所に <code>app_bound_encrypted_key</code> があり、Cookie を Chrome 自身にしか復号できない形で暗号化する仕組みが働いていました。一方で、従来の <code>encrypted_key</code> も残っています。古い形式で保存されたデータを読むためで、すべてが新しい方式に置き換わっているわけではありません
+        </li>
+        <li>
+          <strong>ファイルのロックは防御ではない</strong>: Chrome の起動中は Cookie のファイルがロックされ、別のプロセスからはコピーすらできませんでした。ただし、これはデータベースを壊さないための仕組みで、ブラウザを終了させればロックは外れます。「ブラウザが開いているから安全」ということにはなりません
+        </li>
+        <li>
+          <strong>DBSC はブラウザ側では使える状態</strong>: DBSC は Windows 版 Chrome 146 で一般提供が始まったので、158 なら対応しています。ただし DBSC が働くのは、<strong>サイト側が DBSC に対応しているときだけ</strong>です。Google アカウントは2026年5月から既定で有効になりましたが、ほかの多くのサービスの Cookie は、今も盗まれれば別の端末で使えます
+        </li>
+      </ul>
+      <p>
+        ここから分かるのは、<strong>ブラウザ側の対策は「端末の外へ持ち出したあとに使いにくくする」もの</strong>だということです。App-Bound Encryption はスティーラーが端末上で復号する手間を増やし、DBSC は持ち出した Cookie を別の端末で使えなくします。しかし、感染した端末の上で Chrome 自身に操作させる攻撃は、どちらも防げません。だから最後は、上の「盗まれたかどうかを確認する」手順のように、<strong>アカウント側のセッションを見て、切る</strong>ことが必要になります。
       </p>
 
       <h2>実体験：「新しいデバイスからログイン」通知で焦った話</h2>

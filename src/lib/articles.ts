@@ -296,7 +296,7 @@ const articleSeo: Record<string, ArticleSeo> = {
     title:
       "インフォスティーラーとセッションCookie窃取 - pass-the-cookieと、盗まれたかを確認する手順",
     description:
-      "インフォスティーラーがMFAを「突破」ではなく「迂回」する仕組みと、盗まれたかどうかを自分で確認する手順をまとめます。2026年時点では検知の前提が2つ崩れており、地理的に一致するプロキシのせいで impossible travel が出ず、App-Bound Encryption 以降はスティーラーが端末で復号しなくなったため端末側の痕跡も減りました。Microsoft Entra ID の Anomalous token 検知と非対話型サインインの読み方（機密クライアントのIPが当てにならない点を含む）、Googleアカウントでのセッション確認、そして「パスワード変更より先にセッション失効」という順序、DBSC・FIDO2・短命セッションによる防御まで整理します。",
+      "インフォスティーラーがMFAを「突破」ではなく「迂回」する仕組みと、盗まれたかどうかを自分で確認する手順をまとめます。2026年時点では検知の前提が2つ崩れており、地理的に一致するプロキシのせいで impossible travel が出ず、App-Bound Encryption 以降はスティーラーが端末で復号しなくなったため端末側の痕跡も減りました。Microsoft Entra ID の Anomalous token 検知と非対話型サインインの読み方（機密クライアントのIPが当てにならない点を含む）、Googleアカウントでのセッション確認、そして「パスワード変更より先にセッション失効」という順序、DBSC・FIDO2・短命セッションによる防御まで整理します。手元のChromeでApp-Bound EncryptionとDBSCの状態を確かめた結果も載せています。",
   },
   quishing: {
     title: "Quishing（QRコードフィッシング）とは - 急増する手口と回避テクニック・対策",
@@ -909,8 +909,8 @@ export const articles: Article[] = [
     description:
       "情報窃取マルウェアがMFAを突破ではなく迂回する仕組みと、盗まれたかどうかを確認する手順をまとめます。impossible travel は地理的に一致するプロキシで出なくなり、App-Bound Encryption 以降は端末側の復号痕跡も減りました。Entra ID の Anomalous token と非対話型サインインの読み方、Googleアカウントのセッション確認、そして「パスワード変更より先にセッション失効」という順序まで扱います。",
     date: "2026-05-30",
-    updated: "2026-12-04",
-    readingMinutes: 18,
+    updated: "2026-12-12",
+    readingMinutes: 20,
     relatedTools: ["cookie-parser"],
   },
   {
