@@ -481,8 +481,8 @@ export const articles: Article[] = [
     description:
       "2026年11月17日にV8（SY0-801）が登場しました。ただし対応言語は現時点で英語のみで、日本語版のSY0-701は2027年8月13日まで使えます。どちらを選ぶかの判断材料に加え、試験形式・5つの出題ドメイン・支援士やCISSPとの難易度比較・平日30分から回せる学習ロードマップを整理します。",
     date: "2026-08-29",
-    updated: "2026-12-04",
-    readingMinutes: 17,
+    updated: "2026-12-13",
+    readingMinutes: 10,
     relatedTools: ["password-generator", "security-headers", "cidr-calculator"],
   },
   {
