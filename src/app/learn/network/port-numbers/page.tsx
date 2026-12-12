@@ -21,7 +21,7 @@ export default function Page() {
       <p>
         IP アドレスは「サーバーマシン本体の住所」を指しますが、1 台のサーバーには複数のサービス（Web、SSH、メール、DB...）が同時に動いていることが普通です。届いたパケットを<strong>どのサービスに渡すか</strong>を決めるための番号がポート番号です。
       </p>
-      <pre><code>{`example.com (IP: 93.184.215.14)
+      <pre><code>{`example.com (IP: 192.0.2.10 ※説明用のアドレス)
 ├─ :22   → SSH デーモン
 ├─ :80   → HTTP サーバー
 ├─ :443  → HTTPS サーバー
@@ -140,6 +140,7 @@ export default function Page() {
       <ul>
         <li><strong>3000</strong>: Node.js / Next.js dev server</li>
         <li><strong>3306</strong>: MySQL</li>
+        <li><strong>3389</strong>: RDP（Windows のリモートデスクトップ）。インターネットに直接公開すると総当たりやランサムウェアの侵入口になりやすいので、VPN の内側に置く</li>
         <li><strong>5432</strong>: PostgreSQL</li>
         <li><strong>6379</strong>: Redis</li>
         <li><strong>8080 / 8443</strong>: 代替 HTTP / HTTPS（管理画面・テスト用）</li>
@@ -165,6 +166,61 @@ export default function Page() {
     ↑ OS が自動的に割り当てる`}</code></pre>
       <p>
         Linux のデフォルトは <code>32768-60999</code>、Windows は <code>49152-65535</code> あたりです。ブラウザでタブを大量に開くと、このポートが枯渇して通信できなくなる場合もあります（実用上はほぼ起きないが、サーバー側で大量にコネクションを張る用途では考慮が必要）。
+      </p>
+
+      <h3>実測: Windows で割り当てられるポートを見る</h3>
+      <p>
+        Windows では、一時ポートに使う範囲を <code>netsh</code> で確認できます。手元の Windows 11 の結果です（2026年12月12日）。
+      </p>
+      <pre><code>{`> netsh int ipv4 show dynamicport tcp
+
+Protocol tcp Dynamic Port Range
+---------------------------------
+Start Port      : 49152
+Number of Ports : 16384`}</code></pre>
+      <p>
+        49152 から 16384 個、つまり <strong>49152〜65535</strong> で、IANA の「Dynamic / Private」区分とぴったり一致しています。UDP も同じ範囲でした。
+      </p>
+      <p>
+        次に、Node.js から secutils.jp の 443 番へ5回続けて接続し、OS がクライアント側に割り当てたポートを表示しました（自宅 PC のアドレスは伏せています）。
+      </p>
+      <pre><code>{`client （自宅PC）:50362 -> 216.198.79.1:443
+client （自宅PC）:50363 -> 216.198.79.1:443
+client （自宅PC）:50364 -> 216.198.79.1:443
+client （自宅PC）:50365 -> 216.198.79.1:443
+client （自宅PC）:50366 -> 216.198.79.1:443`}</code></pre>
+      <p>
+        サーバー側は毎回 443 番で同じですが、クライアント側は 50362, 50363, … と接続ごとに別の番号が割り当てられました。どれも上の範囲に入っています。1つの通信は「送信元IP・送信元ポート・宛先IP・宛先ポート」の4つの組（と TCP/UDP の種別）で区別されるので、同じサイトへの接続が5本同時にあっても、クライアント側のポートが違えば混ざりません。
+      </p>
+      <p>
+        なお今回の観測では番号が1ずつ増えていましたが、一時ポートの番号が推測しやすいと、外部から通信に割り込む攻撃（DNS のキャッシュポイズニングなど）の成功率が上がります。そのため RFC 6056 は、送信元ポートの選び方を推測されにくくすることを推奨しており、DNS のリゾルバのように狙われやすいソフトウェアは、自分で送信元ポートをランダムに選ぶのが一般的です。
+      </p>
+
+      <h3>1つの接続を両側から見る</h3>
+      <p>
+        同じ PC の中で、3000 番で待ち受けるサーバー（開発中の Next.js と同じ番号）を立てて接続し、PowerShell の <code>Get-NetTCPConnection</code> で状態を表示しました（関係する行の抜粋）。
+      </p>
+      <pre><code>{`LocalAddress LocalPort RemoteAddress RemotePort       State
+------------ --------- ------------- ----------       -----
+127.0.0.1         3000 0.0.0.0                0      Listen
+127.0.0.1         3000 127.0.0.1          50367 Established
+127.0.0.1        50367 127.0.0.1           3000 Established`}</code></pre>
+      <ul>
+        <li>
+          <strong>Listen</strong>: サーバーが 3000 番で「受付窓口を開けて待っている」状態。相手はまだ決まっていないので 0.0.0.0:0
+        </li>
+        <li>
+          <strong>Established（サーバー側）</strong>: 3000 番の窓口に、50367 番から来た接続がつながった
+        </li>
+        <li>
+          <strong>Established（クライアント側）</strong>: 同じ接続を、クライアントの 50367 番の側から見た行。送信元と宛先が入れ替わっている
+        </li>
+      </ul>
+      <p>
+        サーバーの待ち受けは固定の番号（3000）、クライアントは一時ポート（50367）という役割分担が、1つの接続の両端としてそのまま見えます。「ポートが開いている」とは、この <strong>Listen の行がある</strong>ということです。
+      </p>
+      <p>
+        ちなみに secutils.jp では、80 番（HTTP）に接続すると <code>308 Permanent Redirect</code> で <code>https://secutils.jp/</code> へ転送され、ページ本体は 443 番（HTTPS）からだけ返ります。80 番は「HTTPS へ案内するためだけの窓口」として開いている、ということです。
       </p>
 
       <h2>ポートスキャンの基本</h2>

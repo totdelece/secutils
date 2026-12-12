@@ -215,7 +215,7 @@ const articleSeo: Record<string, ArticleSeo> = {
   "port-numbers": {
     title: "ポート番号とは - よく使う番号の一覧と仕組み（80・443・22・3389）",
     description:
-      "ポート番号の役割を、well-known / registered / dynamic の3区分から整理します。HTTP 80・HTTPS 443・SSH 22・RDP 3389 など実務で出てくる番号の一覧、なぜ1024番未満が特別扱いなのか、ポートスキャンで見られているものまで解説します。番号から用途を引く用途には、ブラウザ内で動くポート番号リファレンスも用意しています。",
+      "ポート番号の役割を、well-known / registered / dynamic の3区分から整理します。HTTP 80・HTTPS 443・SSH 22・RDP 3389 など実務で出てくる番号の一覧、なぜ1024番未満が特別扱いなのか、ポートスキャンで見られているものまで解説します。Windowsで実際に割り当てられる一時ポート（49152〜65535）や、1つの接続をサーバー側とクライアント側の両方から見た実測も載せています。番号から用途を引く用途には、ブラウザ内で動くポート番号リファレンスも用意しています。",
   },
   "nat-port-forwarding": {
     title: "NAT とポートフォワーディングの仕組み - NAPT・UPnP・CGNAT を解説",
@@ -733,8 +733,8 @@ export const articles: Article[] = [
     description:
       "well-known / registered / dynamic の3区分と、80・443・22・3389 など実務で出てくる番号を整理します。番号から用途を引くだけなら、ブラウザ内で動くポート番号リファレンスも使えます。",
     date: "2026-05-02",
-    updated: "2026-12-02",
-    readingMinutes: 7,
+    updated: "2026-12-12",
+    readingMinutes: 10,
     relatedTools: ["port-reference"],
   },
   {
