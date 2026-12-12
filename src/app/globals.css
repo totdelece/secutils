@@ -930,3 +930,390 @@ body::after {
   background-position: 0 50%;
   height: 6px;
 }
+
+/* ================================================================== *
+ * 読み物レイアウト（ReadingLayout）— 試験導入中。XSS 記事のみが使用。
+ * 方針: 装飾より可読性。グロー/グラデーション/英語ラベルを使わず、
+ * 和文の組版（字間・行間・行長）と情報の区別（危険/安全・検証・体験）を優先する。
+ * ================================================================== */
+
+.reading-stage {
+  --reading-font: var(--font-inter, "Inter"), "Hiragino Sans", "Hiragino Kaku Gothic ProN",
+    "BIZ UDPGothic", "BIZ UDPゴシック", "Noto Sans JP", Meiryo, sans-serif;
+  --reading-measure: 40em;
+  --reading-danger: #c2410c;
+  --reading-danger-soft: rgba(234, 88, 12, 0.08);
+  --reading-code-bg: #f4f6f8;
+  --reading-code-fg: #1b2230;
+  background: var(--bg-base);
+  color: var(--fg-secondary);
+  font-family: var(--reading-font);
+}
+
+:root.dark .reading-stage {
+  --reading-danger: #fb923c;
+  --reading-danger-soft: rgba(251, 146, 60, 0.09);
+  --reading-code-bg: #0f131b;
+  --reading-code-fg: #e6ebf2;
+}
+
+.reading-main {
+  max-width: var(--reading-measure);
+  font-size: 1.0625rem; /* 17px */
+}
+
+/* --- 見出しまわり --- */
+.reading-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  font-size: 0.8125rem;
+  color: var(--fg-subtle);
+}
+.reading-breadcrumb a:hover { color: var(--fg-primary); text-decoration: underline; }
+
+.reading-header h1 {
+  color: var(--fg-primary);
+  font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.25rem);
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  font-feature-settings: "palt";
+}
+
+.reading-lede {
+  margin-top: 1.25rem;
+  font-size: 1.0625rem;
+  line-height: 1.95;
+  letter-spacing: 0.03em;
+  color: var(--fg-secondary);
+}
+
+.reading-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-top: 1.5rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 0.8125rem;
+  color: var(--fg-subtle);
+}
+.reading-meta a { color: var(--fg-primary); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--border-strong); }
+
+/* --- 本文 --- */
+.reading-prose {
+  counter-reset: reading-section;
+  padding-top: 0.5rem;
+  line-height: 1.95;
+  letter-spacing: 0.03em;
+}
+
+.reading-prose > h2 {
+  counter-increment: reading-section;
+  margin-top: 4rem;
+  margin-bottom: 1.25rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--fg-primary);
+  font-size: 1.5rem;
+  line-height: 1.45;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  font-feature-settings: "palt";
+  scroll-margin-top: 96px;
+}
+.reading-prose > h2::before {
+  content: counter(reading-section) ".";
+  display: inline-block;
+  min-width: 1.6em;
+  margin-right: 0.15em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.reading-prose h3 {
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+  color: var(--fg-primary);
+  font-size: 1.1875rem;
+  line-height: 1.5;
+  font-weight: 700;
+  font-feature-settings: "palt";
+}
+
+.reading-prose p { margin: 0 0 1.4em; }
+
+.reading-prose ul,
+.reading-prose ol { margin: 0 0 1.5em; padding-left: 1.5em; }
+.reading-prose ul { list-style: disc; }
+.reading-prose ol { list-style: decimal; }
+.reading-prose li { padding-left: 0.25em; }
+.reading-prose li + li { margin-top: 0.4em; }
+.reading-prose li::marker { color: var(--fg-subtle); }
+
+.reading-prose strong { color: var(--fg-primary); font-weight: 700; }
+
+.reading-prose a,
+.reading-footer a,
+.reading-author a {
+  color: var(--accent-strong);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--accent) 50%, transparent);
+  text-underline-offset: 3px;
+}
+:root:not(.dark) .reading-prose a { color: var(--accent-strong); }
+.reading-prose a:hover,
+.reading-footer a:hover { text-decoration-color: currentColor; }
+
+.reading-prose :not(pre) > code {
+  border-radius: 4px;
+  background: var(--reading-code-bg);
+  padding: 0.12em 0.4em;
+  color: var(--fg-primary);
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+
+/* --- コード（ラベル付き・危険/安全） --- */
+.reading-code {
+  margin: 1.5rem 0 1.75rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--reading-code-bg);
+}
+.reading-code figcaption {
+  display: flex;
+  gap: 0.75rem;
+  align-items: baseline;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  color: var(--fg-muted);
+}
+.reading-code-tone { font-weight: 700; }
+.reading-code--bad { border-left: 3px solid var(--reading-danger); }
+.reading-code--bad .reading-code-tone { color: var(--reading-danger); }
+.reading-code--good { border-left: 3px solid var(--accent); }
+.reading-code--good .reading-code-tone { color: var(--accent-strong); }
+:root.dark .reading-code--good .reading-code-tone { color: var(--accent); }
+.reading-code pre {
+  margin: 0;
+  padding: 1rem;
+  overflow-x: auto;
+  color: var(--reading-code-fg);
+  font-family: var(--font-mono);
+  font-size: 0.875rem; /* 14px */
+  line-height: 1.7;
+  letter-spacing: 0;
+}
+
+/* --- 表 --- */
+.reading-table {
+  width: 100%;
+  margin: 1.5rem 0 1.75rem;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+}
+.reading-table th,
+.reading-table td {
+  padding: 0.7rem 0.85rem;
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: left;
+  vertical-align: top;
+}
+.reading-table thead th {
+  border-bottom: 2px solid var(--border-strong);
+  color: var(--fg-primary);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+.reading-table tbody th { color: var(--fg-primary); font-weight: 700; white-space: nowrap; }
+.reading-table caption {
+  caption-side: bottom;
+  padding-top: 0.6rem;
+  text-align: left;
+  font-size: 0.8125rem;
+  color: var(--fg-subtle);
+}
+@media (max-width: 640px) {
+  /* 狭い画面では 1 行を 1 枚のカードとして縦に並べる */
+  .reading-table--stack thead { display: none; }
+  .reading-table--stack tr { display: block; padding: 0.9rem 0; border-bottom: 1px solid var(--border-subtle); }
+  .reading-table--stack th,
+  .reading-table--stack td { display: block; padding: 0.1rem 0; border: 0; }
+  .reading-table--stack td::before {
+    content: attr(data-label) "：";
+    color: var(--fg-subtle);
+    font-size: 0.8125rem;
+  }
+}
+
+/* --- 要点 --- */
+.reading-keypoints {
+  margin: 0.5rem 0 2.5rem;
+  padding: 1.25rem 1.5rem 0.5rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--bg-elevated);
+}
+.reading-keypoints-title {
+  margin: 0 0 0.5rem !important;
+  color: var(--fg-primary);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.reading-keypoints ol { margin-bottom: 1rem; }
+
+/* --- 本文中の囲み（ツールで試す・運営メモ・確認した結果） --- */
+.reading-try,
+.reading-note,
+.reading-verified {
+  margin: 2rem 0;
+  padding: 1.1rem 1.35rem 0.2rem;
+  border-radius: 8px;
+  font-size: 0.96875rem;
+  line-height: 1.85;
+}
+.reading-aside-label {
+  margin: 0 0 0.4rem !important;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--fg-subtle);
+}
+.reading-try {
+  border: 1px solid color-mix(in oklab, var(--accent) 45%, var(--border-subtle));
+  background: var(--accent-soft);
+}
+.reading-try .reading-aside-label { color: var(--accent-strong); }
+:root.dark .reading-try .reading-aside-label { color: var(--accent); }
+.reading-try-title { margin-bottom: 0.6em !important; color: var(--fg-primary); font-weight: 700; }
+.reading-try-link { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; align-items: baseline; font-size: 0.875rem; }
+.reading-try-link a { font-weight: 700; }
+.reading-try-link span { color: var(--fg-subtle); font-size: 0.8125rem; }
+.reading-try .reading-code { margin: 0.75rem 0 1rem; background: var(--bg-elevated); }
+
+.reading-note {
+  border-left: 3px solid var(--fg-subtle);
+  background: var(--bg-sunken);
+}
+:root.dark .reading-note { background: var(--bg-elevated); }
+
+.reading-verified {
+  border: 1px dashed var(--border-strong);
+}
+
+/* --- 図 --- */
+.reading-figure { margin: 2rem 0 2.25rem; }
+.reading-figure > figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  color: var(--fg-subtle);
+}
+
+/* 攻撃の流れ図（横並びのステップ。狭い画面では縦） */
+.reading-flow {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--bg-elevated);
+}
+.reading-flow-lane { display: grid; gap: 0.5rem; }
+.reading-flow-name {
+  margin: 0 !important;
+  color: var(--fg-primary);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.reading-flow-name small { margin-left: 0.5rem; color: var(--fg-subtle); font-weight: 400; font-size: 0.8125rem; }
+.reading-flow-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+  counter-reset: none;
+}
+.reading-flow-steps li {
+  position: relative;
+  margin: 0 !important;
+  padding: 0.55rem 0.7rem !important;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  background: var(--bg-base);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+}
+.reading-flow-steps li::marker { content: none; }
+.reading-flow-steps li + li::before {
+  content: "→";
+  position: absolute;
+  left: -1.2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--fg-subtle);
+}
+.reading-flow-steps li.is-hit {
+  border-color: var(--reading-danger);
+  background: var(--reading-danger-soft);
+  color: var(--fg-primary);
+}
+.reading-flow-steps li.is-hit strong { color: var(--reading-danger); }
+@media (max-width: 640px) {
+  .reading-flow-steps { grid-template-columns: 1fr; gap: 1.1rem; }
+  .reading-flow-steps li + li::before { content: "↓"; left: 1rem; top: -1.15rem; transform: none; }
+}
+
+/* --- チェックリスト・参考資料 --- */
+.reading-prose .reading-checklist { list-style: none; padding-left: 0; }
+.reading-checklist li { position: relative; padding-left: 1.9em !important; }
+.reading-checklist li::before {
+  content: "";
+  position: absolute;
+  left: 0.15em;
+  top: 0.5em;
+  width: 1em;
+  height: 1em;
+  border: 1.5px solid var(--fg-subtle);
+  border-radius: 3px;
+}
+
+.reading-prose .reading-sources { font-size: 0.9375rem; line-height: 1.75; }
+.reading-sources li + li { margin-top: 0.75em !important; }
+.reading-sources span { display: block; color: var(--fg-subtle); font-size: 0.8125rem; }
+
+/* --- 記事の後ろ --- */
+.reading-footer {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 2px solid var(--border-strong);
+  font-size: 0.9375rem;
+  line-height: 1.85;
+}
+.reading-author p + p { margin-top: 0.6rem; }
+.reading-footer-label { margin-right: 0.5rem; color: var(--fg-subtle); font-size: 0.8125rem; }
+.reading-author-role { margin-left: 0.75rem; color: var(--fg-subtle); font-size: 0.8125rem; }
+.reading-disclaimer { color: var(--fg-subtle); font-size: 0.8125rem; line-height: 1.7; }
+.reading-footer-heading { margin-bottom: 0.75rem; color: var(--fg-primary); font-size: 1rem; font-weight: 700; }
+.reading-link-list { display: grid; gap: 1rem; }
+.reading-link-list a { font-weight: 700; }
+.reading-link-list span { display: block; color: var(--fg-muted); font-size: 0.875rem; line-height: 1.7; }
+.reading-footer a.reading-back { text-decoration: none; font-weight: 600; }
+.reading-table code { white-space: nowrap; overflow-wrap: normal; }

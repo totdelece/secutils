@@ -4,15 +4,25 @@ import { useEffect, useState } from "react";
 
 type Heading = { id: string; text: string; level: number };
 
-function useHeadings() {
+type TocOptions = {
+  /** 見出しを拾う本文のセレクタ（既定は従来の記事本文） */
+  rootSelector?: string;
+  /** h3 も目次に含めるか（既定 true） */
+  includeH3?: boolean;
+};
+
+function useHeadings({
+  rootSelector = ".article-prose",
+  includeH3 = true,
+}: TocOptions = {}) {
   const [headings, setHeadings] = useState<Heading[]>([]);
   const [activeId, setActiveId] = useState<string>("");
 
   useEffect(() => {
-    const root = document.querySelector(".article-prose");
+    const root = document.querySelector(rootSelector);
     if (!root) return;
     const nodes = Array.from(
-      root.querySelectorAll("h2, h3"),
+      root.querySelectorAll(includeH3 ? "h2, h3" : "h2"),
     ) as HTMLElement[];
     if (nodes.length === 0) return;
 
@@ -41,7 +51,7 @@ function useHeadings() {
     );
     nodes.forEach((node) => observer.observe(node));
     return () => observer.disconnect();
-  }, []);
+  }, [rootSelector, includeH3]);
 
   return { headings, activeId };
 }
@@ -55,15 +65,19 @@ function TocList({
   headings,
   activeId,
   onSelect,
+  numbered = false,
 }: {
   headings: Heading[];
   activeId: string;
   onSelect?: (id: string) => void;
+  numbered?: boolean;
 }) {
+  let h2Count = 0;
   return (
     <ul className="space-y-0.5 text-[13px]">
       {headings.map((h) => {
         const active = h.id === activeId;
+        const number = h.level === 2 ? ++h2Count : null;
         return (
           <li key={h.id}>
             <a
@@ -81,6 +95,9 @@ function TocList({
                   : "text-fg-muted hover:bg-bg-sunken/50 hover:text-fg-primary",
               ].join(" ")}
             >
+              {numbered && number !== null && (
+                <span className="mr-1.5 tabular-nums text-fg-subtle">{number}.</span>
+              )}
               {h.text}
             </a>
           </li>
@@ -90,9 +107,20 @@ function TocList({
   );
 }
 
-export function ArticleTocDesktop() {
-  const { headings, activeId } = useHeadings();
+export function ArticleTocDesktop({
+  plain = false,
+  ...options
+}: TocOptions & { plain?: boolean } = {}) {
+  const { headings, activeId } = useHeadings(options);
   if (headings.length === 0) return null;
+  if (plain) {
+    return (
+      <nav aria-label="目次" className="border-l border-border-subtle pl-4">
+        <div className="mb-3 text-[12px] font-bold text-fg-primary">目次</div>
+        <TocList headings={headings} activeId={activeId} numbered />
+      </nav>
+    );
+  }
   return (
     <div className="article-side-panel rounded-xl p-5">
       <div className="mb-3 text-[10px] font-semibold uppercase tracking-wider text-fg-subtle">
@@ -105,8 +133,11 @@ export function ArticleTocDesktop() {
   );
 }
 
-export function ArticleTocMobile() {
-  const { headings, activeId } = useHeadings();
+export function ArticleTocMobile({
+  numbered = false,
+  ...options
+}: TocOptions & { numbered?: boolean } = {}) {
+  const { headings, activeId } = useHeadings(options);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -156,6 +187,7 @@ export function ArticleTocMobile() {
                 headings={headings}
                 activeId={activeId}
                 onSelect={() => setOpen(false)}
+                numbered={numbered}
               />
             </nav>
           </div>
