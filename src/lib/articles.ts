@@ -170,7 +170,7 @@ const articleSeo: Record<string, ArticleSeo> = {
   "public-key-crypto": {
     title: "公開鍵暗号の基本 - RSA・ECDSA・Ed25519・署名・鍵交換を解説",
     description:
-      "公開鍵暗号の仕組み、RSA、ECDSA、Ed25519、鍵交換、電子署名、証明書の役割を開発者向けに日本語で整理します。",
+      "公開鍵暗号の仕組み、RSA・ECDSA・Ed25519、鍵交換、電子署名、証明書の役割を整理します。4方式の鍵と署名の大きさ・速度の実測、secutils.jpの証明書チェーン、実際の接続で耐量子のハイブリッド鍵交換（X25519MLKEM768）が使われていた確認結果も載せています。",
   },
   "oauth-oidc": {
     title: "OAuth 2.0 と OpenID Connect 入門 - 認可・認証・PKCE の違い",
@@ -634,8 +634,8 @@ export const articles: Article[] = [
     description:
       "RSA、ECDSA、Ed25519、鍵交換、署名、証明書の役割を開発者向けに整理します。",
     date: "2026-05-08",
-    updated: "2026-08-22",
-    readingMinutes: 9,
+    updated: "2026-12-12",
+    readingMinutes: 13,
     relatedTools: ["hmac"],
   },
   {

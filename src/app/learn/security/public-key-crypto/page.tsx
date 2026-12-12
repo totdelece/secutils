@@ -166,6 +166,71 @@ ssh-keygen -t ed25519 -C "your_email@example.com"`}</code></pre>
         SSH 鍵を作る時は <code>-t ed25519</code> を指定するのが現代の標準。古い RSA 鍵を使い続けている場合は乗り換えを検討。
       </p>
 
+      <h3>実測: 4つの方式で鍵と署名の大きさ・速さを比べる</h3>
+      <p>
+        「楕円曲線は鍵が短くて速い」は本当か、Node.js（v24.15.0、OpenSSL 3.5.5）で鍵を作り、同じメッセージに署名と検証を繰り返して測りました（数百回の平均。手元の Windows PC での値なので、絶対値より<strong>比率</strong>を見てください）。
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>方式</th>
+            <th>鍵の生成</th>
+            <th>公開鍵の大きさ</th>
+            <th>署名の大きさ</th>
+            <th>署名</th>
+            <th>検証</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>RSA-2048</td>
+            <td>37.93 ms</td>
+            <td>294 B</td>
+            <td>256 B</td>
+            <td>0.396 ms</td>
+            <td>0.025 ms</td>
+          </tr>
+          <tr>
+            <td>RSA-3072</td>
+            <td>123.59 ms</td>
+            <td>422 B</td>
+            <td>384 B</td>
+            <td>0.840 ms</td>
+            <td>0.052 ms</td>
+          </tr>
+          <tr>
+            <td>ECDSA P-256</td>
+            <td>0.34 ms</td>
+            <td>91 B</td>
+            <td>71 B</td>
+            <td>0.029 ms</td>
+            <td>0.078 ms</td>
+          </tr>
+          <tr>
+            <td>Ed25519</td>
+            <td>0.09 ms</td>
+            <td>44 B</td>
+            <td>64 B</td>
+            <td>0.042 ms</td>
+            <td>0.113 ms</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        読み取れることは3つです。
+      </p>
+      <ul>
+        <li>
+          <strong>鍵の生成は桁違い</strong>: RSA は大きな素数を探す必要があるので、RSA-3072 では Ed25519 の1,000倍以上かかりました。鍵長を 2048 → 3072 に上げるだけで約3倍遅くなります
+        </li>
+        <li>
+          <strong>大きさも数倍違う</strong>: Ed25519 の公開鍵（44バイト、DER 形式）は RSA-3072 の約1/10、署名も約1/6です。証明書や JWT のように、署名が通信のたびに送られる場面ではこの差が効きます
+        </li>
+        <li>
+          <strong>ただし「RSA はすべて遅い」わけではない</strong>: 検証だけは RSA が最速でした（RSA-2048 で 0.025ms）。RSA の検証は小さな公開指数（65537）での計算なので軽く、重いのは秘密鍵を使う署名の側です。「サーバーが1回署名し、大勢のクライアントが検証する」用途では、RSA の検証の速さが今も利点になります
+        </li>
+      </ul>
+
       <h2>鍵交換（Key Exchange）: HTTPS の核心</h2>
       <p>
         公開鍵暗号は遅いので、HTTPS では「公開鍵暗号で<strong>共通鍵を作って</strong>、以降は共通鍵で高速通信」というハイブリッド構成を取ります。この「共通鍵を作る」プロセスが<strong>鍵交換</strong>。
@@ -221,6 +286,16 @@ Bob:   緑色 + 自分の秘密の色 → 茶色
       </ol>
       <p>
         Let's Encrypt が無料で証明書を発行するようになって、HTTPS 化のハードルが大幅に下がりました。詳しくは <Link href="/learn/network/https-tls">HTTPS と TLS の仕組み</Link> 参照。
+      </p>
+      <p>
+        実例として、このサイト secutils.jp に接続したときにサーバーが送ってきた証明書の連なり（チェーン）を Node.js で表示しました（2026年12月12日）。
+      </p>
+      <pre><code>{`[0] secutils.jp   ← 発行者: YR2（Let's Encrypt）     RSA 2048ビット  2026-11-29 〜 2027-02-27
+[1] YR2           ← 発行者: Root YR（ISRG）           RSA 2048ビット  2025-09-03 〜 2028-09-02
+[2] Root YR       ← 発行者: ISRG Root X1              RSA 4096ビット  2026-05-13 〜 2032-09-02
+[3] ISRG Root X1  ← 発行者: ISRG Root X1（自分自身）  RSA 4096ビット  2015-06-04 〜 2035-06-04`}</code></pre>
+      <p>
+        サイトの証明書を中間の認証局が署名し、その中間を上位の認証局が署名し、最後は自分で自分に署名した<strong>ルート証明書</strong>に行き着きます。ブラウザや OS は、このルートを「信頼する認証局の一覧」として最初から持っているので、そこから順に署名を検証できれば、secutils.jp の公開鍵を信頼できる、という仕組みです。サイトの証明書は約90日で期限が切れる短い証明書で、Vercel が自動で更新しています。上の段に行くほど鍵が長く（4096ビット）、有効期限も長いのは、ルートほど作り直しが大変だからです。
       </p>
 
       <h2>HMAC と公開鍵署名の違い</h2>
@@ -291,6 +366,22 @@ Bob:   緑色 + 自分の秘密の色 → 茶色
       <p>
         Google Chrome / Cloudflare はすでに <strong>X25519 + ML-KEM のハイブリッド鍵交換</strong>を実運用に投入しています。「今盗まれた暗号文を量子計算機ができた未来で復号する（Harvest Now, Decrypt Later）」攻撃への対策として、機密性が長期に求められる通信から優先的に切り替えが進んでいます。
       </p>
+      <p>
+        これは特別なサイトだけの話ではありません。OpenSSL 3.5.5 の <code>s_client</code> で secutils.jp と Google に接続すると、どちらも耐量子のハイブリッド鍵交換が使われていました（2026年12月12日）。
+      </p>
+      <pre><code>{`$ openssl s_client -connect secutils.jp:443 -servername secutils.jp
+Peer signature type: rsa_pss_rsae_sha256
+Negotiated TLS1.3 group: X25519MLKEM768
+
+$ openssl s_client -connect www.google.com:443 -servername www.google.com
+Peer signature type: ecdsa_secp256r1_sha256
+Negotiated TLS1.3 group: X25519MLKEM768`}</code></pre>
+      <p>
+        <code>X25519MLKEM768</code> は、従来の楕円曲線の鍵交換（X25519）と耐量子の ML-KEM-768 を<strong>組み合わせた</strong>方式です。どちらか一方が破られても、もう一方が安全なら共有鍵は守られます。個人運営のこのサイトでも、ホスティング先（Vercel）とクライアントの両方が対応していれば、設定なしで耐量子の鍵交換になっていたわけです。
+      </p>
+      <p>
+        一方で、<code>Peer signature type</code>（サーバーが本人であることを示す署名）は RSA（secutils.jp）と ECDSA（Google）のままで、耐量子にはなっていません。これは優先順位の問題です。暗号文は「今」盗まれて「将来」解読されうるので鍵交換は急ぐ必要がありますが、署名による本人確認は接続している<strong>その瞬間</strong>に偽造できなければよいので、量子計算機が実際に現れるまでは従来の署名でも守れます。耐量子の署名（ML-DSA）は署名が数KBと大きく、証明書のチェーン全体を置き換える影響も大きいため、移行はこれからです。
+      </p>
 
       <h2>実用上の注意点</h2>
       <ul>
@@ -298,7 +389,7 @@ Bob:   緑色 + 自分の秘密の色 → 茶色
           <strong>鍵の保管</strong>: 秘密鍵が漏れたら全てが終わり。<code>~/.ssh/id_ed25519</code> はパーミッション 600 必須、生成時にパスフレーズを設定するのが推奨
         </li>
         <li>
-          <strong>古い鍵の更新</strong>: RSA-1024 や DSA は破られている。SSH/PGP/SSL の古い鍵は Ed25519 / RSA-3072+ に作り直す
+          <strong>古い鍵の更新</strong>: RSA-1024 はまだ公開の場で素因数分解された記録はありませんが（公開の最大記録は 2020年の RSA-250 = 829ビット）、すでに安全な鍵長とはみなされません。DSA は OpenSSH で 2015年に既定で無効になり、2025年4月の OpenSSH 10.0 で完全に削除されました。SSH/PGP/SSL の古い鍵は Ed25519 / RSA-3072+ に作り直す
         </li>
         <li>
           <strong>独自実装は避ける</strong>: 公開鍵暗号の実装は数学的にも実装的にも非常に難しい。<code>libsodium</code> / <code>OpenSSL</code> / 言語標準ライブラリを使う
