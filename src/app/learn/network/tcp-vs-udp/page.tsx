@@ -102,6 +102,76 @@ export default function Page() {
         </tbody>
       </table>
 
+      <h2>実験: 同じ問い合わせを UDP と TCP で送り比べる</h2>
+      <p>
+        「UDP は速い」と言われても、どのくらい違うのかは測ってみないと分かりません。そこで、<strong>まったく同じ DNS の問い合わせ</strong>（このサイト secutils.jp の A レコード）を、Google Public DNS（<code>8.8.8.8</code>）へ UDP と TCP の両方で送り、答えが返ってくるまでの時間を測りました。Node.js の標準モジュール（<code>dgram</code> と <code>net</code>）で書いた30行ほどのスクリプトで、UDP と TCP を交互に30回ずつ送っています（2026年12月12日、自宅の固定回線から）。
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>測定項目（30回の中央値）</th>
+            <th>1回目</th>
+            <th>2回目</th>
+            <th>3回目</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>UDP: 送信 → 答えが届くまで</td>
+            <td>6.7 ms</td>
+            <td>6.1 ms</td>
+            <td>6.2 ms</td>
+          </tr>
+          <tr>
+            <td>TCP: 接続（3-way handshake）が終わるまで</td>
+            <td>6.0 ms</td>
+            <td>6.0 ms</td>
+            <td>5.7 ms</td>
+          </tr>
+          <tr>
+            <td>TCP: 接続 → 送信 → 答えが届くまで</td>
+            <td>12.0 ms</td>
+            <td>11.7 ms</td>
+            <td>11.8 ms</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        結果はとても素直でした。
+      </p>
+      <ul>
+        <li>
+          <strong>UDP は1往復で終わる</strong>: 問い合わせを投げて、答えが返ってくるだけなので約6ms
+        </li>
+        <li>
+          <strong>TCP は接続だけで1往復かかる</strong>: SYN を送って SYN/ACK が返ってくるまでで、UDP の問い合わせ全体とほぼ同じ約6ms
+        </li>
+        <li>
+          <strong>TCP は合計で2往復、ちょうど約2倍</strong>: 接続の1往復と、問い合わせの1往復で約12ms
+        </li>
+      </ul>
+      <p>
+        つまり、1回の質問と答えで終わる通信では、<strong>TCP の「接続を張る」コストが、そのまま通信全体の時間を2倍にする</strong>ということです。DNS のように1日に何千回も発生する小さな問い合わせで UDP が使われる理由が、数字で確認できます。逆に、大きなファイルのように接続を1回張ってから大量のデータを送る通信なら、最初の1往復の差は全体から見ればわずかです。
+      </p>
+      <p>
+        送ったデータの大きさも比べました。問い合わせの本体は UDP で 29 バイト、TCP では 31 バイトでした。TCP では区切りのない「バイトの流れ」としてデータが届くため、DNS over TCP では先頭に「この後ろに何バイト続くか」を示す 2 バイトの長さを付ける決まりになっています（RFC 1035）。UDP は1回の送信がそのまま1つの塊（データグラム）として届くので、この長さは要りません。
+      </p>
+      <blockquote>
+        <p>
+          DNS は「UDP の代表例」として紹介されますが、TCP も使います。応答が大きすぎて UDP に収まらないとき（応答に TC フラグが立ったとき）や、ゾーン転送のときは TCP に切り替わり、DNS サーバーは TCP にも対応する必要があります（RFC 7766）。上の実験で TCP でも問題なく答えが返ってきたのはこのためです。
+        </p>
+      </blockquote>
+
+      <h3>HTTPS の接続でも同じ「往復」が見える</h3>
+      <p>
+        <code>curl</code> には、接続の各段階が何秒目に終わったかを表示する機能があります。secutils.jp に接続したときの結果（3回目の測定）は次のとおりでした。
+      </p>
+      <pre><code>{`$ curl -s -o /dev/null -w "dns=%{time_namelookup} tcp=%{time_connect} tls=%{time_appconnect} ttfb=%{time_starttransfer}\\n" https://secutils.jp/
+dns=0.014684 tcp=0.020767 tls=0.048196 ttfb=0.059247`}</code></pre>
+      <p>
+        名前解決（UDP の DNS）が 14.7ms 目に終わり、そこから TCP の接続に約6ms、続く TLS の暗号化の準備に約27ms かかって、ようやく HTML の最初の1バイトが 59.2ms 目に届いています。ページの中身を送る前に、TCP と TLS の「準備の往復」が積み重なっているのが分かります。これを減らすために作られたのが、次に紹介する QUIC です。
+      </p>
+
       <h2>用途別: どちらを選ぶか</h2>
       <h3>TCP が向いているもの</h3>
       <ul>
@@ -154,7 +224,21 @@ export default function Page() {
 
       <h2>「TCP と UDP のいいとこ取り」を狙うプロトコル</h2>
       <p>
-        近年は <strong>QUIC</strong> という新しいプロトコルが台頭しています。QUIC は UDP の上で動く独自プロトコルで、UDP の軽さを活かしつつ、TCP のような信頼性・暗号化（TLS 1.3 込み）・多重化を実現しています。HTTP/3 はこの QUIC の上で動いており、Google・Cloudflare 等が積極採用しています。
+        近年は <strong>QUIC</strong> という新しいプロトコルが台頭しています。QUIC は UDP の上で動く独自プロトコルで、UDP の軽さを活かしつつ、TCP のような信頼性・暗号化（TLS 1.3 込み）・多重化を実現しています。HTTP/3 はこの QUIC の上で動いています。QUIC は TCP の接続と TLS の準備を1つにまとめるので、上で測った「TCP で1往復、TLS でさらに往復」という積み重ねが減ります。
+      </p>
+      <p>
+        サイトが HTTP/3 に対応しているかは、応答ヘッダーの <code>Alt-Svc</code> で分かります。実際に確認した結果は次のとおりです（2026年12月12日）。
+      </p>
+      <pre><code>{`$ curl -sI https://www.google.com/     | grep -i alt-svc
+Alt-Svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+
+$ curl -sI https://www.cloudflare.com/ | grep -i alt-svc
+alt-svc: h3=":443"; ma=86400
+
+$ curl -sI https://secutils.jp/        | grep -i alt-svc
+（出力なし）`}</code></pre>
+      <p>
+        Google と Cloudflare は「443番ポートで HTTP/3（h3）も使えます」と案内していますが、このサイト（Vercel で配信）の応答には <code>Alt-Svc</code> がなく、HTTP/3 は案内されていませんでした。ブラウザは多くの場合、最初は TCP で接続し、<code>Alt-Svc</code> を見つけてから QUIC（UDP）を試すので、このサイトへのアクセスは TCP のまま、ということになります。
       </p>
       <p>
         つまり「UDP は雑な代替」ではなく、<strong>新しい高機能プロトコルの土台</strong>としても活用されているわけです。

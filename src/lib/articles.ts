@@ -195,7 +195,7 @@ const articleSeo: Record<string, ArticleSeo> = {
   "tcp-vs-udp": {
     title: "TCP と UDP の違い - 信頼性・速度・用途別の使い分け",
     description:
-      "TCPとUDPの違いを、信頼性、速度、再送制御、順序保証、HTTP、DNS、動画配信、QUICなどの用途からわかりやすく比較します。",
+      "TCPとUDPの違いを、信頼性・再送・順序保証・用途から比較します。同じDNS問い合わせをUDPとTCPで30回ずつ送った実測（UDP約6ms・TCP約12ms）で接続コストを数字で確かめ、curlで見るHTTPSの往復、Alt-SvcでのHTTP/3対応の確認方法まで解説します。",
   },
   "dns-basics": {
     title: "DNSの仕組み - 名前解決の流れ・レコード種別・キャッシュを解説",
@@ -687,10 +687,10 @@ export const articles: Article[] = [
     category: "network",
     title: "TCP と UDP の違い",
     description:
-      "信頼性と速度のトレードオフ、HTTP、DNS、動画配信、QUICなど用途別の選び方を説明します。",
+      "同じDNS問い合わせをUDPとTCPで送り比べた実測で、接続コストの違いと用途別の選び方を説明します。",
     date: "2026-05-02",
-    updated: "2026-08-22",
-    readingMinutes: 7,
+    updated: "2026-12-12",
+    readingMinutes: 10,
     relatedTools: [],
   },
   {
