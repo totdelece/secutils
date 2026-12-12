@@ -250,7 +250,7 @@ const articleSeo: Record<string, ArticleSeo> = {
   "firewall-basics": {
     title: "ファイアウォールの基本 - ステートフル・WAF・セキュリティグループ",
     description:
-      "ファイアウォールの種類、ステートレス、ステートフル、L7、WAF、クラウドのセキュリティグループまで、通信制御の基本を解説します。",
+      "ファイアウォールの種類（ステートレス・ステートフル・L7/WAF）とクラウドのセキュリティグループを解説します。Windowsの既定（受信拒否・送信許可、ただし有効な受信ルールの大半は許可の例外）、REJECTとDROPで応答が9msとタイムアウトに分かれる実測、静的サイトに攻撃っぽいリクエストを送った結果からWAFの役割を考えます。",
   },
   "dhcp-basics": {
     title: "DHCP の仕組み - Discover・Offer・Request・Ack とIP自動割り当て",
@@ -808,10 +808,10 @@ export const articles: Article[] = [
     category: "network",
     title: "ファイアウォールの基本",
     description:
-      "ステートレス、ステートフル、L7、WAF、クラウドのセキュリティグループまで整理します。",
+      "ステートレス、ステートフル、L7、WAF、クラウドのセキュリティグループまで、手元のPCとこのサイトでの実測を交えて整理します。",
     date: "2026-05-03",
-    updated: "2026-08-22",
-    readingMinutes: 8,
+    updated: "2026-12-12",
+    readingMinutes: 11,
     relatedTools: [],
   },
   {
