@@ -591,8 +591,8 @@ export const articles: Article[] = [
     description:
       "多要素認証の方式ごとの強み、フィッシング耐性、復旧手段を比較して選び方を整理します。",
     date: "2026-05-08",
-    updated: "2026-12-12",
-    readingMinutes: 11,
+    updated: "2026-12-13",
+    readingMinutes: 13,
     relatedTools: ["totp"],
   },
   {
