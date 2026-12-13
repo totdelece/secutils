@@ -998,8 +998,8 @@ export const articles: Article[] = [
     description:
       "情報処理安全確保支援士・CISSP・CompTIA Security+・CEH・OSCP・AWS Security Specialtyなど主要セキュリティ資格を難易度・費用・実務経験要件・キャリアへの影響で比較します。",
     date: "2026-06-01",
-    updated: "2026-12-12",
-    readingMinutes: 14,
+    updated: "2026-12-13",
+    readingMinutes: 10,
     relatedTools: [],
   },
   {

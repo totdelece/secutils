@@ -1,271 +1,328 @@
-import { ArticleLayout } from "../../_components/ArticleLayout";
+import Link from "next/link";
+import {
+  ArticleFaq,
+  Checklist,
+  KeyPoints,
+  ReadingLayout,
+  Sources,
+} from "../../_components/ReadingLayout";
 import { getArticle } from "@/lib/articles";
 
 const article = getArticle("security", "security-certification-guide")!;
 
 export default function Page() {
   return (
-    <ArticleLayout article={article} faqInBody>
-      <h2>セキュリティ資格を取る前に知っておくこと</h2>
-      <p>
-        「セキュリティ資格を取りたいけど何から始めればいい？」は多くの人が抱える疑問です。情報処理安全確保支援士・CISSP・CompTIA Security+・CEH・OSCP など、選択肢は多く、それぞれ難易度・費用・取得条件・業界での評価が大きく異なります。
-      </p>
-      <p>
-        資格は「目的のための手段」であり、何を目指すかによって最適な資格が変わります。本記事では主要なセキュリティ資格を比較し、自分のキャリアステージと目標に合った資格を選ぶための判断材料を提供します。
-      </p>
+    <ReadingLayout
+      article={article}
+      related={[
+        "sc-exam-guide",
+        "cissp-guide",
+        "comptia-security-plus-guide",
+        "owasp-top-10",
+        "incident-response-guide",
+      ]}
+      lede={
+        <p>
+          情報処理安全確保支援士、CISSP、CompTIA Security+、CEH、OSCP、AWS のセキュリティ資格。選択肢は多く、難しさ、費用、受験の条件、評価される場面がそれぞれ違います。資格は目的のための手段なので、何を目指すかで選ぶべきものが変わります。この記事では主要な資格を比べ、自分の立場と目標に合う資格を選ぶための材料を、各資格の公式情報で確かめた内容でまとめます。
+        </p>
+      }
+    >
+      <KeyPoints>
+        <li>
+          国内でセキュリティの専門性を示すなら情報処理安全確保支援士、海外や管理職を目指すなら CISSP、入門で区切りをつけるなら CompTIA Security+、攻撃の実技を示すなら OSCP が軸になります。
+        </li>
+        <li>
+          CISSP は認定に5年の実務経験が必要です。経験を積みながら支援士や Security+ を先に取る順番が組みやすいでしょう。
+        </li>
+        <li>
+          試験の形式や費用は頻繁に変わります。2026年だけでも、支援士の CBT 化、Security+ の新版、CISSP の要綱改定の発表がありました。申し込む前に必ず公式で確認してください。
+        </li>
+      </KeyPoints>
 
-      <h2>主要セキュリティ資格の一覧比較</h2>
-      <table>
+      <h2>主要な資格の一覧</h2>
+      <table className="reading-table reading-table--stack">
+        <caption>表1　主要なセキュリティ資格の比較（2026年12月時点）</caption>
         <thead>
           <tr>
-            <th>資格名</th>
-            <th>主催</th>
-            <th>難易度</th>
-            <th>実務経験要件</th>
-            <th>受験費用</th>
-            <th>国際通用性</th>
+            <th scope="col">資格</th>
+            <th scope="col">認定する団体</th>
+            <th scope="col">実務経験</th>
+            <th scope="col">受験料（公式で確認できたもの）</th>
+            <th scope="col">評価される場面</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>情報処理安全確保支援士</td>
-            <td>IPA（日本）</td>
-            <td>中〜高</td>
-            <td>不要</td>
-            <td>約7,500円</td>
-            <td>主に国内</td>
+            <th scope="row">情報処理安全確保支援士</th>
+            <td data-label="団体">IPA（日本）</td>
+            <td data-label="実務経験">不要</td>
+            <td data-label="受験料">7,500円</td>
+            <td data-label="評価">主に国内</td>
           </tr>
           <tr>
-            <td>CISSP</td>
-            <td>(ISC)²（国際）</td>
-            <td>高</td>
-            <td>5年（2ドメイン以上）</td>
-            <td>約$749（約12万円）</td>
-            <td>非常に高い</td>
+            <th scope="row">CISSP</th>
+            <td data-label="団体">ISC2（米国）</td>
+            <td data-label="実務経験">認定に5年（受験は経験なしで可）</td>
+            <td data-label="受験料">US$749（アジア太平洋）</td>
+            <td data-label="評価">国際的。管理職・CISO</td>
           </tr>
           <tr>
-            <td>CompTIA Security+</td>
-            <td>CompTIA（国際）</td>
-            <td>低〜中</td>
-            <td>不要（2年推奨）</td>
-            <td>約$392（約6万円）</td>
-            <td>高い</td>
+            <th scope="row">CompTIA Security+</th>
+            <td data-label="団体">CompTIA（米国）</td>
+            <td data-label="実務経験">不要（2年の実務経験を推奨）</td>
+            <td data-label="受験料">公式の価格表で確認</td>
+            <td data-label="評価">国際的。入門〜中級</td>
           </tr>
           <tr>
-            <td>CEH（Certified Ethical Hacker）</td>
-            <td>EC-Council</td>
-            <td>中</td>
-            <td>2年推奨</td>
-            <td>約$950（約15万円）</td>
-            <td>中程度</td>
+            <th scope="row">CompTIA CySA+</th>
+            <td data-label="団体">CompTIA（米国）</td>
+            <td data-label="実務経験">不要（SOC や脆弱性分析の約4年を推奨）</td>
+            <td data-label="受験料">公式の価格表で確認</td>
+            <td data-label="評価">国際的。SOC・分析</td>
           </tr>
           <tr>
-            <td>OSCP</td>
-            <td>Offensive Security</td>
-            <td>非常に高</td>
-            <td>不要（実技力必須）</td>
-            <td>約$1,499（約24万円、コース込）</td>
-            <td>高い（ペネトレーション専門）</td>
+            <th scope="row">CEH</th>
+            <td data-label="団体">EC-Council</td>
+            <td data-label="実務経験">公式で確認</td>
+            <td data-label="受験料">公式で確認</td>
+            <td data-label="評価">攻撃手法の知識</td>
           </tr>
           <tr>
-            <td>AWS Security Specialty</td>
-            <td>Amazon Web Services</td>
-            <td>中〜高</td>
-            <td>5年のIT・2年のAWSセキュリティ推奨</td>
-            <td>約$300（約5万円）</td>
-            <td>AWS環境で非常に高い</td>
+            <th scope="row">OSCP</th>
+            <td data-label="団体">OffSec</td>
+            <td data-label="実務経験">不要（実技力が前提）</td>
+            <td data-label="受験料">コースと試験のセットで US$1,749</td>
+            <td data-label="評価">ペネトレーションテスト</td>
           </tr>
           <tr>
-            <td>CompTIA CySA+</td>
-            <td>CompTIA（国際）</td>
-            <td>中</td>
-            <td>不要（4年推奨）</td>
-            <td>約$392（約6万円）</td>
-            <td>高い</td>
+            <th scope="row">AWS Certified Security – Specialty</th>
+            <td data-label="団体">Amazon Web Services</td>
+            <td data-label="実務経験">IT セキュリティ5年、AWS の保護2年以上を推奨</td>
+            <td data-label="受験料">US$300</td>
+            <td data-label="評価">AWS 環境</td>
           </tr>
         </tbody>
       </table>
       <p>
-        費用は為替レートにより変動します。試験費用のほか、テキスト・学習コース費用も考慮してください。
+        ドル建ての受験料は、円での金額が為替で変わります。受験料のほか、教材やコースの費用もかかります。CompTIA と EC-Council の受験料は、今回の確認で公式の金額を読み取れなかったため、表に載せていません。
       </p>
 
-      <h2>資格別の詳細解説</h2>
+      <h2>資格ごとの特徴</h2>
 
       <h3>情報処理安全確保支援士（登録セキスペ）</h3>
       <p>
-        <strong>こんな人に向いている</strong>: 日本国内でのセキュリティキャリアを築きたい人・情シス担当者・コンプライアンス対応が必要な業種
+        <strong>向いている人</strong>：日本国内でセキュリティの仕事を続けたい人、情報システム部門の担当者、法令や取引先の要件に応える必要がある業種の人。
       </p>
       <ul>
-        <li>IPA（情報処理推進機構）が認定する国家資格。年2回（春・秋）実施</li>
-        <li>午前I・午前II（多肢選択式）＋午後（記述式）の3区分構成</li>
-        <li>合格率は約20〜22%。受験料は7,500円と他国際資格より圧倒的に安い</li>
-        <li>3年ごとの更新講習が必要（登録しない場合は試験合格のみでもキャリアに使える）</li>
-        <li>国内の求人では「情報処理安全確保支援士歓迎」の記載が増加中</li>
+        <li>IPA（情報処理推進機構）が実施する国家試験です。2026年度から CBT 方式になり、前期と後期の年2回、決められた期間の中で受験します。</li>
+        <li>試験は、科目A-1（多肢選択式・50分・30問）、科目A-2（多肢選択式・40分・25問）、科目B（記述式・150分・4問中2問を解答）で構成されます。以前の「午前I・午前II・午後」という区分は使われていません。</li>
+        <li>受験手数料は7,500円（非課税）で、海外の資格と比べて大幅に安く受けられます。合格率などの統計は IPA が公表しており、<Link href="/learn/security/sc-exam-guide">支援士の勉強方法</Link>の記事でまとめています。</li>
+        <li>合格後に登録すると「登録セキスペ」になります。登録は3年ごとに更新し、その間にオンライン講習3回と実践講習1回を受ける必要があります。講習には受講料がかかります。登録しなくても、試験に合格したことは示せます。</li>
+        <li>IPA は2027年度から新しい試験制度にする予定です。受験する年度の制度を IPA の公式ページで確認してください。</li>
       </ul>
       <p>
-        <strong>弱点</strong>: 海外での知名度はほとんどなく、グローバル展開には CISSP が必要になります。
+        <strong>弱いところ</strong>：海外での知名度はほとんどありません。海外の取引先や外資系の企業と関わる仕事では、CISSP のほうが通じやすくなります。
       </p>
 
-      <h3>CISSP（Certified Information Systems Security Professional）</h3>
+      <h3>CISSP</h3>
       <p>
-        <strong>こんな人に向いている</strong>: セキュリティマネジメント・CISO職・外資系企業・グローバルな仕事
+        <strong>向いている人</strong>：セキュリティのマネジメント、CISO を目指す人、外資系の企業や海外と関わる仕事をする人。
       </p>
       <ul>
-        <li>(ISC)² が認定する国際資格。180以上の国で認知される「セキュリティ資格の最高峰」</li>
-        <li>8ドメイン（セキュリティとリスク管理・IAM・ソフトウェア開発セキュリティ等）で幅広い知識が問われる</li>
-        <li>5年以上の実務経験が必要（Associate of (ISC)²制度で実務経験なしでも受験可能）</li>
-        <li>日本語試験あり（250問・6時間）。英語CAT試験（125〜175問・3時間）もある</li>
-        <li>取得後は毎年CPE 40時間・年会費$125が必要</li>
+        <li>ISC2 が認定する国際資格で、8つの分野（セキュリティとリスク管理、ID とアクセスの管理、ソフトウェア開発のセキュリティなど）から幅広く出題されます。</li>
+        <li>試験は日本語・英語とも CAT（適応型テスト）で、100〜150問・3時間、1000点満点中700点で合格です。「日本語は250問・6時間」という説明は古い情報です。</li>
+        <li>認定には、8分野のうち2つ以上で通算5年以上の実務経験が必要です。経験が足りなくても受験はでき、合格後は Associate of ISC2 として6年以内に経験を満たします。</li>
+        <li>認定の維持には、継続教育（CPE）と年会費が必要です。必要な単位数と年会費の金額は ISC2 の公式で確認してください。</li>
+        <li>2027年4月15日から試験要綱が変わります。8分野の構成は同じで、比率が変わります。</li>
       </ul>
       <p>
-        <strong>弱点</strong>: 費用が高く、維持コストもかかります。技術よりマネジメント寄りのため、ハンズオンの技術力は別途必要です。
+        <strong>弱いところ</strong>：費用が高く、維持にも費用がかかります。マネジメント寄りの試験なので、手を動かす技術力は別に身につける必要があります。詳しくは<Link href="/learn/security/cissp-guide">CISSP の記事</Link>にまとめています。
       </p>
 
       <h3>CompTIA Security+</h3>
       <p>
-        <strong>こんな人に向いている</strong>: セキュリティ入門・IT技術者の知識補完・海外就職の第一歩
+        <strong>向いている人</strong>：セキュリティをこれから学ぶ人、IT エンジニアとして知識を補いたい人、海外の資格で区切りをつけたい人。
       </p>
       <ul>
-        <li>セキュリティの基礎から中級レベルまでを網羅する国際資格</li>
-        <li>90分・最大90問（多肢選択式＋パフォーマンスベース問題）</li>
-        <li>米国政府機関（DoD）の採用要件にも含まれる</li>
-        <li><strong>2024年4月から日本語での受験が可能</strong>（現行 SY0-701）</li>
-        <li>3年ごとに50 CEUを取得するか再受験で更新</li>
+        <li>セキュリティの基礎から中級までを扱う国際資格です。最大90問（選択問題とパフォーマンスベース問題）を90分で解き、100〜900のスコアで750以上が合格です。</li>
+        <li>2026年11月17日に新版の V8（SY0-801）が始まり、CompTIA は V8 を推奨しています。V8 は英語のみで、日本語で受けられるのは V7（SY0-701）です。V7 の日本語版は2027年8月13日に提供が終わる予定です。</li>
+        <li>認定は3年ごとに更新し、継続教育で50 CEU を取得するか、上位の資格や最新版の試験に合格して更新します。</li>
       </ul>
       <p>
-        <strong>弱点</strong>: 日本国内での認知度は情報処理安全確保支援士より低いです。試験範囲の法規制は米国基準が前提のため、国内の法令要件は別途押さえる必要があります。詳細は{" "}
-        <a href="/learn/security/comptia-security-plus-guide">CompTIA Security+ 完全ガイド</a>{" "}
-        にまとめています。
+        <strong>弱いところ</strong>：国内での認知度は支援士より低いです。出題は米国の法規制を前提にしているので、国内の法令は別に押さえる必要があります。詳しくは<Link href="/learn/security/comptia-security-plus-guide">CompTIA Security+ の記事</Link>にまとめています。
       </p>
 
       <h3>CEH（Certified Ethical Hacker）</h3>
       <p>
-        <strong>こんな人に向いている</strong>: ペネトレーションテストに興味がある・攻撃手法を体系的に学びたい
+        <strong>向いている人</strong>：攻撃者の手法を体系的に学びたい人、ペネトレーションテストに興味がある人。
       </p>
       <ul>
-        <li>EC-Councilが認定。攻撃者の手法（フットプリンティング・スキャニング・ソーシャルエンジニアリング等）を体系的に学ぶ</li>
-        <li>筆記試験（125問・4時間）中心で実技は少なめ</li>
-        <li>「攻撃を知ることで防御を強化する」概念の普及に貢献したが、近年は OSCP の実技重視が評価される傾向</li>
+        <li>EC-Council が認定する資格で、偵察、スキャン、ソーシャルエンジニアリングなど、攻撃の手法を体系的に扱います。</li>
+        <li>知識を問う試験が中心とされます。試験の形式、受験料、受験の条件は、EC-Council の公式ページで確認してください（今回は公式ページを読み取れず、数値を確認できませんでした）。</li>
       </ul>
       <p>
-        <strong>弱点</strong>: 試験が筆記中心で実際のハッキングスキル証明にはならないという批判もあります。
+        <strong>弱いところ</strong>：知識の試験が中心なので、実際に侵入できる技術の証明としては、実技試験の OSCP のほうが評価されやすい傾向があります。
       </p>
 
-      <h3>OSCP（Offensive Security Certified Professional）</h3>
+      <h3>OSCP</h3>
       <p>
-        <strong>こんな人に向いている</strong>: ペネトレーションテスター・レッドチーム・本格的な攻撃技術の証明
+        <strong>向いている人</strong>：ペネトレーションテスター、レッドチーム、攻撃の実技を証明したい人。
       </p>
       <ul>
-        <li>Offensive Securityが提供するPWKコース（Penetration Testing with Kali Linux）修了後に受験</li>
-        <li>24時間の実機試験（複数のマシンを実際にハッキングしてフラグを取得）</li>
-        <li>「Try Harder」の精神で知られる高難度資格。業界でのブランド力が高い</li>
-        <li>一度取得すれば更新不要</li>
+        <li>OffSec が提供する PEN-200 コースに対応する資格です。試験は24時間の監視付きの実技試験で、複数のマシンに実際に侵入します。</li>
+        <li>現在の試験に合格すると、OSCP+ という認定になります。OSCP+ は発行から3年で失効し、再認定の試験や上位の試験、継続教育で更新します。従来の OSCP には有効期限がありません。「一度取れば更新不要」は、OSCP+ には当てはまりません。</li>
+        <li>費用は、90日間のコース受講と試験1回のセットで US$1,749 です。</li>
       </ul>
       <p>
-        <strong>弱点</strong>: 非常に難しく取得まで時間がかかります。マネジメント職には不向きです。
+        <strong>弱いところ</strong>：難しく、取得までに時間がかかります。マネジメントの仕事を目指す人には向きません。
       </p>
 
-      <h3>AWS Security Specialty</h3>
+      <h3>AWS Certified Security – Specialty</h3>
       <p>
-        <strong>こんな人に向いている</strong>: クラウドエンジニア・AWS環境のセキュリティ担当
+        <strong>向いている人</strong>：クラウドエンジニア、AWS 環境のセキュリティ担当。
       </p>
       <ul>
-        <li>AWSのセキュリティサービス（IAM・KMS・CloudTrail・GuardDuty・Security Hub等）の深い知識を証明</li>
-        <li>AWS認定の中では最難関に近い専門資格（Specialty）</li>
-        <li>クラウドシフトが進む現代では需要が増加中</li>
+        <li>AWS のセキュリティサービス（IAM、KMS、CloudTrail、GuardDuty、Security Hub など）の知識を示す専門資格です。</li>
+        <li>試験は170分・65問（単一選択または複数選択）、受験料は US$300 で、日本語でも受けられます。認定の有効期間は3年です。</li>
+        <li>AWS は、IT セキュリティの経験5年と、AWS のワークロードを保護する実務経験2年以上を推奨しています。</li>
       </ul>
       <p>
-        <strong>弱点</strong>: AWSに特化しており、Azure・GCPには別の資格が必要です。
+        <strong>弱いところ</strong>：AWS に特化しているので、Azure や Google Cloud には別の資格が必要です。
       </p>
 
-      <h2>キャリアステージ別の推奨資格</h2>
-      <table>
+      <h2>立場別のおすすめの順番</h2>
+      <table className="reading-table">
+        <caption>表2　立場別のおすすめの順番</caption>
         <thead>
           <tr>
-            <th>キャリアステージ</th>
-            <th>おすすめの順番</th>
+            <th scope="col">立場</th>
+            <th scope="col">おすすめの順番</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>未経験・IT入門</td>
+            <th scope="row">未経験・IT の入門</th>
             <td>CompTIA Security+ → 情報処理安全確保支援士</td>
           </tr>
           <tr>
-            <td>IT経験あり・セキュリティへの転向</td>
-            <td>情報処理安全確保支援士 → 実務経験を積んでCISSP</td>
+            <th scope="row">IT の経験があり、セキュリティに移りたい</th>
+            <td>情報処理安全確保支援士 → 実務経験を積んで CISSP</td>
           </tr>
           <tr>
-            <td>セキュリティ実務者・キャリアアップ</td>
-            <td>CISSP（マネジメント志向）or OSCP（技術志向）</td>
+            <th scope="row">セキュリティの実務者</th>
+            <td>CISSP（マネジメント志向）、または OSCP（技術志向）</td>
           </tr>
           <tr>
-            <td>クラウドエンジニア</td>
-            <td>AWS SAA → AWS Security Specialty</td>
+            <th scope="row">クラウドエンジニア</th>
+            <td>AWS の基礎的な認定 → AWS Certified Security – Specialty</td>
           </tr>
           <tr>
-            <td>ペネトレーションテスト専門</td>
-            <td>CompTIA Security+ / CEH → OSCP</td>
+            <th scope="row">ペネトレーションテストの専門家を目指す</th>
+            <td>CompTIA Security+ または CEH → OSCP</td>
           </tr>
           <tr>
-            <td>管理職・CISO志望</td>
-            <td>情報処理安全確保支援士 → CISSP → CISM（ISACAが提供）</td>
+            <th scope="row">管理職・CISO を目指す</th>
+            <td>情報処理安全確保支援士 → CISSP → CISM（ISACA）</td>
           </tr>
         </tbody>
       </table>
-
-      <h2>資格取得の費用対効果を考える</h2>
       <p>
-        資格取得には受験料・テキスト・場合によってはスクール費用がかかります。費用対効果を考えるポイントをまとめます。
+        CISM は ISACA が認定するセキュリティマネジメントの資格です。認定には、CISM の4つの分野のうち3つ以上にわたる、5年以上の実務経験が必要です。
       </p>
+
+      <h2>費用対効果の考え方</h2>
       <ul>
         <li>
-          <strong>まず国内資格から</strong>: 情報処理安全確保支援士は受験料7,500円と非常に安く、国内での評価が高い。コスパ最高の選択肢です。
+          <strong>国内の資格から始める</strong>：情報処理安全確保支援士は受験手数料が7,500円と安く、国内での評価も高いので、費用対効果の大きい選択肢です。
         </li>
         <li>
-          <strong>CISSP は実務経験が先</strong>: 実務経験なしで CISSP の勉強をするのは非効率です。まず経験を積みながら情報処理安全確保支援士を取り、CISSP は5年後の目標にするとよいでしょう。
+          <strong>CISSP は実務経験が先</strong>：経験が少ないうちに CISSP の勉強に時間をかけても、認定には経験が必要です。経験を積みながら支援士を取り、CISSP は数年後の目標にすると組み立てやすくなります。
         </li>
         <li>
-          <strong>英語力は投資対象</strong>: 国際資格を目指すなら英語での学習・受験が必要になります。英語で技術文書を読む習慣を先に作ると選択肢が広がります。
+          <strong>英語力も投資の対象</strong>：海外の資格では、英語で学び、英語で受ける場面が増えます（Security+ の新版のように英語のみの試験もあります）。英語で技術文書を読む習慣を先に作ると、選択肢が広がります。
         </li>
         <li>
-          <strong>資格より実務スキルが先</strong>: 資格は証明手段です。実際に手を動かして学べる CTF（Capture The Flag）・TryHackMe・HackTheBox などの実践的学習と組み合わせることで、資格の価値が最大化されます。
+          <strong>資格より手を動かす経験</strong>：資格は知識を証明する手段です。CTF（Capture The Flag）や TryHackMe、Hack The Box のような実践的な学習と組み合わせると、資格の価値が上がります。
         </li>
       </ul>
 
-      <h2>よくある質問</h2>
-      <h3>セキュリティ資格はどれを取るべきですか？</h3>
-      <p>
-        目標によって異なります。国内でのセキュリティ担当者キャリアなら情報処理安全確保支援士、IT全般の入門なら CompTIA Security+、グローバルや管理職を目指すなら CISSP が適しています。まず Security+ または情報処理安全確保支援士で基礎を固めるのが一般的なキャリアパスです。
-      </p>
+      <h2>申し込む前のチェックリスト</h2>
+      <Checklist>
+        <li>資格を取る目的（国内での評価、海外、管理職、攻撃の実技、クラウド）を1つに絞った</li>
+        <li>受験の条件と、認定に必要な実務経験を公式で確認した</li>
+        <li>受験する時点の試験の版（新版か旧版か）と、日本語で受けられるかを確認した</li>
+        <li>受験料と教材の費用を、円で見積もった</li>
+        <li>取得した後の更新の条件（継続教育、講習、有効期限）と、その費用を確認した</li>
+      </Checklist>
 
-      <h3>セキュリティ資格なしでもセキュリティエンジニアになれますか？</h3>
-      <p>
-        なれます。実務経験と技術力が最重視される業界です。資格は学習意欲と知識の証明として有効で、未経験からの転職では差別化になりますが、必須条件ではありません。
-      </p>
+      <ArticleFaq slug={article.slug} />
 
-      <h3>CompTIA Security+とは何ですか？</h3>
+      <h2>参考資料</h2>
       <p>
-        CompTIA が認定する国際的なセキュリティ入門〜中級資格です。米国政府機関の採用要件にも含まれ、2024年4月からは日本語でも受験できます。日本国内での認知は情報処理安全確保支援士より低いですが、随時受験でき実務経験も不要なため学習の区切りに使いやすい資格です。
+        2026年12月13日に、各ページが公開されていることと、本文に引いた内容を確認しました。CEH の公式ページはこの日に読み取れなかったため、CEH の数値は載せていません。
       </p>
-
-      <h3>OSCPとは何ですか？</h3>
-      <p>
-        Offensive Security が認定するペネトレーションテストの実技資格です。24時間の実機試験で実際にシステムへの侵入を求められる高難度資格で、ペネトレーションテスター業界での評価が高いです。
-      </p>
-
-      <h3>セキュリティ資格の維持にはどのくらい費用がかかりますか？</h3>
-      <p>
-        情報処理安全確保支援士は3年ごとの更新講習で約2〜5万円、CISSP は年会費$125＋120 CPE/3年、CompTIA Security+ は3年ごとの更新、OSCP は一度取得すれば更新不要です。
-      </p>
-
-      <h2>関連記事</h2>
-      <ul>
-        <li><a href="/learn/security/sc-exam-guide">情報処理安全確保支援士 勉強方法・合格率</a> — 国内資格の詳細ガイド</li>
-        <li><a href="/learn/security/cissp-guide">CISSP難易度・合格率・勉強時間</a> — グローバル最高峰資格の詳細</li>
-        <li><a href="/learn/security/owasp-top-10">OWASP Top 10 入門</a> — 資格試験頻出のWebセキュリティ基礎</li>
-        <li><a href="/learn/security/incident-response-guide">セキュリティインシデント対応手順</a> — 実務で使えるインシデント対応の基礎</li>
-      </ul>
-    </ArticleLayout>
+      <Sources
+        items={[
+          {
+            title: "情報処理安全確保支援士試験",
+            publisher: "IPA",
+            url: "https://www.ipa.go.jp/shiken/kubun/sc.html",
+            note: "科目A-1・A-2・B の試験時間と出題形式",
+          },
+          {
+            title: "スケジュール、手数料など",
+            publisher: "IPA",
+            url: "https://www.ipa.go.jp/shiken/mousikomi/schedule.html",
+            note: "2026年度の CBT 方式、受験手数料7,500円",
+          },
+          {
+            title: "情報処理安全確保支援士の登録更新",
+            publisher: "IPA",
+            url: "https://www.ipa.go.jp/jinzai/riss/forriss/koushin.html",
+          },
+          {
+            title: "CISSP Certification Exam Outline",
+            publisher: "ISC2",
+            url: "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline",
+          },
+          {
+            title: "ISC2 Exam Pricing",
+            publisher: "ISC2",
+            url: "https://www.isc2.org/register-for-exam/isc2-exam-pricing",
+          },
+          {
+            title: "CompTIA Security+ V8",
+            publisher: "CompTIA",
+            url: "https://www.comptia.org/en-us/certifications/security/v8/",
+          },
+          {
+            title: "CompTIA CySA+ V4",
+            publisher: "CompTIA",
+            url: "https://www.comptia.org/en-us/certifications/cybersecurity-analyst/v4/",
+          },
+          {
+            title: "PEN-200: Penetration Testing with Kali Linux",
+            publisher: "OffSec",
+            url: "https://www.offsec.com/courses/pen-200/",
+            note: "24時間の試験、OSCP+ の有効期限",
+          },
+          {
+            title: "90-Day Course & Cert Exam Bundle",
+            publisher: "OffSec",
+            url: "https://www.offsec.com/products/90-day-bundle/",
+          },
+          {
+            title: "AWS Certified Security – Specialty",
+            publisher: "Amazon Web Services",
+            url: "https://aws.amazon.com/certification/certified-security-specialty/",
+          },
+          {
+            title: "Get CISM Certified",
+            publisher: "ISACA",
+            url: "https://www.isaca.org/credentialing/cism/get-cism-certified",
+          },
+        ]}
+      />
+    </ReadingLayout>
   );
 }
