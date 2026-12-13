@@ -6,7 +6,7 @@ const article = getArticle("security", "ovhcloud-cli-supply-chain-2026")!;
 
 export default function Page() {
   return (
-    <ArticleLayout article={article}>
+    <ArticleLayout article={article} faqInBody>
       <p>
         2026年10月19日、OVHcloud の公式CLIツール <strong>ovhcloud-cli</strong> の GitHub リリース成果物が差し替えられ、情報窃取型マルウェアが配布されました。公開されていた時間は<strong>94分</strong>、ダウンロードはおよそ<strong>250件</strong>です。
       </p>

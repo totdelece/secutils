@@ -6,7 +6,7 @@ const article = getArticle("network", "proxy-vs-reverse-proxy")!;
 
 export default function Page() {
   return (
-    <ArticleLayout article={article}>
+    <ArticleLayout article={article} faqInBody>
       <p>
         「プロキシ」と「リバースプロキシ」は名前が似ていますが、<strong>置く人も、守る対象も逆</strong>です。フォワードプロキシはクライアント側が置き、リバースプロキシはサーバー側が置きます。この1点さえ押さえておけば、設定ファイルがどこにあるのか、障害のときにどこから疑うのか、アクセスログのIPアドレスをなぜそのまま信用してはいけないのかが、一本の線でつながります。
       </p>

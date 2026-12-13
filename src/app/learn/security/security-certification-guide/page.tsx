@@ -5,7 +5,7 @@ const article = getArticle("security", "security-certification-guide")!;
 
 export default function Page() {
   return (
-    <ArticleLayout article={article}>
+    <ArticleLayout article={article} faqInBody>
       <h2>セキュリティ資格を取る前に知っておくこと</h2>
       <p>
         「セキュリティ資格を取りたいけど何から始めればいい？」は多くの人が抱える疑問です。情報処理安全確保支援士・CISSP・CompTIA Security+・CEH・OSCP など、選択肢は多く、それぞれ難易度・費用・取得条件・業界での評価が大きく異なります。

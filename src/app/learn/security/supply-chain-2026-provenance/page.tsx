@@ -6,7 +6,7 @@ const article = getArticle("security", "supply-chain-2026-provenance")!;
 
 export default function Page() {
   return (
-    <ArticleLayout article={article}>
+    <ArticleLayout article={article} faqInBody>
       <p>
         サプライチェーン攻撃の対策として、ここ数年ずっと推奨されてきたものがあります。<strong>Trusted Publishing（OIDC）と provenance（来歴）</strong>です。長命なトークンをやめ、CIから短命の認証で公開し、「どのソースのどのCIから来たか」を暗号学的に検証できるようにする。本サイトでも、そう書いてきました。
       </p>

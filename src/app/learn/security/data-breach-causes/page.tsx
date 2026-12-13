@@ -6,7 +6,7 @@ const article = getArticle("security", "data-breach-causes")!;
 
 export default function Page() {
   return (
-    <ArticleLayout article={article}>
+    <ArticleLayout article={article} faqInBody>
       <p>
         情報漏洩の対策というと、ファイアウォール、EDR、多要素認証といった<strong>攻撃を防ぐ話</strong>から始まることがほとんどです。ところが日本の公式統計を開くと、報告されている漏えいの大半は攻撃ではありません。
       </p>

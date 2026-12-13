@@ -6,7 +6,7 @@ const article = getArticle("security", "litellm-supply-chain-2026")!;
 
 export default function Page() {
   return (
-    <ArticleLayout article={article}>
+    <ArticleLayout article={article} faqInBody>
       <p>
         2026年10月21日、LLMゲートウェイとして広く使われている <strong>LiteLLM</strong> のバージョン <strong>1.107.0</strong> が、PyPI と Docker Hub／GHCR の両方で汚染された状態で公開されました。PyPI 上での公開はおよそ2時間、Dockerイメージは約2時間半です。
       </p>

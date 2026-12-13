@@ -6,7 +6,7 @@ const article = getArticle("security", "php-vulnerabilities-2026")!;
 
 export default function Page() {
   return (
-    <ArticleLayout article={article}>
+    <ArticleLayout article={article} faqInBody>
       <p>
         2026年の秋、PHP に<strong>2つの波</strong>で重大な脆弱性が公表されました。10月の <strong>php2shell</strong>（CVE-2026-109618 / CVE-2026-109619）と、11月19日の<strong>一斉セキュリティリリース</strong>（Critical 7件）です。
       </p>

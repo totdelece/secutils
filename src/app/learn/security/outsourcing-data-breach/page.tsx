@@ -6,7 +6,7 @@ const article = getArticle("security", "outsourcing-data-breach")!;
 
 export default function Page() {
   return (
-    <ArticleLayout article={article}>
+    <ArticleLayout article={article} faqInBody>
       <p>
         自社のセキュリティをどれだけ固めても、個人データを預けた先が破られれば漏洩します。しかも<strong>責任は預けた側に残ります</strong>。
       </p>

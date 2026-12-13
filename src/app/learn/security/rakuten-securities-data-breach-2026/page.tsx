@@ -23,7 +23,7 @@ const article = getArticle("security", "rakuten-securities-data-breach-2026")!;
 
 export default function Page() {
   return (
-    <ArticleLayout article={article}>
+    <ArticleLayout article={article} faqInBody>
       <p>
         2026年12月4日、楽天証券は情報漏えい事案の<strong>第3報</strong>で、原因を初めて具体的に公表しました。攻撃者は<strong>ステージング環境（本番公開前の最終確認環境）にあった API の脆弱性を突き、SQLインジェクションで不正なプログラムを埋め込んだ</strong>とされています。
       </p>

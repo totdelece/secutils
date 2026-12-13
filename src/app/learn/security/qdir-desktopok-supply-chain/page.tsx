@@ -6,7 +6,7 @@ const article = getArticle("security", "qdir-desktopok-supply-chain")!;
 
 export default function Page() {
   return (
-    <ArticleLayout article={article}>
+    <ArticleLayout article={article} faqInBody>
       <p>
         「公式サイトからダウンロードする」は、マルウェア対策の基本中の基本として語られてきました。2026年11月、<strong>その前提が崩れた事案</strong>が公表されています。
       </p>
