@@ -1,405 +1,451 @@
-import { ArticleLayout } from "../../_components/ArticleLayout";
+import Link from "next/link";
+import {
+  Checklist,
+  KeyPoints,
+  ReadingLayout,
+  Sources,
+} from "../../_components/ReadingLayout";
 import { getArticle } from "@/lib/articles";
+import { cisspFaqs } from "./faqs";
 
 const article = getArticle("security", "cissp-guide")!;
 
 export default function Page() {
   return (
-    <ArticleLayout article={article}>
-      <h2>CISSPとは</h2>
+    <ReadingLayout
+      article={article}
+      related={[
+        "security-certification-guide",
+        "sc-exam-guide",
+        "comptia-security-plus-guide",
+        "incident-response-guide",
+        "mfa-totp-fido2",
+        "owasp-top-10",
+      ]}
+      lede={
+        <p>
+          CISSP は、ISC2 が認定する情報セキュリティの国際資格です。技術だけでなく、ガバナンスやリスク管理まで8つの分野から出題され、認定には実務経験も必要です。この記事では、試験の形式、出題分野と比率、実務経験の条件、日本語での受験、取得後の維持までを、ISC2 の公式情報で確かめた内容で整理します。2027年4月15日から変わる新しい試験要綱にも触れます。
+        </p>
+      }
+    >
+      <KeyPoints>
+        <li>
+          試験は日本語でも英語でも、CAT（適応型テスト）・100〜150問・3時間で、1000点満点中700点で合格です。「日本語は250問・6時間」という説明は古い情報です。
+        </li>
+        <li>
+          認定には、8つの分野のうち2つ以上で通算5年以上の実務経験が必要です。経験が足りなくても受験はでき、合格後は Associate of ISC2 として6年以内に経験を満たします。
+        </li>
+        <li>
+          2027年4月15日から試験要綱が変わります。8分野の構成はそのままで、比率が変わります。2027年4月14日までに受験するなら、現行の要綱で準備して問題ありません。
+        </li>
+      </KeyPoints>
+
+      <h2>CISSP とは</h2>
       <p>
-        <strong>CISSP（Certified Information Systems Security Professional）</strong>は、非営利組織 <strong>(ISC)²</strong>（International Information System Security Certification Consortium）が認定する、世界で最も権威のある情報セキュリティ資格の一つです。1994年に創設され、現在（2025年時点）で世界180以上の国に16万人以上の認定者がいます。
+        <strong>CISSP（Certified Information Systems Security Professional）</strong>は、米国に本部を置く非営利団体 <strong>ISC2</strong> が認定する資格です。ISC2 は1989年に設立され、CISSP を含む ISC2 の認定資格の保有者と Associate は、合わせて27万人を超えると公表しています。
       </p>
       <p>
-        セキュリティのマネジメントからアーキテクチャ、運用まで幅広い知識体系を問う試験で、「セキュリティ全般を深く理解した管理職・上級エンジニア向けの資格」という位置づけです。取得には実務経験が必要なため、若手エンジニアが最初に目指す資格というよりは、セキュリティキャリアの集大成として取得するものと考えると適切です。
+        マネジメントからアーキテクチャ、運用まで、セキュリティ全般を幅広く問う試験です。認定に実務経験が必要なため、若手エンジニアが最初に目指す資格というより、セキュリティの経験を積んだ人が、その幅広さを証明するために取る資格と考えると実態に近いでしょう。
       </p>
 
-      <h2>🆕 2027年4月15日から試験要綱が変わります</h2>
+      <h2>試験の形式</h2>
       <p>
-        ISC2 は <strong>2026年11月24日</strong>、<strong>2027年4月15日から新しい試験要綱（Exam Outline）に切り替わる</strong>と発表しました。<strong>それまでに受験する方は、現行の要綱（2024年4月15日施行）で準備して問題ありません。</strong>
+        ISC2 の試験要綱は、CISSP のすべての試験で CAT（Computerized Adaptive Testing）を使うと明記しています。CAT は、それまでの解答状況に応じて次の問題が変わる形式で、日本語の試験も英語と同じ条件です。
       </p>
-      <p>
-        変更点は<strong>ドメイン構成ではなく比率</strong>です。8ドメインという枠組みは維持されます。
-      </p>
-      <table>
+      <table className="reading-table">
+        <caption>表1　CISSP の試験の形式（日本語・英語で共通）</caption>
         <thead>
           <tr>
-            <th>ドメイン</th>
-            <th>現行</th>
-            <th>2027年4月15日〜</th>
+            <th scope="col">項目</th>
+            <th scope="col">内容</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>
-              1. セキュリティとリスク管理<br />
-              <span className="text-[12px]">（<strong>Security Governance and Risk Management</strong> に改称）</span>
-            </td>
-            <td>16%</td>
-            <td><strong>13.6%</strong></td>
+            <th scope="row">形式</th>
+            <td data-label="内容">CAT（適応型テスト）</td>
           </tr>
-          <tr><td>2. 資産のセキュリティ</td><td>10%</td><td><strong>12%</strong></td></tr>
-          <tr><td>3. セキュリティアーキテクチャとエンジニアリング</td><td>13%</td><td>12.8%</td></tr>
-          <tr><td>4. 通信とネットワークのセキュリティ</td><td>13%</td><td>12.8%</td></tr>
-          <tr><td>5. IDとアクセスの管理（IAM）</td><td>13%</td><td>13.6%</td></tr>
-          <tr><td>6. セキュリティの評価とテスト</td><td>12%</td><td>11.2%</td></tr>
-          <tr><td>7. セキュリティの運用</td><td>13%</td><td>12.8%</td></tr>
-          <tr><td>8. ソフトウェア開発セキュリティ</td><td>10%</td><td><strong>11.2%</strong></td></tr>
+          <tr>
+            <th scope="row">問題数</th>
+            <td data-label="内容">100〜150問</td>
+          </tr>
+          <tr>
+            <th scope="row">試験時間</th>
+            <td data-label="内容">3時間</td>
+          </tr>
+          <tr>
+            <th scope="row">合格点</th>
+            <td data-label="内容">1000点満点中700点</td>
+          </tr>
+          <tr>
+            <th scope="row">言語</th>
+            <td data-label="内容">中国語・英語・ドイツ語・日本語・スペイン語</td>
+          </tr>
+          <tr>
+            <th scope="row">受験料（アジア太平洋）</th>
+            <td data-label="内容">US$749（予約の変更は US$50、キャンセルは US$100）</td>
+          </tr>
         </tbody>
       </table>
       <p>
-        <strong>最大の変化はドメイン1です。</strong>16% から 13.6% へ下がり、名称も「Security and Risk Management」から「Security Governance and Risk Management」に変わります。代わりに<strong>資産のセキュリティ（10%→12%）とソフトウェア開発セキュリティ（10%→11.2%）が上がり</strong>、IAM もわずかに増えます。
-      </p>
-      <p>
-        <strong>※ 注意：</strong>ISC2 の発表記事の本文は「ドメイン1が減り、資産のセキュリティとソフトウェア開発セキュリティが増える」としか書いていませんが、<strong>同じ記事の表では IAM（ドメイン5）も 13%→13.6% に増えています</strong>。本記事では表の数値を採用しました。
-      </p>
-      <p>
-        実務的な判断としては、<strong>2027年4月14日までに受験するなら現行要綱のまま</strong>、それ以降なら新要綱の PDF を ISC2 公式で確認してから教材を選んでください。比率の変化は数ポイント規模なので、学習の軸を大きく変える必要はありません。
+        ネット上には「日本語は250問・6時間の線形試験」「問題数は125〜175問」という説明がまだ多く残っていますが、どちらも以前の情報です。この記事も以前は古い説明を載せていたため、公式の要綱に合わせて訂正しました。受験料は ISC2 の価格表ではドル建てで、円での金額は為替で変わります。
       </p>
 
-      <h2>CISSPの8つのドメイン（現行要綱）</h2>
+      <h2>出題される8つの分野（現行の要綱）</h2>
       <p>
-        CISSP の出題範囲は <strong>CBK（Common Body of Knowledge）</strong>と呼ばれる知識体系に基づく8ドメインで構成されます。<strong>2024年4月15日施行の現行要綱</strong>は以下の通りです（2027年4月15日からは上の表の比率に変わります）。
+        出題範囲は、CBK（Common Body of Knowledge）と呼ばれる知識体系にもとづく8つの分野（ドメイン）でできています。2024年4月15日から使われている現行の要綱では、比率は次のとおりです。
       </p>
-      <table>
+      <table className="reading-table reading-table--stack">
+        <caption>表2　現行の要綱（2024年4月15日〜）の8分野</caption>
         <thead>
           <tr>
-            <th>#</th>
-            <th>ドメイン名</th>
-            <th>出題比率</th>
-            <th>主な内容</th>
+            <th scope="col">分野</th>
+            <th scope="col">比率</th>
+            <th scope="col">主な内容</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>1</td>
-            <td>セキュリティとリスク管理</td>
-            <td>16%</td>
-            <td>ガバナンス・法律・倫理・リスク評価・BCP/DR</td>
+            <th scope="row">1. セキュリティとリスク管理</th>
+            <td data-label="比率">16%</td>
+            <td data-label="主な内容">ガバナンス、法律・倫理、リスク評価、事業継続</td>
           </tr>
           <tr>
-            <td>2</td>
-            <td>資産セキュリティ</td>
-            <td>10%</td>
-            <td>情報分類・所有権・プライバシー保護・データ管理</td>
+            <th scope="row">2. 資産のセキュリティ</th>
+            <td data-label="比率">10%</td>
+            <td data-label="主な内容">情報の分類、所有者、プライバシー、データの扱い</td>
           </tr>
           <tr>
-            <td>3</td>
-            <td>セキュリティアーキテクチャとエンジニアリング</td>
-            <td>13%</td>
-            <td>設計原則・暗号化・物理セキュリティ・脆弱性</td>
+            <th scope="row">3. セキュリティアーキテクチャとエンジニアリング</th>
+            <td data-label="比率">13%</td>
+            <td data-label="主な内容">設計原則、暗号、物理セキュリティ、脆弱性</td>
           </tr>
           <tr>
-            <td>4</td>
-            <td>通信とネットワークセキュリティ</td>
-            <td>13%</td>
-            <td>OSI/TCP-IP・プロトコル・VPN・ファイアウォール</td>
+            <th scope="row">4. 通信とネットワークのセキュリティ</th>
+            <td data-label="比率">13%</td>
+            <td data-label="主な内容">OSI・TCP/IP、プロトコル、VPN、ファイアウォール</td>
           </tr>
           <tr>
-            <td>5</td>
-            <td>IDおよびアクセス管理（IAM）</td>
-            <td>13%</td>
-            <td>認証・認可・アクセス制御モデル・ID管理</td>
+            <th scope="row">5. ID とアクセスの管理（IAM）</th>
+            <td data-label="比率">13%</td>
+            <td data-label="主な内容">認証、認可、アクセス制御のモデル、ID の管理</td>
           </tr>
           <tr>
-            <td>6</td>
-            <td>セキュリティアセスメントとテスト</td>
-            <td>12%</td>
-            <td>脆弱性評価・ペネトレーションテスト・監査</td>
+            <th scope="row">6. セキュリティの評価とテスト</th>
+            <td data-label="比率">12%</td>
+            <td data-label="主な内容">脆弱性診断、ペネトレーションテスト、監査</td>
           </tr>
           <tr>
-            <td>7</td>
-            <td>セキュリティ運用</td>
-            <td>13%</td>
-            <td>インシデント対応・フォレンジック・BCP・ログ管理</td>
+            <th scope="row">7. セキュリティの運用</th>
+            <td data-label="比率">13%</td>
+            <td data-label="主な内容">インシデント対応、フォレンジック、ログの管理、復旧</td>
           </tr>
           <tr>
-            <td>8</td>
-            <td>ソフトウェア開発セキュリティ</td>
-            <td>10%</td>
-            <td>セキュアコーディング・SDLCセキュリティ・APIセキュリティ</td>
+            <th scope="row">8. ソフトウェア開発のセキュリティ</th>
+            <td data-label="比率">10%</td>
+            <td data-label="主な内容">セキュアコーディング、開発工程のセキュリティ、API</td>
           </tr>
         </tbody>
       </table>
       <p>
-        ドメイン1「セキュリティとリスク管理」が出題比率16%と最も高く、ガバナンスやリスク管理の考え方が重視されていることがわかります。日本の技術系資格と異なり、マネジメント視点の問題が多いのがCISSPの特徴です。
+        最も比率が高いのは分野1の「セキュリティとリスク管理」です。日本の技術系の資格と比べると、マネジメントの視点で問う問題が多いのが CISSP の特徴です。分野7のインシデント対応は
+        <Link href="/learn/security/incident-response-guide">インシデント対応の手順</Link>
+        、分野5の認証は
+        <Link href="/learn/security/mfa-totp-fido2">MFA・TOTP・FIDO2 の違い</Link>
+        でも詳しく扱っています。
       </p>
 
-      <h2>CISSPの難易度</h2>
+      <h2>2027年4月15日からの新しい要綱</h2>
       <p>
-        CISSPが難しいとされる理由は複数あります。
+        ISC2 は2026年11月24日に、2027年4月15日から新しい試験要綱に切り替えると発表しました。8分野という枠組みは変わらず、変わるのは比率と一部の名前です。それより前に受験する人は、現行の要綱で準備します。
       </p>
-      <h3>知識の幅広さ</h3>
+      <table className="reading-table reading-table--stack">
+        <caption>表3　分野ごとの比率の変化</caption>
+        <thead>
+          <tr>
+            <th scope="col">分野</th>
+            <th scope="col">現行</th>
+            <th scope="col">2027年4月15日から</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">1. セキュリティガバナンスとリスク管理（名前が変わる）</th>
+            <td data-label="現行">16%</td>
+            <td data-label="2027年4月〜">13.6%</td>
+          </tr>
+          <tr>
+            <th scope="row">2. 資産のセキュリティ</th>
+            <td data-label="現行">10%</td>
+            <td data-label="2027年4月〜">12%</td>
+          </tr>
+          <tr>
+            <th scope="row">3. セキュリティアーキテクチャとエンジニアリング</th>
+            <td data-label="現行">13%</td>
+            <td data-label="2027年4月〜">12.8%</td>
+          </tr>
+          <tr>
+            <th scope="row">4. 通信とネットワークのセキュリティ</th>
+            <td data-label="現行">13%</td>
+            <td data-label="2027年4月〜">12.8%</td>
+          </tr>
+          <tr>
+            <th scope="row">5. ID とアクセスの管理（IAM）</th>
+            <td data-label="現行">13%</td>
+            <td data-label="2027年4月〜">13.6%</td>
+          </tr>
+          <tr>
+            <th scope="row">6. セキュリティの評価とテスト</th>
+            <td data-label="現行">12%</td>
+            <td data-label="2027年4月〜">11.2%</td>
+          </tr>
+          <tr>
+            <th scope="row">7. セキュリティの運用</th>
+            <td data-label="現行">13%</td>
+            <td data-label="2027年4月〜">12.8%</td>
+          </tr>
+          <tr>
+            <th scope="row">8. ソフトウェア開発のセキュリティ</th>
+            <td data-label="現行">10%</td>
+            <td data-label="2027年4月〜">11.2%</td>
+          </tr>
+        </tbody>
+      </table>
       <p>
-        8ドメインにわたる幅広い知識が求められます。技術的な内容だけでなく、法律・規制・ガバナンス・倫理・事業継続など、純粋な技術エンジニアが不得意とする分野も含まれます。「一つの専門分野を深く勉強する」のではなく「セキュリティ全般を満遍なく理解する」勉強が必要です。
+        いちばん大きな変化は分野1です。名前が「Security and Risk Management」から「Security Governance and Risk Management」に変わり、比率は16%から13.6%に下がります。代わりに、資産のセキュリティ（10%→12%）とソフトウェア開発のセキュリティ（10%→11.2%）が上がります。ISC2 の発表の本文はこの3分野にしか触れていませんが、同じ記事に載っている数値では、IAM も13%から13.6%に上がっています。この記事では数値のほうを載せています。
       </p>
-      <h3>思考の転換が必要</h3>
       <p>
-        CISSPでは「マネージャー・CISO としての視点」が求められます。「最も安全な方法は何か」ではなく「ビジネスリスクと費用対効果のバランスを取った最善の方法は何か」という思考が必要です。技術的に正しくても、ビジネス観点では誤りになる選択肢が多いです。
+        変化はどれも数ポイントなので、学習の軸を大きく変える必要はありません。2027年4月15日以降に受験する場合は、新しい要綱の PDF を ISC2 の公式ページで確認してから教材を選んでください。
       </p>
-      <h3>実務経験要件</h3>
+
+      <h2>なぜ難しいと言われるのか</h2>
+      <h3>範囲が広い</h3>
       <p>
-        試験合格後に実務経験の審査があります。ただし試験に合格することは難しいため、まず試験合格を目指すことが優先です。
+        8つの分野にわたる知識が必要です。技術だけでなく、法律・規制、ガバナンス、倫理、事業継続など、技術者が普段あまり触れない分野も含まれます。1つの専門を深く掘るより、セキュリティ全体をまんべんなく理解する勉強が求められます。
+      </p>
+      <h3>管理者の視点で答える</h3>
+      <p>
+        CISSP では、マネージャーや CISO の視点で考えることが求められます。「技術的に最も安全な方法」ではなく、「事業のリスクと費用のバランスをとったうえで最善の方法」を選ぶ問題が多く、技術的には正しくても、事業の観点では正解にならない選択肢がよく出ます。
+      </p>
+      <h3>合格した後に実務経験の審査がある</h3>
+      <p>
+        試験に合格しても、それだけでは CISSP になれません。次の節の実務経験の条件を満たしていることを、合格後に申請して認められる必要があります。
       </p>
 
       <h2>必要な実務経験</h2>
       <p>
-        CISSP の取得には <strong>8ドメインのうち2つ以上の分野で通算5年以上の有給実務経験</strong>が必要です。ただし例外があります。
+        認定には、<strong>8つの分野のうち2つ以上で、通算5年以上のフルタイムの実務経験</strong>が必要です。パートタイムやインターンの経験も数えられます（ISC2 の換算では、パートタイム1,040時間がフルタイム6か月分です）。
       </p>
-      <table>
+      <table className="reading-table">
+        <caption>表4　必要な実務経験の年数</caption>
         <thead>
           <tr>
-            <th>条件</th>
-            <th>必要な経験年数</th>
+            <th scope="col">条件</th>
+            <th scope="col">必要な年数</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>標準</td>
-            <td>5年（8ドメインのうち2つ以上）</td>
+            <th scope="row">標準</th>
+            <td data-label="必要な年数">5年（8分野のうち2つ以上）</td>
           </tr>
           <tr>
-            <td>4年制大学の学位保有</td>
-            <td>4年</td>
+            <th scope="row">情報系の学士・修士の学位がある</th>
+            <td data-label="必要な年数">1年分まで免除され、4年</td>
           </tr>
           <tr>
-            <td>(ISC)²認定の追加資格保有（CompTIA Security+など）</td>
-            <td>4年</td>
+            <th scope="row">ISC2 が認める資格（CompTIA Security+ など）がある</th>
+            <td data-label="必要な年数">1年分まで免除され、4年</td>
           </tr>
         </tbody>
       </table>
-      <h3>Associate of (ISC)² — 経験なしでも試験を受けられる</h3>
       <p>
-        実務経験がなくても CISSP 試験を受験できます。合格後は <strong>Associate of (ISC)²</strong> として認定され、<strong>6年以内に実務経験を証明</strong>できれば正式な CISSP に昇格できます。学生や未経験者にとっては「先に試験に合格しておく」という戦略が有効です。
+        ISC2 のページは、学位と資格をそれぞれ「1年分まで」と説明し、「どちらか」で1年を満たせると書いています。両方あるから2年免除、とはならないと考えておくのが安全です。免除の対象になる資格の一覧には、CompTIA Security+ のほか CySA+ なども入っています。
+      </p>
+      <h3>経験が足りなくても受験はできる</h3>
+      <p>
+        実務経験が足りなくても、CISSP の試験は受けられます。合格すると <strong>Associate of ISC2</strong> として認定され、<strong>6年以内</strong>に必要な5年の経験を満たせば、正式に CISSP になれます。学生や経験の浅い人は、先に試験に合格しておくという進め方もあります。
       </p>
 
-      <h2>勉強時間の目安</h2>
+      <h2>勉強時間の目安と教材</h2>
       <p>
-        受験者のバックグラウンドによって大きく異なりますが、一般的な目安は以下の通りです。
+        ISC2 は、公式の学習時間の目安を出していません。下の表は、これまでの経験がどの分野に偏っているかを考えるための、この記事としてのおおまかな見積もりです。
       </p>
-      <table>
+      <table className="reading-table">
+        <caption>表5　経歴ごとの勉強時間の見積もり（公式の数字ではありません）</caption>
         <thead>
           <tr>
-            <th>バックグラウンド</th>
-            <th>目安勉強時間</th>
+            <th scope="col">これまでの経験</th>
+            <th scope="col">見積もり</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>セキュリティ実務経験5年以上・幅広い知識あり</td>
-            <td>150〜250時間</td>
+            <th scope="row">セキュリティの実務経験が長く、幅広い分野に触れてきた</th>
+            <td data-label="見積もり">150〜250時間</td>
           </tr>
           <tr>
-            <td>IT実務経験あり・セキュリティ特化ではない</td>
-            <td>250〜400時間</td>
+            <th scope="row">IT の実務経験はあるが、セキュリティが専門ではない</th>
+            <td data-label="見積もり">250〜400時間</td>
           </tr>
           <tr>
-            <td>IT経験が少ない・初めて体系学習する</td>
-            <td>400〜600時間</td>
+            <th scope="row">IT の経験が少なく、体系的に学ぶのは初めて</th>
+            <td data-label="見積もり">400〜600時間</td>
           </tr>
         </tbody>
       </table>
       <p>
-        毎日2時間学習するとして、150時間なら約2.5ヶ月、400時間なら約7ヶ月の計算です。
+        毎日2時間勉強するとして、150時間なら約2か月半、400時間なら約7か月の計算です。
       </p>
-      <h3>おすすめの参考書・学習リソース</h3>
+      <h3>教材の選び方</h3>
       <ul>
         <li>
-          <strong>Official (ISC)² CISSP Study Guide（英語）</strong>: 公式テキスト。最も網羅的だが英語のみ。全体把握に使いつつ、苦手分野を深掘りする形で活用します。
+          <strong>公式の試験要綱（Exam Outline）</strong>：どの分野で何が問われるかの一覧です。無料で公開されているので、最初に目を通し、自分の弱い分野を把握します。
         </li>
         <li>
-          <strong>CISSP 公式問題集（日本語版あり）</strong>: (ISC)² 公式の演習問題集。問題の「癖」に慣れるために必須。
+          <strong>公式の教科書（Official Study Guide）</strong>：ISC2 公式の網羅的なテキストで、英語版が中心です。全体をつかみ、苦手な分野を深く読む使い方が向いています。
         </li>
         <li>
-          <strong>Mike Chapple / David Seidl 著 "CISSP Study Guide"（Sybex）</strong>: 受験者に人気のサードパーティテキスト。解説がわかりやすい。
-        </li>
-        <li>
-          <strong>Prabh Nair の YouTube チャンネル（英語）</strong>: 無料で各ドメインを動画解説。理解の補完に効果的。
+          <strong>公式の問題集（Official Practice Tests）</strong>：CISSP 特有の問い方に慣れるために使います。日本語の翻訳版もありますが、原書より版が古い場合があるので、現行の要綱に対応しているかを確認してから選んでください。
         </li>
       </ul>
 
-      <h2>日本語試験について（形式が変わりました）</h2>
-      <p>
-        CISSP は日本語でも受験できます。そして<strong>ここは古い情報が大量に残っている箇所</strong>なので、先に結論を書きます。
-      </p>
-      <p>
-        <strong>ISC2 公式の試験要綱は現在「CISSP 試験はすべての試験で CAT（Computerized Adaptive Testing）を使用する」と明記しています。</strong>対応言語は中国語・英語・ドイツ語・日本語・スペイン語です。
-      </p>
-      <p>
-        <strong>つまり「日本語は250問・6時間の線形試験」という説明は、現在は当てはまりません。</strong>かつてはそうでしたが、すでに全言語が CAT に統一されています。本記事でも以前は旧情報を掲載していたため、公式要綱に基づいて訂正しました。
-      </p>
-      <table>
+      <h2>情報処理安全確保支援士・CompTIA Security+ との比較</h2>
+      <table className="reading-table reading-table--stack">
+        <caption>表6　3つの資格の比較</caption>
         <thead>
           <tr>
-            <th>項目</th>
-            <th>現行（日本語・英語とも共通）</th>
+            <th scope="col">観点</th>
+            <th scope="col">CISSP</th>
+            <th scope="col">情報処理安全確保支援士</th>
+            <th scope="col">CompTIA Security+</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>形式</td>
-            <td><strong>CAT（適応型）</strong>／全言語共通</td>
+            <th scope="row">認定する団体</th>
+            <td data-label="CISSP">ISC2（米国）</td>
+            <td data-label="支援士">IPA（日本）</td>
+            <td data-label="Security+">CompTIA（米国）</td>
           </tr>
           <tr>
-            <td>問題数</td>
-            <td><strong>100〜150問</strong></td>
+            <th scope="row">難しさ</th>
+            <td data-label="CISSP">高い</td>
+            <td data-label="支援士">中〜高</td>
+            <td data-label="Security+">入門〜中級</td>
           </tr>
           <tr>
-            <td>試験時間</td>
-            <td><strong>3時間</strong></td>
+            <th scope="row">実務経験</th>
+            <td data-label="CISSP">認定に5年（受験は経験なしで可）</td>
+            <td data-label="支援士">不要</td>
+            <td data-label="Security+">不要</td>
           </tr>
           <tr>
-            <td>合格点</td>
-            <td>1000点満点中 <strong>700点</strong></td>
+            <th scope="row">通用する範囲</th>
+            <td data-label="CISSP">国際的</td>
+            <td data-label="支援士">主に国内</td>
+            <td data-label="Security+">国際的</td>
           </tr>
           <tr>
-            <td>対応言語</td>
-            <td>中国語・英語・ドイツ語・<strong>日本語</strong>・スペイン語<br />（中国語は実施時期が限定）</td>
+            <th scope="row">維持</th>
+            <td data-label="CISSP">3年サイクル（継続教育と年会費）</td>
+            <td data-label="支援士">3年ごとに登録を更新（期間中にオンライン講習3回と実践講習1回）</td>
+            <td data-label="Security+">3年ごと（継続教育50単位など）</td>
+          </tr>
+          <tr>
+            <th scope="row">向いている人</th>
+            <td data-label="CISSP">管理職・CISO、海外の取引先や外資系の企業と関わる人</td>
+            <td data-label="支援士">国内でセキュリティの専門性を示したい人</td>
+            <td data-label="Security+">IT エンジニアのセキュリティ入門</td>
           </tr>
         </tbody>
       </table>
       <p>
-        <strong>問題数の範囲も変わっています。</strong>以前は「125〜175問」と案内されていましたが、現行の公式要綱は <strong>100〜150問</strong>です。ネット上には旧情報が多く残っているので、受験計画は公式要綱で確認してください。
-      </p>
-      <p>
-        CAT は正解の状況に応じて次の問題の難易度が変わる適応型テストです。<strong>「日本語だから6時間拘束される」という心配はもう不要</strong>ですが、3時間で100〜150問を判断し切る集中力は必要です。
-      </p>
-      <p>
-        受験料は、ISC2 の価格ページでは<strong>アジア太平洋地域を含めて US$749</strong>と案内されています（EMEA は EUR、英国は GBP の別建て）。再スケジュールは US$50、キャンセルは US$100 です。<strong>円建ての金額は為替と改定で動くため、申し込み前に公式でご確認ください。</strong>
+        国内でセキュリティ担当として働くなら情報処理安全確保支援士、海外の取引先や外資系企業、コンサルタントや CISO を目指すなら CISSP が強みになります。まず
+        <Link href="/learn/security/comptia-security-plus-guide">Security+</Link>
+        や
+        <Link href="/learn/security/sc-exam-guide">情報処理安全確保支援士</Link>
+        で基礎を固め、実務経験を積んでから CISSP に挑戦する、という順番がよく選ばれます。
       </p>
 
-      <h2>CISSP・情報処理安全確保支援士・CompTIA Security+ の比較</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>観点</th>
-            <th>CISSP</th>
-            <th>情報処理安全確保支援士</th>
-            <th>CompTIA Security+</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>主催</td>
-            <td>(ISC)²（国際）</td>
-            <td>IPA（日本）</td>
-            <td>CompTIA（国際）</td>
-          </tr>
-          <tr>
-            <td>難易度</td>
-            <td>高</td>
-            <td>中〜高</td>
-            <td>低〜中（入門向け）</td>
-          </tr>
-          <tr>
-            <td>実務経験要件</td>
-            <td>認定には5年（受験自体は経験なしで可。合格後 Associate として6年以内に経験を満たす）</td>
-            <td>不要</td>
-            <td>不要</td>
-          </tr>
-          <tr>
-            <td>国際通用性</td>
-            <td>非常に高い</td>
-            <td>主に国内</td>
-            <td>高い</td>
-          </tr>
-          <tr>
-            <td>更新</td>
-            <td>3年サイクル（CPE取得＋年次維持手数料）</td>
-            <td>3年ごと（更新講習）</td>
-            <td>3年ごと（CEU 50単位）</td>
-          </tr>
-          <tr>
-            <td>向いている人</td>
-            <td>CISO・上級セキュリティ管理職・グローバル展開</td>
-            <td>国内でのセキュリティキャリア証明</td>
-            <td>IT技術者のセキュリティ入門</td>
-          </tr>
-        </tbody>
-      </table>
-      <p>
-        国内のセキュリティ担当者として働く場合は情報処理安全確保支援士が有効で、グローバル展開やコンサルタント・CISO・外資系企業を目指す場合は CISSP が強い武器になります。まず Security+ または情報処理安全確保支援士で基礎を固め、実務経験を積んでから CISSP に挑戦するキャリアパスが一般的です。
-      </p>
-
-      <h2>CISSP取得後の維持管理</h2>
-      <p>
-        CISSP は取得後の維持管理も重要です。
-      </p>
+      <h2>取得した後の維持</h2>
       <ul>
         <li>
-          <strong>継続教育（CPE）</strong>：3年間の認定サイクルの中で CPE（継続教育単位）を取得し続ける必要があります。セキュリティカンファレンス参加・ウェビナー受講・記事執筆・教育活動などが対象です
+          <strong>継続教育（CPE）</strong>：3年の認定サイクルの中で、継続教育の単位を取り続ける必要があります。カンファレンスへの参加、ウェビナーの受講、記事の執筆、教える活動などが対象です。
         </li>
         <li>
-          <strong>年次維持手数料（AMF）</strong>：認定を維持するために毎年支払いが必要です
+          <strong>年会費（AMF）</strong>：認定を維持するために、毎年の支払いが必要です。
         </li>
         <li>
-          <strong>倫理規定</strong>：ISC2 の倫理規定（Code of Ethics）を遵守する義務があります
+          <strong>倫理規定</strong>：ISC2 の倫理規定（Code of Ethics）を守る義務があります。
         </li>
       </ul>
       <p>
-        <strong>⚠️ CPE の必要単位数と AMF の金額について。</strong>本記事では<strong>具体的な数値を記載していません。</strong>以前は「3年で120時間・年会費$125」と書いていましたが、記事更新時に ISC2 の公開ページで裏取りを試みたところ、<strong>該当ページが見つからず（404）、確認できませんでした</strong>。ISC2 は AMF を認定横断で統合するなどの変更を行っており、<strong>金額や単位数は改定されています。</strong>
+        CPE の必要な単位数と年会費の金額は、この記事には載せていません。以前は「3年で120時間・年会費$125」と書いていましたが、更新の際に ISC2 の公開ページで確認できなかったため削除しました。ISC2 は年会費の仕組みを資格をまたいで見直すなど変更を続けているので、維持にかかる費用は ISC2 の公式ページか会員ページで確認してください。
       </p>
-      <p>
-        ネット上には古い数値が大量に残っているので、<strong>維持コストは必ず ISC2 の公式ページまたは会員ダッシュボードでご確認ください。</strong>裏取りできない数値を載せるより、確認先を示すほうが誠実だと判断しました。
-      </p>
+
+      <h2>申し込む前のチェックリスト</h2>
+      <Checklist>
+        <li>受験日が2027年4月14日以前か、4月15日以降かを決め、使う要綱（現行か新要綱か）を確認した</li>
+        <li>試験の形式（CAT・100〜150問・3時間・700点で合格）を公式の要綱で確認した</li>
+        <li>自分の実務経験が、8分野のうちどの2つ以上に当てはまるかを書き出した</li>
+        <li>経験が5年に足りない場合、学位や資格による1年の免除と、Associate として6年以内に満たす道を確認した</li>
+        <li>受験料をドル建ての公式の価格表で確認し、円での金額を見積もった</li>
+        <li>教材が、受験する時点の要綱に対応しているかを確認した</li>
+      </Checklist>
 
       <h2>よくある質問</h2>
-      <h3>CISSPを取得するのに必要な実務経験はどのくらいですか？</h3>
-      <p>
-        8ドメインのうち2つ以上の分野で5年以上の有給実務経験が必要です。4年制大学の学位または (ISC)² が認定する資格（CompTIA Security+ など）を持っている場合は4年でOKです。実務経験がなくても試験に合格して Associate of (ISC)² になり、6年以内に経験を積んで昇格できます。
-      </p>
+      {cisspFaqs.map((faq) => (
+        <section key={faq.q}>
+          <h3>{faq.q}</h3>
+          <p>{faq.a}</p>
+        </section>
+      ))}
 
-      <h3>CISSPの試験は日本語で受けられますか？</h3>
+      <h2>参考資料</h2>
       <p>
-        はい、日本語で受験できます。かつて日本語は線形形式（250問・6時間）でしたが、<strong>現在は違います</strong>。ISC2 公式の試験要綱は「CISSP 試験はすべての試験で CAT を使用する」と明記しており、<strong>日本語も英語と同じ CAT 形式・100〜150問・3時間・1000点満点中700点合格</strong>です。ネット上には旧情報が多く残っているので注意してください。
+        2026年12月13日に、各ページが公開されていることと、本文に引いた内容を確認しました。試験の形式・要綱・料金・維持の条件はいずれも改定されるため、受験や更新の前に公式のページで確かめてください。
       </p>
-
-      <h3>CISSPの難易度と合格率はどのくらいですか？</h3>
-      <p>
-        (ISC)² は合格率を公表していません。受験者の体感では60〜70%程度と言われています。ただし受験者はすでに実務経験5年以上のプロフェッショナルが中心なので、実質的な難易度は高いです。
-      </p>
-
-      <h3>CISSPの勉強時間はどのくらい必要ですか？</h3>
-      <p>
-        セキュリティ実務経験者で200〜300時間、広範な知識が必要な場合は300〜500時間が目安です。8ドメインにわたる幅広い知識が問われます。
-      </p>
-
-      <h3>情報処理安全確保支援士とCISSPはどちらが難しいですか？</h3>
-      <p>
-        一般的に CISSP の方が難しいとされています。実務経験要件・8ドメインの幅広さ・維持コストなど、取得・維持コストが高いです。国内評価では情報処理安全確保支援士、国際評価では CISSP が強みを持ちます。
-      </p>
-
-      <h2>参考にした一次情報</h2>
-      <ul>
-        <li>
-          <strong>ISC2「CISSP Certification Exam Outline」</strong>（2026年12月確認・現行要綱は2024年4月15日施行）── <strong>「The CISSP exam uses Computerized Adaptive Testing (CAT) for all exams.」</strong>、試験時間3時間、出題数100〜150問、合格点1000点満点中700点、対応言語（中国語・英語・ドイツ語・日本語・スペイン語／中国語は実施時期が限定）
-        </li>
-        <li>
-          <strong>ISC2「CISSP Exam Outline Update」</strong>（2026年11月24日公開）── <strong>2027年4月15日から新要綱に切り替わる</strong>こと、8ドメイン構成は維持されること、各ドメインの新旧比率。ドメイン1が「Security Governance and Risk Management」へ改称され16%→13.6%、資産のセキュリティ10%→12%、ソフトウェア開発セキュリティ10%→11.2%、IAM 13%→13.6% ほか
-        </li>
-        <li>
-          <strong>ISC2「CISSP Experience Requirements」</strong>── 現行要綱の8ドメインのうち2つ以上で通算5年以上のフルタイム実務経験、学位または認定資格で最大1年の免除（免除は1年のみ）、Associate of ISC2 は<strong>6年以内</strong>に5年の経験を得ること。免除対象の認定資格一覧に CompTIA Security+ を含む
-        </li>
-        <li>
-          <strong>ISC2「Exam Pricing」</strong>── CISSP 受験料はアジア太平洋地域を含め <strong>US$749</strong>（EMEA は EUR、英国は GBP の別建て）。再スケジュール US$50、キャンセル US$100
-        </li>
-        <li>
-          <strong>確認できなかった項目</strong>：<strong>年次維持手数料（AMF）の金額と CPE の必要単位数</strong>。ISC2 のポリシー／継続教育の各ページが確認時点で 404 となり、membership ページにも記載がなかったため、<strong>本記事では数値を記載していません</strong>（以前掲載していた「$125／120時間」は裏取りできなかったため削除）
-        </li>
-      </ul>
-      <p>
-        試験形式・要綱・料金・維持要件はいずれも改定されます。<strong>ネット上には旧情報（日本語は250問・6時間の線形試験、など）が大量に残っています。</strong>受験や更新の前に、必ず ISC2 公式でご確認ください。
-      </p>
-
-      <h2>関連記事</h2>
-      <ul>
-        <li><a href="/learn/security/sc-exam-guide">情報処理安全確保支援士 勉強方法・合格率</a> — 国内資格の先行ステップとして</li>
-        <li><a href="/learn/security/comptia-security-plus-guide">CompTIA Security+ 完全ガイド</a> — 実務経験が不要な入門〜中級の国際資格</li>
-        <li><a href="/learn/security/owasp-top-10">OWASP Top 10 入門</a> — ドメイン8（ソフトウェア開発）に直結</li>
-        <li><a href="/learn/security/mfa-totp-fido2">MFA・TOTP・FIDO2・Passkey の違い</a> — ドメイン5（IAM）の実践知識</li>
-        <li><a href="/learn/security/incident-response-guide">セキュリティインシデント対応手順</a> — ドメイン7（セキュリティ運用）の実践</li>
-        <li><a href="/learn/security/http-security-headers">HTTPセキュリティヘッダー詳解</a> — ドメイン3・8に関連</li>
-      </ul>
-    </ArticleLayout>
+      <Sources
+        items={[
+          {
+            title: "CISSP Certification Exam Outline",
+            publisher: "ISC2",
+            url: "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline",
+            note: "CAT・3時間・100〜150問・700点、対応言語、現行要綱は2024年4月15日から",
+          },
+          {
+            title: "2027 CISSP Exam Outline Update: What Candidates Need to Know",
+            publisher: "ISC2（2026年11月24日）",
+            url: "https://www.isc2.org/insights/2026/11/cissp-exam-outline-update",
+            note: "2027年4月15日からの新要綱と分野ごとの比率",
+          },
+          {
+            title: "CISSP Experience Requirements",
+            publisher: "ISC2",
+            url: "https://www.isc2.org/certifications/cissp/cissp-experience-requirements",
+            note: "5年の実務経験、1年分の免除、Associate の6年",
+          },
+          {
+            title: "ISC2 Exam Pricing",
+            publisher: "ISC2",
+            url: "https://www.isc2.org/register-for-exam/isc2-exam-pricing",
+            note: "アジア太平洋の受験料、予約変更・キャンセルの手数料",
+          },
+          {
+            title: "About ISC2",
+            publisher: "ISC2",
+            url: "https://www.isc2.org/about",
+            note: "設立年と、認定保有者・Associate の人数",
+          },
+          {
+            title: "情報処理安全確保支援士の登録更新",
+            publisher: "IPA",
+            url: "https://www.ipa.go.jp/jinzai/riss/forriss/koushin.html",
+            note: "登録の有効期間3年と、期間中の講習",
+          },
+        ]}
+      />
+    </ReadingLayout>
   );
 }

@@ -53,7 +53,7 @@ export default function Page() {
       <p>
         Rev.2 は、インシデント対応の流れを「準備」「検知・分析」「封じ込め・根絶・復旧」「事後活動」の4段階で示していました。この記事では、実務で担当や判断が分かれやすい3番目を「封じ込め」「根絶」「復旧」の3つに分け、6段階で説明します。
       </p>
-      <table className="reading-table reading-table--stack">
+      <table className="reading-table">
         <caption>表1　インシデント対応の6段階</caption>
         <thead>
           <tr>
@@ -96,7 +96,7 @@ export default function Page() {
       <p>
         Rev.3 のモデルは、NIST サイバーセキュリティフレームワーク（CSF）2.0 の6つの機能に沿っています。Rev.2 の段階との対応は次のとおりです（Rev.3 の Table 1 より）。
       </p>
-      <table className="reading-table reading-table--stack">
+      <table className="reading-table">
         <caption>表2　Rev.2 の段階と、Rev.3 で対応する CSF 2.0 の機能</caption>
         <thead>
           <tr>
@@ -348,7 +348,7 @@ export default function Page() {
       <p>
         収束した後に作る報告書の基本的な構成です。経営層、規制当局、顧客に状況を説明するときに使います。
       </p>
-      <table className="reading-table reading-table--stack">
+      <table className="reading-table">
         <caption>表5　インシデント報告書の構成</caption>
         <thead>
           <tr>

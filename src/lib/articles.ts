@@ -1019,8 +1019,8 @@ export const articles: Article[] = [
     description:
       "CISSPの難易度、必要な実務経験、勉強時間、支援士との比較を解説します。日本語試験は「250問・6時間の線形形式」という情報が広く残っていますが、現在は全言語がCAT（100〜150問・3時間）に統一されています。2027年4月15日からの新試験要綱と、ドメイン比率の変更もまとめました。",
     date: "2026-06-01",
-    updated: "2026-12-12",
-    readingMinutes: 17,
+    updated: "2026-12-13",
+    readingMinutes: 11,
     relatedTools: [],
   },
   {
