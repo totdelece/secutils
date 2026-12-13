@@ -1041,8 +1041,8 @@ export const articles: Article[] = [
     description:
       "NIST SP 800-61 に沿った検知・証拠保全・封じ込め・根絶・復旧・再発防止の各フェーズ、2025年のRev.3改訂で変わった点、ランサムウェア対応の注意点、報告書テンプレートを実務目線で整理します。",
     date: "2026-06-01",
-    updated: "2026-12-05",
-    readingMinutes: 19,
+    updated: "2026-12-13",
+    readingMinutes: 14,
     relatedTools: [],
   },
 ];
