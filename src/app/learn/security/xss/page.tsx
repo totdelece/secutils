@@ -1,5 +1,6 @@
 import Link from "next/link";
 import {
+  ArticleFaq,
   Checklist,
   Code,
   Figure,
@@ -405,6 +406,8 @@ const json = JSON.stringify(q).replace(/</g, "\\u003c");`}
         <Link href="/learn/security/http-security-headers">HTTP セキュリティヘッダーの解説</Link>
         で詳しく扱っています。
       </p>
+
+      <ArticleFaq slug={article.slug} />
 
       <h2>参考資料</h2>
       <p>2026年12月12日に、各ページが公開されていることと、本文に引いた内容を確認しました。</p>

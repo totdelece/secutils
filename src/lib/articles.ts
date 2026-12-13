@@ -430,6 +430,7 @@ export const articles: Article[] = [
     description:
       "漏えい等報告13,345件のうち1,292件（9.7%）は委託先で発生しています。しかも不正アクセス由来の割合は自社4.8%に対し委託先25.4%と約5倍。委託先の漏洩は性質が違います。法25条の監督義務3要素、再委託の許諾が個人情報保護法とマイナンバー法で変わる点、通知を24時間以内で契約すべき理由まで整理します。",
     date: "2026-12-02",
+    updated: "2026-12-13",
     readingMinutes: 18,
     relatedTools: ["security-headers", "hash-generator"],
   },
@@ -482,7 +483,7 @@ export const articles: Article[] = [
       "2026年11月17日にV8（SY0-801）が登場しました。ただし対応言語は現時点で英語のみで、日本語版のSY0-701は2027年8月13日まで使えます。どちらを選ぶかの判断材料に加え、試験形式・5つの出題ドメイン・支援士やCISSPとの難易度比較・平日30分から回せる学習ロードマップを整理します。",
     date: "2026-08-29",
     updated: "2026-12-13",
-    readingMinutes: 10,
+    readingMinutes: 11,
     relatedTools: ["password-generator", "security-headers", "cidr-calculator"],
   },
   {
@@ -492,8 +493,8 @@ export const articles: Article[] = [
     description:
       "個人データの漏えいで個人情報保護委員会への報告が必要になるのはどんな場合か、速報・確報の期限、確報で書く9項目、本人通知の要否、委託先の免除規定を整理します。「暗号化していれば報告不要か」の2要件、人数が確定できないときの数え方、報告しなかった場合の罰則の構造まで、よくある「72時間以内」という誤解とあわせて扱います。",
     date: "2026-08-28",
-    updated: "2026-12-01",
-    readingMinutes: 21,
+    updated: "2026-12-13",
+    readingMinutes: 18,
     relatedTools: ["hash-generator", "exif-viewer"],
   },
   {
@@ -546,8 +547,8 @@ export const articles: Article[] = [
     description:
       "Reflected / Stored / DOM XSS の違い、出力エスケープ、CSP、危険な実装パターンを整理します。",
     date: "2026-05-08",
-    updated: "2026-12-12",
-    readingMinutes: 13,
+    updated: "2026-12-13",
+    readingMinutes: 15,
     relatedTools: ["html-entity"],
   },
   {

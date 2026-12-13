@@ -6,6 +6,7 @@ import {
   indexedArticles,
 } from "@/lib/articles";
 import { author, disclaimerText } from "@/lib/author";
+import { articleFaqs } from "@/lib/faqs";
 import { tools } from "@/lib/tools";
 import { ArticleTocDesktop, ArticleTocMobile } from "./ArticleToc";
 
@@ -314,5 +315,26 @@ export function Sources({
         </li>
       ))}
     </ol>
+  );
+}
+
+/**
+ * 記事の「よくある質問」を本文に表示する。
+ * src/lib/faqs.ts の内容は ArticleJsonLd が FAQPage の構造化データとしても出力するため、
+ * 同じデータをページ上に表示して、構造化データと表示内容を一致させる。
+ */
+export function ArticleFaq({ slug }: { slug: string }) {
+  const faqs = articleFaqs[slug];
+  if (!faqs || faqs.length === 0) return null;
+  return (
+    <>
+      <h2>よくある質問</h2>
+      {faqs.map((faq) => (
+        <section key={faq.q}>
+          <h3>{faq.q}</h3>
+          <p>{faq.a}</p>
+        </section>
+      ))}
+    </>
   );
 }

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import {
+  ArticleFaq,
   Checklist,
   KeyPoints,
   OperatorNote,
@@ -346,6 +347,8 @@ export default function Page() {
         <li>テストセンターかオンライン監督試験か、受験の方法を決めた</li>
         <li>合格後の更新（3年・50 CEU）の方法を把握した</li>
       </Checklist>
+
+      <ArticleFaq slug={article.slug} />
 
       <h2>参考資料</h2>
       <p>
