@@ -514,8 +514,8 @@ export const articles: Article[] = [
     description:
       "国内の主要なセキュリティインシデント14件を一覧で俯瞰し、VPN未更新・委託先/グループ経由・弱い認証という繰り返し現れる侵入経路と失敗パターンを抽出します。さらに2026年に入って侵入口が公開API・モバイルアプリ・BIツールへ移った変化を、JPCERT/CCの注意喚起と楽天証券の事案（2026年11月）をもとに追加しました。",
     date: "2026-06-13",
-    updated: "2026-12-05",
-    readingMinutes: 30,
+    updated: "2026-12-13",
+    readingMinutes: 27,
     relatedTools: [],
   },
   {
