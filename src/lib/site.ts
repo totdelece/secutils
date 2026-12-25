@@ -137,6 +137,11 @@ const toolSeo: Record<string, { title: string; description: string }> = {
     description:
       "HTTPレスポンスヘッダーを貼り付けて、CSP・HSTS・X-Frame-Options・X-Content-Type-Options・Referrer-Policy・Permissions-Policyをブラウザ内で採点します。A〜F評価と各ヘッダーの意味・修正例つき。データはサーバーに送信しません。",
   },
+  "snowflake-id": {
+    title: "Snowflake ID Decoder / Generator - X・DiscordのIDから作成日時を割り出す",
+    description:
+      "X（旧Twitter）やDiscordのSnowflake IDを作成日時・マシンID・シーケンス番号に分解する無料ツールです。URLを貼るだけで投稿日時が分かり、独自エポックでのID生成にも対応。処理はブラウザ内で完結します。",
+  },
   "exif-viewer": {
     title: "EXIF Viewer / Stripper - 画像の位置情報・撮影情報を確認・削除",
     description:

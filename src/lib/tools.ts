@@ -241,6 +241,15 @@ export const tools: Tool[] = [
     useCase: "時系列ソートできるID生成",
   },
   {
+    slug: "snowflake-id",
+    title: "Snowflake ID Decoder / Generator",
+    description:
+      "X（旧Twitter）や Discord の 64bit Snowflake ID を作成日時・マシンID・シーケンスに分解します。独自エポックでの生成にも対応しています。",
+    category: "misc",
+    icon: "❄️",
+    useCase: "IDから投稿・作成日時を割り出す",
+  },
+  {
     slug: "lorem-ipsum",
     title: "Lorem Ipsum Generator",
     description:

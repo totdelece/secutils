@@ -586,6 +586,35 @@ export const toolSeoContent: Record<string, ToolSeoContent> = {
     ],
     privacy: "ULIDの生成はブラウザ内で行われ、crypto.getRandomValues による暗号学的乱数を使用します。生成結果はサーバーへ送信されません。",
   },
+  "snowflake-id": {
+    heading: "Snowflake ID から作成日時を割り出す",
+    lead: "Snowflake ID Decoder / Generator は、X（旧Twitter）や Discord が使う 64bit の Snowflake ID を、作成日時・マシンID・シーケンス番号に分解するツールです。投稿やアカウントの作成日時の確認、ログに残った ID の調査、自社システムの ID 設計の検証に使えます。",
+    sections: [
+      {
+        title: "Snowflake ID の構造",
+        body: "Snowflake は Twitter が 2010 年に公開した ID 生成方式です。64bit のうち先頭 1bit は符号（常に0）、次の 41bit がサービス固有のエポックからの経過ミリ秒、残りの 22bit がマシン識別子とシーケンス番号です。X では下位 22bit を Datacenter 5bit・Worker 5bit・Sequence 12bit に、Discord は Worker 5bit・Process 5bit・Increment 12bit に分けています。どちらも上位がタイムスタンプなので、数値として大小比較するだけで作成順に並びます。",
+      },
+      {
+        title: "エポックが違うと日時がずれる",
+        body: "同じ数値でも、どのエポックを基準にするかで復元される日時が変わります。X のエポックは 1288834974657（2010-11-04 01:42:54.657 UTC）、Discord は 1420070400000（2015-01-01 00:00:00 UTC）で、約4年2か月の差があります。たとえば 1382350606417817604 を X として読むと 2021-04-14 15:10:42.059 UTC ですが、Discord として読むと 2025-06-11 になります。出どころが分からない ID は、両方の解釈を並べて、もっともらしい日時の方を選ぶのが実用的です。",
+      },
+      {
+        title: "ID を公開すると作成日時も公開される",
+        body: "Snowflake ID は推測されにくい乱数ではなく、時刻と連番から機械的に作られます。そのため ID を外部に見せると、そのリソースがいつ作られたかが誰にでも分かります。SNS の投稿日時を表示上の日付に頼らず確かめられる一方で、自社サービスの注文 ID やユーザー ID に使うと、作成時刻や大まかな発行ペースが外から読み取れてしまいます。アクセス制御の代わりに ID の推測しにくさに頼る設計（IDOR 対策を ID の長さで済ませる等）には向きません。",
+      },
+      {
+        title: "JavaScript で扱うときの落とし穴",
+        body: "Snowflake ID は 2^53 を超えるため、JavaScript の Number に入れると下位の桁が丸められて別の ID に変わります。JSON.parse で数値として受け取った時点で精度が失われるので、API では文字列として返すのが定石です（Discord の API も ID を文字列で返します）。このツールも内部では BigInt で計算しています。",
+      },
+    ],
+    bullets: [
+      "X（旧Twitter）・Discord・独自エポックに対応",
+      "URL を貼るだけで末尾の ID を抽出して分解",
+      "64bit の内訳を色分けして表示",
+      "現在時刻から Snowflake ID を生成",
+    ],
+    privacy: "ID の分解・生成はブラウザ内の BigInt 計算だけで行い、入力した ID や URL はサーバーへ送信しません。",
+  },
   "color-converter": {
     heading: "HEX・RGB・HSLを変換しコントラストを確認する",
     lead: "Color Converter は、HEX、RGB、HSL、HSVの相互変換と、WCAGコントラスト比の確認に使えるツールです。UIカラー、デザインシステム、アクセシビリティ確認に役立ちます。",
