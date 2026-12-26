@@ -114,6 +114,9 @@ export default function Page() {
       <p>
         本サイトは「Vercel 無料枠で静的化を温存」という運用要件から、<code>{"'unsafe-inline'"}</code> 許容の構成を選択。代わりに <code>frame-ancestors 'none'</code>, <code>object-src 'none'</code>, <code>base-uri 'self'</code> など他の防御を厚くしてA評価を取っています。
       </p>
+      <p>
+        CSP の中身をディレクティブごとに確かめたいときは、<Link href="/tools/csp-evaluator">CSP Evaluator</Link> に貼り付けてください。<code>{"'unsafe-inline'"}</code> の扱い、default-src を引き継がない <code>base-uri</code>・<code>frame-ancestors</code>・<code>form-action</code> の書き忘れ、複数のヘッダーに分かれた CSP の実際の効き方を判定します。
+      </p>
       <blockquote>
         <p>
           ⚠ A+評価を取るには nonce/hash 方式が必須。「セキュリティ最高ランク」と「静的化による高速 + 低コスト」のトレードオフはサービスの性質で判断します。

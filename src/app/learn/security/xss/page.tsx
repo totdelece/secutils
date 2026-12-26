@@ -328,8 +328,14 @@ const json = JSON.stringify(q).replace(/</g, "\\u003c");`}
           <code>base-uri &apos;none&apos;</code> で、<code>&lt;base&gt;</code> タグを差し込んで相対パスの読み込み先をすり替える攻撃を防ぐ。
         </li>
       </ul>
-      {/* TODO(著者): secutils 自身の CSP 設定と、この節で勧めている設定との違いに触れるかどうかを判断する。
-          触れる場合は、実際のレスポンスヘッダーを確認したうえで、事実だけを書く。 */}
+      <p>
+        正直に書くと、このサイト（secutils.jp）の CSP は、この節で勧めている形になっていません。2026年12月26日にレスポンスヘッダーを確認したところ、<code>script-src</code> で <code>&apos;unsafe-inline&apos;</code> を許可していました。ページを静的に生成して配信しているため、レスポンスごとに nonce を埋め込めないことが理由です。その代わりに <code>object-src &apos;none&apos;</code>、<code>base-uri &apos;self&apos;</code>、<code>frame-ancestors &apos;none&apos;</code> を指定し、外部のスクリプトは必要な配信元だけに絞っています。
+      </p>
+      <TryTool toolSlug="csp-evaluator" title="自分のサイトの CSP が XSS を止められるか判定する">
+        <p>
+          CSP Evaluator に CSP を貼り付けると、<code>&apos;unsafe-inline&apos;</code> の有無、<code>base-uri</code> や <code>object-src</code> の書き忘れ、迂回されやすい配信元の許可などをディレクティブごとに指摘します。例として、このサイトの CSP を入れると「高」の指摘が1件出ます。
+        </p>
+      </TryTool>
 
       <h2>対策3：そのほかの防御を重ねる</h2>
       <ul>
