@@ -239,6 +239,11 @@ const html = \`<p>検索結果: \${escapeHtml(q)}</p>\`;`}
         {/* TODO(著者): 各ツールに攻撃用の文字列を入れて確かめたとき、実際に問題が見つかったツールはあったか。
             あれば「どのツールで・何が起きて・どう直したか」を1〜2文で追記する。なければこの TODO を消す。 */}
       </OperatorNote>
+      <Verified when="2026年12月26日" env="secutils のソースコード全体と、qrcode ライブラリ 1.5.4（Node.js 24）">
+        <p>
+          このサイトのソースコードで、エスケープを外す書き方（<code>dangerouslySetInnerHTML</code>・<code>innerHTML</code>・<code>insertAdjacentHTML</code>・<code>document.write</code>・<code>eval</code>）を検索したところ、利用者の入力が関わる箇所は QR Code Generator の1か所だけでした。生成した QR コードの SVG を表示するところです。そこで、<code>{`"><script>alert(1)</script><img src=x onerror=alert(1)>`}</code> を QR コードにしてみると、出力された SVG に入力の文字列は一切含まれず、図形（path）だけでした。色の指定に同じ文字列を混ぜると、ライブラリが「正しい16進数の色ではない」としてエラーにしました。入力がそのまま HTML になる経路は見つかりませんでした。
+        </p>
+      </Verified>
 
       <h3>テンプレートエンジンは自動でエスケープする</h3>
       <p>

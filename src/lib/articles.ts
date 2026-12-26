@@ -548,7 +548,7 @@ export const articles: Article[] = [
     description:
       "Reflected / Stored / DOM XSS の違い、出力エスケープ、CSP、危険な実装パターンを整理します。",
     date: "2026-05-08",
-    updated: "2026-12-13",
+    updated: "2026-12-26",
     readingMinutes: 15,
     relatedTools: ["html-entity"],
   },
