@@ -258,9 +258,9 @@ const articleSeo: Record<string, ArticleSeo> = {
       "DHCPの仕組み、DORA、IPアドレスの自動割り当て、リース、DHCPリレー、トラブルシュートの観点を初心者向けに解説します。",
   },
   clickjacking: {
-    title: "クリックジャッキング詳解 - 透明iframe攻撃とX-Frame-Options/CSP対策",
+    title: "クリックジャッキング対策 - X-Frame-OptionsとCSPを8通り試した結果",
     description:
-      "クリックジャッキングの仕組み、透明iframeによる典型攻撃、UIリドレッシング全般、X-Frame-OptionsとCSP frame-ancestorsによる防御、フレームバスティングの限界を日本語で解説します。",
+      "X-Frame-Options と CSP frame-ancestors を8通りに変えて Chrome で iframe 埋め込みを実測。ALLOW-FROM は無視される、食い違うと CSP が優先、フレームバスティングは今の Chrome では動かない。主要20サイトのヘッダー実測と DoubleClickjacking の対策も解説します。",
   },
   ssrf: {
     title: "SSRF 詳解 - クラウドIMDS狙いとCapital One事件・IMDSv2の防御",
@@ -830,12 +830,12 @@ export const articles: Article[] = [
   {
     slug: "clickjacking",
     category: "security",
-    title: "クリックジャッキング詳解 - 透明iframeとX-Frame-Options/CSPで防ぐ",
+    title: "クリックジャッキング対策 - 8通りのヘッダーで埋め込みを試した結果",
     description:
-      "透明iframeでUIを重ねて意図しないクリックを誘発する攻撃の仕組み、likejacking/cursorjackingなどUIリドレッシング全般、X-Frame-Options と CSP frame-ancestors による防御を解説します。",
+      "X-Frame-Options と CSP frame-ancestors の付け方を8通りに変え、Chrome で実際に iframe へ埋め込みを試しました。ALLOW-FROM は無視されて何も守らない、2つが食い違うと CSP が勝つ、フレームバスティングは今の Chrome では動かない。主要20サイトの実測と、frame-ancestors で防げない DoubleClickjacking の対策もまとめます。",
     date: "2026-05-27",
-    updated: "2026-08-22",
-    readingMinutes: 9,
+    updated: "2026-12-26",
+    readingMinutes: 12,
     relatedTools: ["security-headers", "cookie-parser"],
   },
   {

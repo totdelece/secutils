@@ -767,23 +767,27 @@ export const articleFaqs: Record<string, Faq[]> = {
   "clickjacking": [
     {
       q: "クリックジャッキングとは何ですか？",
-      a: "攻撃者のWebページ上に透明なiframeで正規サイトを重ね、ユーザーが「ボタンをクリックした」と思ったとき実際には別サイトのボタン（削除・送金・公開設定変更等）をクリックさせる攻撃です。ユーザーには攻撃者のコンテンツしか見えません。",
+      a: "攻撃者のページの上に正規のサイトを透明な iframe で重ね、被害者が攻撃者のページのボタンを押したつもりで、正規のサイトのボタン（公開設定の変更、連携アプリの承認など）を押させる攻撃です。被害者本人がクリックするため、確認ダイアログや CAPTCHA では止まりません。",
     },
     {
       q: "クリックジャッキングの対策は何ですか？",
-      a: "X-Frame-Options: DENYまたはSAMEORIGINヘッダーを設定することでiframe内での表示を拒否できます。より柔軟な制御にはCSPのframe-ancestors指定（frame-ancestors 'none'または'self'）が推奨されます。この2つで大多数のクリックジャッキングを防げます。",
+      a: "HTTP のレスポンスヘッダーで Content-Security-Policy: frame-ancestors 'none'（同じオリジンだけ許可するなら 'self'）を返すのが本命です。古いブラウザへの保険として、同じ意味の X-Frame-Options（DENY か SAMEORIGIN）も返します。どちらも HTML の meta 要素に書いても効きません。",
     },
     {
-      q: "X-Frame-OptionsとCSP frame-ancestorsの違いは何ですか？",
-      a: "X-Frame-OptionsはHTTP/1.1時代の古いヘッダーで、DENY・SAMEORIGIN・ALLOWFROMの3択です。CSP frame-ancestorsは新しく、複数のオリジンを指定できより柔軟です。両方設定した場合はCSPが優先されます。古いブラウザとの互換性を考慮して両方設定することが推奨されます。",
+      q: "X-Frame-Options と CSP frame-ancestors の両方を設定するとどうなりますか？",
+      a: "値が食い違った場合は CSP の frame-ancestors が優先されます。2026年12月26日に Chrome 159 で試したところ、X-Frame-Options: DENY と、攻撃者役のオリジンを許可する frame-ancestors を同時に返したページは、iframe に表示されました。2つのヘッダーは同じ意味の値にそろえてください。",
     },
     {
-      q: "フレームバスティングスクリプトは有効ですか？",
-      a: "JavaScriptでtop.location===self.locationを確認するフレームバスティングは、sandbox属性やallow-top-navigationなしのiframeで迂回できるため、現代では信頼できる対策ではありません。X-Frame-OptionsまたはCSP frame-ancestorsのヘッダー設定を使うべきです。",
+      q: "X-Frame-Options の ALLOW-FROM は使えますか？",
+      a: "使えません。ALLOW-FROM は廃止された値で、現行のブラウザはこの値を含む X-Frame-Options ヘッダーを丸ごと無視します。Chrome 159 で試すと、指定したオリジンに限らず埋め込めました。特定のオリジンだけ許可したい場合は CSP の frame-ancestors にそのオリジンを書きます。",
     },
     {
-      q: "クリックジャッキングはどんなサイトが標的になりますか？",
-      a: "重要な操作（購入・送金・削除・設定変更・SNS「いいね」・アカウント削除）ができるサイトが標的になります。銀行・決済サービス・SNS・クラウド管理画面などが典型例です。ログイン後の操作が可能なすべてのWebアプリが対象になり得ます。",
+      q: "フレームバスティングのスクリプトは有効ですか？",
+      a: "対策にはなりません。if (top !== self) top.location = self.location; のようなスクリプトは、iframe の sandbox 属性で無効にされることが知られています。さらに今の Chrome は、ユーザーの操作なしに別オリジンの iframe が上位の画面を移動させることを止めるため、Chrome 159 で試すと sandbox がなくても SecurityError になりました。ヘッダーで防いでください。",
+    },
+    {
+      q: "frame-ancestors を設定すれば、クリックジャッキングはすべて防げますか？",
+      a: "iframe を使う手口は防げますが、2024年12月に公開された DoubleClickjacking は防げません。正規のページを iframe に入れず、ダブルクリックの1回目と2回目の間でウィンドウを入れ替えて、2回目のクリックを正規のサイトのボタンに当てる手口だからです。OAuth の認可画面など重要なボタンは、ページ上でマウスの移動やキー入力を検知するまで無効にしておく対策が提案されています。",
     },
   ],
 
