@@ -294,7 +294,7 @@ export default function PasswordGeneratorPage() {
               className="w-full accent-emerald-600"
             />
             <p className="text-[11px] text-black/50 dark:text-white/50 mt-1">
-              辞書サイズ {WORDLIST_SIZE} 語 · 5語以上を推奨（{calcPassphraseEntropy(5, false).toFixed(0)} bit）
+              辞書サイズ {WORDLIST_SIZE} 語 · 通常のログインは5語以上（{calcPassphraseEntropy(5, false).toFixed(0)} bit）、マスターパスワードは7語以上（{calcPassphraseEntropy(7, false).toFixed(0)} bit）
             </p>
           </div>
 
