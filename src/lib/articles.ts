@@ -581,7 +581,7 @@ export const articles: Article[] = [
     description:
       "最新の2025年版に対応。サプライチェーン（A03）と例外処理（A10）の新設、SSRF の A01 への統合、設定ミスの2位への上昇まで、2021年版との対応表と10項目の要点を実装者の観点で読み解きます。",
     date: "2026-05-08",
-    updated: "2026-12-05",
+    updated: "2026-12-26",
     readingMinutes: 16,
     relatedTools: [],
   },
