@@ -473,6 +473,7 @@ export const articles: Article[] = [
     description:
       "3つの仕組みが何を検証しているのかを整理し、DMARCが成立する条件（アライメント）、p=none から reject への安全な移行手順、Gmailの送信者ガイドライン、転送やSaaS送信で認証が壊れる典型パターンまでまとめます。",
     date: "2026-08-29",
+    updated: "2026-12-26",
     readingMinutes: 17,
     relatedTools: ["url-parser", "hash-generator"],
   },

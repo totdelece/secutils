@@ -52,7 +52,8 @@ const cspDirectives = [
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' data: blob: ${adsenseImgHosts}`,
   "font-src 'self' data:",
-  `connect-src 'self' https://vitals.vercel-insights.com ${adsenseConnectHosts}`,
+  // cloudflare-dns.com: SPF / DMARC Checker の「DNS で調べる」（DNS over HTTPS）
+  `connect-src 'self' https://vitals.vercel-insights.com https://cloudflare-dns.com ${adsenseConnectHosts}`,
   `frame-src 'self' ${adsenseFrameHosts}`,
   "object-src 'none'",
   "base-uri 'self'",

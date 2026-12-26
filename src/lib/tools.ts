@@ -268,6 +268,15 @@ export const tools: Tool[] = [
     useCase: "レスポンスヘッダーの安全性採点",
   },
   {
+    slug: "spf-dmarc-checker",
+    title: "SPF / DMARC Checker",
+    description:
+      "ドメインの SPF と DMARC を判定します。+all や DNS 参照回数の上限超え（include 先まで数える）、p=none のまま、廃止された pct など、なりすましメールを止められない設定を指摘します。",
+    category: "security",
+    icon: "DM",
+    useCase: "メールのなりすまし対策を確認",
+  },
+  {
     slug: "csp-evaluator",
     title: "CSP Evaluator",
     description:

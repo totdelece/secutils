@@ -137,6 +137,11 @@ const toolSeo: Record<string, { title: string; description: string }> = {
     description:
       "HTTPレスポンスヘッダーを貼り付けて、CSP・HSTS・X-Frame-Options・X-Content-Type-Options・Referrer-Policy・Permissions-Policyをブラウザ内で採点します。A〜F評価と各ヘッダーの意味・修正例つき。データはサーバーに送信しません。",
   },
+  "spf-dmarc-checker": {
+    title: "SPF / DMARC Checker - なりすましメール対策の設定をチェック",
+    description:
+      "ドメインのSPFとDMARCレコードを判定する無料ツール。include先までたどってDNS参照回数の上限（10回）を数え、+allや?all、p=noneのまま、RFC 9989で廃止されたpctなどを指摘します。レコードの貼り付けやdigの出力にも対応し、判定はブラウザ内で完結します。",
+  },
   "csp-evaluator": {
     title: "CSP Evaluator - Content-Security-Policy の弱点をチェック",
     description:
