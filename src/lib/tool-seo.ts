@@ -586,6 +586,40 @@ export const toolSeoContent: Record<string, ToolSeoContent> = {
     ],
     privacy: "ULIDの生成はブラウザ内で行われ、crypto.getRandomValues による暗号学的乱数を使用します。生成結果はサーバーへ送信されません。",
   },
+  "csp-evaluator": {
+    heading: "Content-Security-Policy の弱点を見つける",
+    lead: "CSP Evaluator は、Content-Security-Policy（CSP）をディレクティブごとに分解し、XSS やクリックジャッキングを防げない設定を「高・中・低」で指摘するツールです。自分のサイトの CSP の見直し、レビューでの確認、CDN やフレームワークが付けたヘッダーの点検に使えます。",
+    sections: [
+      {
+        title: "CSP は「どこから読み込んでよいか」をブラウザに伝える",
+        body: "CSP は、ページがスクリプトや画像などをどこから読み込んでよいかを、レスポンスヘッダーでブラウザに伝える仕組みです。XSS で <script> を差し込まれても、CSP が許可していないスクリプトはブラウザが実行しません。ただし 'unsafe-inline' でインラインスクリプトを無条件に許可していたり、誰でもファイルを置ける CDN を許可していたりすると、差し込まれたスクリプトも動いてしまいます。CSP は「ある」だけでは足りず、中身を確かめる必要があります。",
+      },
+      {
+        title: "default-src を引き継がないディレクティブ",
+        body: "script-src や img-src などを書かなければ default-src の値が使われますが、base-uri・form-action・frame-ancestors は default-src を引き継ぎません。default-src 'self' だけを書いて安心していると、<base> タグの差し込みでスクリプトの読み込み先を変えられたり、ほかのサイトに iframe で埋め込まれてクリックジャッキングされたりします。このツールは「種類ごとに効いている設定」の表で、どの種類が何を引き継いでいるか、制限なしになっているのはどれかを一覧にします。",
+      },
+      {
+        title: "許可リストより nonce と 'strict-dynamic'",
+        body: "ホスト名を並べて許可する方式は、許可したホストに JSONP の口や古いライブラリがあると迂回されます。web.dev は、許可リスト方式の多くは迂回できるとして、リクエストごとに作るランダムな nonce（または hash）と 'strict-dynamic' を組み合わせた Strict CSP を勧めています。nonce を使うときは、CSP Level 3 が求めるとおり 128 bit 以上のランダムな値を、レスポンスごとに作り直してください。",
+      },
+      {
+        title: "主要サイトの CSP をこのツールで判定した結果",
+        body: "2026年12月26日に、国内外の主要サイト24件のトップページのヘッダーを取得し、このツールで判定しました。正常に応答した22件のうち、ブロックする CSP（Content-Security-Policy ヘッダー）を返していたのは13件で、残る9件は返していませんでした（うち2件は報告だけの Report-Only のみ）。13件の内訳は、nonce と 'strict-dynamic' を使う Strict CSP が4件、ホストの許可リストで制限しているものが4件、インラインスクリプトを無条件に許可しているものが3件、frame-ancestors などだけでスクリプトを制限していないものが2件でした。ある大手サイトは CSP を3つのヘッダーに分けて返しており、1つ目のポリシーは 'unsafe-inline' を許可していても、2つ目のポリシーが nonce で制限しているため、実際にはインラインスクリプトが止まる構成でした。このツールが複数のポリシーを突き合わせて判定するのはこのためです。",
+      },
+      {
+        title: "このサイトの CSP も「高」の指摘が出ます",
+        body: "例として入れられる secutils.jp の CSP は、script-src で 'unsafe-inline' を許可しているため、このツールでは「高」と判定されます。ページを静的に生成して配信しているため、リクエストごとに nonce を埋め込む方式を採れていないことが理由です。そのぶん object-src 'none'・base-uri・form-action・frame-ancestors 'none' を指定し、外部のスクリプトは必要な配信元だけに絞っています。完璧な CSP でなくても、どこが弱く、何で補っているかを把握しておくことが大切です。",
+      },
+    ],
+    bullets: [
+      "ヘッダー行・値だけ・meta タグ・レスポンスヘッダー一式のどれでも貼り付け可",
+      "'unsafe-inline'・'unsafe-eval'・* や https: などの広すぎる許可を指摘",
+      "base-uri・frame-ancestors・form-action の書き忘れと、綴り間違い・重複を検出",
+      "複数のポリシーを同時に適用したときの実際の効き方で判定",
+      "Strict CSP の推奨例をコピーできる",
+    ],
+    privacy: "CSP の解析と判定はブラウザ内の JavaScript だけで行い、貼り付けた内容はサーバーへ送信しません。",
+  },
   "snowflake-id": {
     heading: "Snowflake ID から作成日時を割り出す",
     lead: "Snowflake ID Decoder / Generator は、X（旧Twitter）や Discord が使う 64bit の Snowflake ID を、作成日時・マシンID・シーケンス番号に分解するツールです。投稿やアカウントの作成日時の確認、ログに残った ID の調査、自社システムの ID 設計の検証に使えます。",

@@ -137,6 +137,11 @@ const toolSeo: Record<string, { title: string; description: string }> = {
     description:
       "HTTPレスポンスヘッダーを貼り付けて、CSP・HSTS・X-Frame-Options・X-Content-Type-Options・Referrer-Policy・Permissions-Policyをブラウザ内で採点します。A〜F評価と各ヘッダーの意味・修正例つき。データはサーバーに送信しません。",
   },
+  "csp-evaluator": {
+    title: "CSP Evaluator - Content-Security-Policy の弱点をチェック",
+    description:
+      "Content-Security-Policy（CSP）を貼り付けると、ディレクティブごとに分解して'unsafe-inline'・許可リストの迂回・base-uriやframe-ancestorsの書き忘れ・綴り間違いを指摘する無料ツールです。複数ヘッダーやmetaタグにも対応し、Strict CSPの推奨例も表示。処理はブラウザ内で完結します。",
+  },
   "snowflake-id": {
     title: "Snowflake ID Decoder / Generator - X・DiscordのIDから作成日時を割り出す",
     description:

@@ -268,6 +268,15 @@ export const tools: Tool[] = [
     useCase: "レスポンスヘッダーの安全性採点",
   },
   {
+    slug: "csp-evaluator",
+    title: "CSP Evaluator",
+    description:
+      "Content-Security-Policy を貼り付けると、ディレクティブごとに分解し、'unsafe-inline' や base-uri の書き忘れなど XSS・クリックジャッキングを防げない設定を指摘します。",
+    category: "security",
+    icon: "CSP",
+    useCase: "CSP の弱点をディレクティブ単位で確認",
+  },
+  {
     slug: "exif-viewer",
     title: "EXIF Viewer / Stripper",
     description:
