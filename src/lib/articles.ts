@@ -122,9 +122,9 @@ const articleSeo: Record<string, ArticleSeo> = {
       "JWTの代表的な脆弱性を日本語で解説。alg=none、アルゴリズム混同、署名検証漏れ、弱い秘密鍵、payloadの過信など、開発者が実装時に確認すべき対策を整理します。",
   },
   "password-strength": {
-    title: "パスワード強度の考え方 - エントロピー・総当たり時間・安全な作り方",
+    title: "パスワード強度の考え方 - 実測で比べた総当たり時間と漏えい件数",
     description:
-      "パスワード強度を文字数、文字種、エントロピー、総当たり時間から解説。安全なパスフレーズやパスワード生成の考え方を開発者向けに整理します。",
+      "パスワードの強さをエントロピーで計算し、MD5・SHA-256・bcrypt・Argon2id などの計算速度を実測して総当たり時間を比較。P@ssw0rd が漏えいリストで642万回見つかった照会結果、パスフレーズの辞書サイズの影響、NIST SP 800-63B-4 の要件も解説します。",
   },
   xss: {
     title: "XSS の仕組みと対策 - Reflected・Stored・DOM XSS の防ぎ方",
@@ -533,12 +533,12 @@ export const articles: Article[] = [
   {
     slug: "password-strength",
     category: "security",
-    title: "パスワード強度はどう決まるか",
+    title: "パスワード強度はどう決まるか - 計算速度と漏えい件数を実測",
     description:
-      "文字数だけではなく、エントロピー、総当たり時間、パスフレーズの考え方から安全なパスワードを説明します。",
+      "強さは「試す回数」で決まります。保存方式ごとのハッシュの計算速度を手元で測ると、bcrypt は SHA-256 の約3万分の1。記号入りの Password1! は漏えいリストで58万回見つかりました。長さとランダムさが効く理由を、実測と NIST の最新ガイドラインから確かめます。",
     date: "2026-05-02",
-    updated: "2026-12-05",
-    readingMinutes: 7,
+    updated: "2026-12-26",
+    readingMinutes: 11,
     relatedTools: ["password-generator"],
   },
   {
