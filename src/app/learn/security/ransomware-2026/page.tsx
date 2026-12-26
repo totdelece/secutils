@@ -1,172 +1,362 @@
-import { ArticleLayout } from "../../_components/ArticleLayout";
+import Link from "next/link";
+import {
+  ArticleFaq,
+  Checklist,
+  Code,
+  KeyPoints,
+  OperatorNote,
+  ReadingLayout,
+  Sources,
+  Verified,
+} from "../../_components/ReadingLayout";
 import { getArticle } from "@/lib/articles";
+
+/* =======================================================================
+   ランサムウェア（2026-12-26 作り直し）
+   ・統計: 警察庁「令和7年におけるサイバー空間をめぐる脅威の情勢等について」の統計データ（xlsx）と
+     令和8年版警察白書の該当項（いずれも原文で確認）。割合は件数から自分で計算した値を含む。
+   ・実測: 手元の Windows 11 Home で、脆弱ドライバのブロックリスト・メモリ整合性・改ざん防止の状態を
+     読み取り専用のコマンドで確認（設定は変更していない）。
+   ・旧版の誤り/削除: 出典を示せない数値（「インシデントの約35%が暗号化なし」「11倍」「IAB収益1,400万ドル」
+     「Qilin 104件」等）と、裏取りできない個別事例（Fog / Nitrogen / Kyber / The Gentlemen）を削除。
+     国内の警察統計では二重恐喝が88.9%、ノーウェアランサムは17件で、「暗号化しない恐喝が主流」とは言えない。
+     FAQ の「オフラインバックアップがあれば復旧できる」→ 統計では復元できたのは2割、に訂正。
+   ======================================================================= */
 
 const article = getArticle("security", "ransomware-2026")!;
 
 export default function Page() {
   return (
-    <ArticleLayout article={article}>
+    <ReadingLayout
+      article={article}
+      related={["incident-response-guide", "vpn-basics", "outsourcing-data-breach", "personal-data-breach-report"]}
+      lede={
+        <p>
+          ランサムウェアの記事は海外ベンダーの調査を引いたものが多いのですが、日本の企業が実際にどこから入られ、どう困ったのかは、警察庁が毎年まとめている統計で追えます。この記事では令和7年（2025年）の統計を読み解き、侵入の入口、バックアップが効かなかった理由、ログが残っていなかった理由を数字で確認します。そのうえで、手元の Windows で確かめられる防御設定を点検した結果を載せます。
+        </p>
+      }
+    >
+      <KeyPoints>
+        <li>
+          2025年に警察庁へ報告されたランサムウェア被害は226件でした。侵入経路が分かった92件のうち、VPN 機器が61件（66.3%）、リモートデスクトップが19件（20.7%）で、不審なメールはわずか2件です。
+        </li>
+        <li>
+          バックアップを取っていた組織は多いのに、復元できたのは99件中20件だけでした。復元できなかった理由の最多は「バックアップも暗号化された」です。
+        </li>
+        <li>
+          対価を要求された153件のうち136件（88.9%）が、データを盗んだうえで「公開する」と脅す二重恐喝でした。バックアップだけでは、この脅しは止められません。
+        </li>
+      </KeyPoints>
+
+      <h2>ランサムウェアとは</h2>
       <p>
-        「ランサムウェア＝ファイルを暗号化して身代金を要求するマルウェア」というイメージは、2026年にはもう古くなりつつあります。攻撃者の多くは<strong>暗号化をやめ、データを盗んで「公開するぞ」と脅すだけ</strong>に移行しました。実行役はRaaS（サービス型）で調達され、侵入経路は<strong>初期アクセスブローカー</strong>から買う——攻撃は完全に<strong>分業ビジネス</strong>になっています。
+        <strong>ランサムウェア</strong>は、組織のネットワークに侵入してファイルを暗号化し、元に戻す対価（身代金）を要求する攻撃です。いまは暗号化の前にデータを盗み出しておき、「払わなければ公開する」と二重に脅す<strong>二重恐喝（ダブルエクストーション）</strong>が中心です。暗号化をせず、盗んだデータだけで脅す手口もあり、警察庁はこれを<strong>ノーウェアランサム</strong>と呼んでいます。
       </p>
       <p>
-        本記事は「ランサムウェアとは」という入門ではなく、<strong>2026年の実態がどう変わったか</strong>を実務者目線で整理します。被害は依然高水準で、2025年の被害公表は前年比<strong>約58%増、リークサイト掲載は7,500組織超</strong>。2026年2月だけでも<strong>54グループが680件</strong>を主張しました。何が変わり、どこを守ればよいのかを見ていきます。
+        攻撃は分業で行われます。ランサムウェア本体や脅迫用のリークサイトを用意する運営者が、実行役に「サービス」として貸し出す形を <strong>RaaS（Ransomware as a Service）</strong>と呼びます。実行役は、盗まれた VPN の認証情報などを売る<strong>初期アクセスブローカー</strong>から入口を買うこともあります。侵入から暗号化までを1人でこなす必要がないため、攻撃の数が減りにくい構造です。
       </p>
 
-      <h2>変化1：暗号化しない「データ恐喝」への移行</h2>
+      <h2>数字で見る国内の被害（2025年）</h2>
+      <table className="reading-table">
+        <caption>表1 ランサムウェア被害の報告件数（警察庁）</caption>
+        <thead>
+          <tr>
+            <th scope="col">年</th>
+            <th scope="col">ランサムウェア</th>
+            <th scope="col">ノーウェアランサム</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">2021年</th>
+            <td data-label="ランサムウェア">146件</td>
+            <td data-label="ノーウェアランサム">（統計なし）</td>
+          </tr>
+          <tr>
+            <th scope="row">2022年</th>
+            <td data-label="ランサムウェア">230件</td>
+            <td data-label="ノーウェアランサム">（統計なし）</td>
+          </tr>
+          <tr>
+            <th scope="row">2023年</th>
+            <td data-label="ランサムウェア">197件</td>
+            <td data-label="ノーウェアランサム">30件</td>
+          </tr>
+          <tr>
+            <th scope="row">2024年</th>
+            <td data-label="ランサムウェア">222件</td>
+            <td data-label="ノーウェアランサム">22件</td>
+          </tr>
+          <tr>
+            <th scope="row">2025年</th>
+            <td data-label="ランサムウェア">226件</td>
+            <td data-label="ノーウェアランサム">17件</td>
+          </tr>
+        </tbody>
+      </table>
       <p>
-        最大の変化は、<strong>暗号化を伴わないデータ窃取のみの恐喝（encryptionless extortion）</strong>の急増です。2026年第1四半期には<strong>インシデントの約35%</strong>がこのタイプで、前年同期の18%から倍増。ある調査では<strong>2024年11月→2025年11月で約11倍</strong>（IR案件の2%→22%）に増えたとされます。
+        件数は年200件前後で高止まりしています。2025年の226件の内訳は、大企業64件、中小企業143件、団体等19件で、中小企業が6割を超えます。業種別では製造業が91件と最多でした。
       </p>
-      <p>攻撃者がこちらを好む理由は合理的です。</p>
-      <ul>
-        <li><strong>EDRに引っかかりにくい</strong>：大量のファイル暗号化という派手な挙動がないため、検知の最後の砦を回避しやすい。</li>
-        <li><strong>バックアップが効かない</strong>：どれだけ完璧に復元できても、<strong>すでに盗まれたデータの公開は止められない</strong>。「バックアップがあるから大丈夫」が通用しない。</li>
-        <li><strong>法規制が圧力になる</strong>：GDPR・HIPAA や各国の個人情報保護法のもとでは、<strong>情報漏えいそのものが重い制裁・通知義務</strong>につながり、被害者は払いやすい。</li>
-        <li><strong>開発コストが低い</strong>：堅牢な暗号実装より、盗んで脅す方が手間が少ない。</li>
-      </ul>
-
-      <h2>変化2：恐喝の多重化（二重〜四重）</h2>
-      <p>圧力の掛け方も進化しました。</p>
-      <ul>
-        <li><strong>二重恐喝</strong>：暗号化＋窃取データの公開で脅す（従来の主流）。</li>
-        <li><strong>三重恐喝</strong>：さらに<strong>DDoS</strong>を加える、あるいは<strong>顧客・従業員に直接連絡</strong>して「あなたの情報が漏れた」と知らせ、組織への圧力を高める。</li>
-        <li><strong>四重恐喝</strong>：取引先・規制当局・メディアへの通報をちらつかせる。</li>
-      </ul>
       <p>
-        データ恐喝への移行は、この多重化の延長線上にあります。「暗号化」はあくまで圧力手段の一つにすぎなくなりました。
+        海外のベンダーの報告では「暗号化をしない恐喝が増えている」という指摘も見かけますが、国内の警察統計を見る限り、主流はいまも<strong>暗号化と窃取を組み合わせた二重恐喝</strong>です。対価の要求が確認された153件のうち136件が二重恐喝で、ノーウェアランサムは17件でした。数え方や対象が違うので、海外の割合をそのまま国内に当てはめないほうが安全です。
       </p>
-
-      <h2>変化3：完全な分業エコシステム（RaaSとIAB）</h2>
       <p>
-        いまのランサムウェアは、単一の犯罪者ではなく<strong>役割分担された経済圏</strong>で動きます。
-      </p>
-      <h3>RaaS（Ransomware-as-a-Service）</h3>
-      <p>
-        ランサムウェア本体・リークサイト・交渉インフラを<strong>運営者が用意し、実行役（アフィリエイト）に貸し出す</strong>モデル。2024年だけで<strong>55の新興RaaSファミリー</strong>が登場（前年比67%増）。アフィリエイトは身代金の分け前を得ます。
-      </p>
-      <h3>初期アクセスブローカー（IAB）</h3>
-      <p>
-        <strong>侵入経路だけを専門に売る</strong>業者です。盗んだVPN/RDP/RDWeb の認証情報や、{" "}
-        <a href="/learn/security/infostealer-session-hijacking">インフォスティーラーが抜いたセッション</a>{" "}
-        を、アフィリエイトに販売します。2025年にIABが生んだ収益は<strong>約1,400万ドル</strong>規模とされ、近年は<strong>RDWeb（リモートアクセス）への注目</strong>が高まっています。攻撃者は「侵入」を自分でやらず、<strong>買ってくる</strong>のです。
-      </p>
-
-      <h2>主要グループの動き（2025〜2026）</h2>
-      <ul>
-        <li>
-          <strong>Qilin</strong>：2025年に最も活発な標的型グループに台頭。2026年2月は<strong>104件</strong>を主張し2か月連続首位。アフィリエイトをオープンに募る一方、Akira等に比べ<strong>非支払い率が高い</strong>傾向。
-        </li>
-        <li>
-          <strong>Cl0p</strong>：<strong>サプライチェーン型の大量攻撃</strong>が真骨頂。広く使われるファイル転送・業務ソフトの脆弱性を突き、一度に多数を侵害する。2025年は <strong>Oracle EBS の CVE-2025-61882 / CVE-2025-61884</strong> を悪用し、数週間で<strong>100超の組織</strong>をリークサイトに掲載。{" "}
-          <a href="/learn/security/supply-chain-attacks">サプライチェーン攻撃</a>{" "}
-          の発想と地続きです。
-        </li>
-        <li>
-          <strong>Akira</strong>：派手さはないが<strong>安定して継続</strong>。運用の堅実さで被害を積み上げる。
-        </li>
-        <li>
-          <strong>RansomHub</strong>：2025年に急成長し急に休眠。RaaS市場の<strong>不安定さ</strong>を象徴。Qilin が空白を埋めた。
-        </li>
-      </ul>
-      <p>
-        「グループ数は減り、1件あたりの影響は増す（fewer groups, higher impact）」が2026年の基調です。摘発も進み、データ売買フォーラム <strong>LeakBase が2026年3月に押収</strong>されましたが、空白は別のフォーラムが埋めると見られています。
+        ランサムウェアの種類が分かった攻撃では、Qilin が32件（21.5%）で最多、続いて LockBit 19件、Akira 17件、Lynx と RansomHub が各8件でした。前年（2024年）は LockBit が最多だったので、首位が入れ替わっています。
       </p>
 
-      <h2>2026年に注目された個別事例</h2>
+      <h2>入口はメールではなく VPN 機器</h2>
+      <table className="reading-table">
+        <caption>表2 感染経路（被害企業へのアンケート、有効回答92件）</caption>
+        <thead>
+          <tr>
+            <th scope="col">経路</th>
+            <th scope="col">件数</th>
+            <th scope="col">割合</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">VPN 機器</th>
+            <td data-label="件数">61件</td>
+            <td data-label="割合">66.3%</td>
+          </tr>
+          <tr>
+            <th scope="row">リモートデスクトップ</th>
+            <td data-label="件数">19件</td>
+            <td data-label="割合">20.7%</td>
+          </tr>
+          <tr>
+            <th scope="row">不審メールやその添付ファイル</th>
+            <td data-label="件数">2件</td>
+            <td data-label="割合">2.2%</td>
+          </tr>
+          <tr>
+            <th scope="row">その他</th>
+            <td data-label="件数">10件</td>
+            <td data-label="割合">10.9%</td>
+          </tr>
+        </tbody>
+      </table>
       <p>
-        ここまでの変化が、実際の事案でどう現れたかを4つ挙げます。
-      </p>
-      <ul>
-        <li>
-          <strong>Fog</strong>：2026年に100件超の被害。「<strong>マルウェアを他者に拡散すれば身代金を免除する</strong>」という前代未聞の社会工学的手口を持ち込んだ。侵入はVPNクレデンシャルの悪用、実行前に <strong>BYOVD でEDRを無効化</strong>し、DOGEロゴ入りの脅迫状で二重恐喝を行った。
-        </li>
-        <li>
-          <strong>Nitrogen（Foxconn事案）</strong>：2026年5月、Apple・Nvidia・Intelの主要サプライヤーである Foxconn の北米工場が侵害され、<strong>8TB・1,100万ファイル超の窃取</strong>が主張された。<strong>身代金を払っても復号できない欠陥</strong>を抱える点が特徴で、製造業のサプライチェーンリスクを改めて示した。
-        </li>
-        <li>
-          <strong>Kyber</strong>：2026年3月にRapid7が解析した、<strong>耐量子暗号を掲げる</strong>新興。Windows版（Rust製）は Kyber1024（ML-KEM-1024）＋X25519＋AES-256-CTR を本当に実装する一方、Linux/ESXi版は ChaCha8＋RSA-4096 の看板倒れという二面性を持つ。シャドウコピー削除・SQL/Exchange停止・ESXi暗号化を行い、米防衛関連企業が被害に挙がった。耐量子を謳うことは、被害者の「将来の復号」の望みすら断つ意味を持つ。
-        </li>
-        <li>
-          <strong>The Gentlemen（Storm-2697）</strong>：2026年5月にMicrosoftが解析。Go製エンコーダが<strong>1標的あたり21通り</strong>（PsExec／WMI／スケジュールタスク／PowerShellリモーティング／SMB共有など）の手段でネットワーク内を自動拡散する。Defenderの無効化・C:全体の除外・シャドウコピー削除・イベントログ消去で検知を妨害し、Curve25519＋XChaCha20で暗号化する二重恐喝型RaaS。
-        </li>
-      </ul>
-
-      <h2>変化4：EDRを殺してから動く（BYOVD）</h2>
-      <p>
-        ペイロード実行前に<strong>防御を無力化する</strong>のが標準戦術になりました。<strong>EDRキラー</strong>と呼ばれるツール群で監視エージェントを停止させます。代表が <strong>BYOVD（Bring Your Own Vulnerable Driver）</strong>——<strong>正規だが脆弱なカーネルドライバを読み込み、カーネルレベルでEDR/AVを盲目化</strong>する手口です。Cl0p も暗号化前のBYOVDでセキュリティ製品を無効化していました。{" "}
-        <a href="/learn/security/lolbins-living-off-the-land">LOLBins／環境寄生型攻撃</a>{" "}
-        と同じく、「正規のものを悪用する」発想が一貫しています。
-      </p>
-
-      <h2>図解案：攻撃ライフサイクルと防御点</h2>
-      <pre>
-        <code>{`[IABから侵入経路を購入] ─ 盗まれたVPN/RDWeb/セッション
-        │  ← ★ID防御（フィッシング耐性MFA・条件付きアクセス）
-        ▼
-[初期アクセス] ─ フィッシング/脆弱性(Cl0p型)
-        │  ← ★外部公開資産の即時パッチ（KEV優先）
-        ▼
-[探索・横展開] ─ LOLBins / 正規ツール
-        │  ← ★ふるまい検知・ネットワーク分割・最小権限
-        ▼
-[データ持ち出し] ─ 大量外部送信
-        │  ← ★出口監視/DLP（恐喝はここを止めないと無力化できない）
-        ▼
-[EDR無効化(BYOVD) → 暗号化 or 公開脅迫]
-           ← ★脆弱ドライバブロック・HVCI・タンパープロテクション
-
-要点：ランサムウェアは攻撃の“最後”。手前の各段で止めるほど被害は小さい`}</code>
-      </pre>
-
-      <h2>2026年に効く防御の優先順位</h2>
-      <ol>
-        <li>
-          <strong>ID（認証）を最優先で固める</strong>：初期アクセスの多くは正規アカウントの悪用。{" "}
-          <a href="/learn/security/mfa-totp-fido2">フィッシング耐性MFA（FIDO2/Passkey）</a>、条件付きアクセス、{" "}
-          <a href="/learn/security/device-code-phishing">デバイスコードフィッシング</a> 等のMFA迂回への対処を。
-        </li>
-        <li>
-          <strong>外部公開資産を即パッチ</strong>：Cl0p型はファイル転送・VPN・エッジ機器を大量に突く。<strong>KEV（悪用が確認された脆弱性）優先</strong>で緊急適用する。
-        </li>
-        <li>
-          <strong>データ持ち出しを止める</strong>：暗号化対策（バックアップ）だけでは恐喝に勝てない。<strong>出口監視・DLP・セグメンテーション</strong>で大量外部送信を検知・遮断する。
-        </li>
-        <li>
-          <strong>BYOVD対策</strong>：脆弱ドライバブロックリスト、HVCI（メモリ整合性）、EDRのタンパープロテクションを有効化。
-        </li>
-        <li>
-          <strong>“手前”で検知する</strong>：ランサムウェアは最終段。偵察・LOLBins・横展開を{" "}
-          <a href="/learn/security/mitre-attack">MITRE ATT&amp;CK</a>{" "}
-          にマッピングして早期に捉える。
-        </li>
-        <li>
-          <strong>インシデント対応の準備</strong>：オフライン/イミュータブルバックアップ、復旧手順の演習、<strong>漏えい時の法的・通知対応</strong>まで含めて備える。「払う／払わない」を事前に方針化する。
-        </li>
-      </ol>
-
-      <h2>実体験：バックアップの考え方が変わった話</h2>
-      <p>
-        自分自身がランサムウェアの被害に遭った経験はありませんが、バックアップについては個人開発をする中でかなり意識するようになりました。以前は、GitHub にコードがあるので「基本的には大丈夫だろう」と考えていた部分もありました。
+        「怪しいメールを開いて感染する」というイメージとは違い、入口の9割近くは<strong>外から接続できるようにしてあるリモートアクセスの仕組み</strong>でした。警察白書は、テレワークに使う機器の脆弱性や、強度の弱いパスワードなどの認証情報を使って侵入したと考えられるものが大半だと分析しています。
       </p>
       <p>
-        ただ、ランサムウェアについて調べると、単純に PC 上のファイルを暗号化するだけでなく、バックアップまで狙われるケースがあることを知りました。そこで、バックアップは「同じ PC の別フォルダにコピーしておけばいい」というものではなく、<strong>元データと同時に被害を受けない場所・方法でバックアップを持つことが重要</strong>なんだと考えるようになりました。個人開発でも、GitHub などのリモートリポジトリにコードを置いておくことや、重要なデータを一か所だけに保存しないことを意識しています。ランサムウェアというと企業向けの大きなインシデントというイメージがありましたが、個人でも「もし PC が突然使えなくなったら、このデータは復元できるのか」と考えるきっかけになりました。
+        パッチの状況も数字に出ています。侵入経路とされる機器について回答があった71件のうち、最新のセキュリティパッチを適用していなかったのは40件（56.3%）でした。逆に言えば、<strong>パッチを当てていても31件は入られています</strong>。パッチは必要ですが、それだけでは足りません。パスワードだけで VPN に入れる設定、退職者や業者の使わなくなったアカウントが残っている状態も、同じくらい危険です。
+      </p>
+      <p>
+        VPN の仕組み自体は<Link href="/learn/network/vpn-basics">VPN の基本</Link>で解説しています。
       </p>
 
-      <h2>まとめ</h2>
+      <h2>バックアップは「取っていた」のに戻せない</h2>
+      <table className="reading-table">
+        <caption>表3 バックアップの状況（警察庁の統計から）</caption>
+        <thead>
+          <tr>
+            <th scope="col">項目</th>
+            <th scope="col">結果</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">バックアップを取得していた</th>
+            <td data-label="結果">116件中105件（90.5%）</td>
+          </tr>
+          <tr>
+            <th scope="row">バックアップから復元できた</th>
+            <td data-label="結果">99件中20件（20.2%）</td>
+          </tr>
+          <tr>
+            <th scope="row">復元できなかった理由：バックアップも暗号化された</th>
+            <td data-label="結果">48件</td>
+          </tr>
+          <tr>
+            <th scope="row">復元できなかった理由：運用の不備</th>
+            <td data-label="結果">19件</td>
+          </tr>
+          <tr>
+            <th scope="row">復元できなかった理由：その他</th>
+            <td data-label="結果">5件</td>
+          </tr>
+        </tbody>
+      </table>
       <p>
-        2026年のランサムウェアは、<strong>「暗号化マルウェア」から「データ恐喝ビジネス」へ</strong>と本質が移りました。だからこそ、<strong>バックアップ中心の発想だけでは守り切れません</strong>。守りの軸は——<strong>IDを固めて初期アクセスを断つ、外部公開資産を即パッチする、データ持ち出しを出口で止める、BYOVDでEDRを殺させない、そして攻撃の手前で検知する</strong>。
+        この記事でいちばん伝えたいのが表3です。9割の組織がバックアップを取っていたのに、それで元に戻せたのは2割でした。理由の最多は「バックアップも暗号化された」です。社内のネットワークから書き込めるファイルサーバーや NAS にバックアップを置いていると、侵入者は管理者の権限を奪った時点でそこにも手が届きます。
       </p>
       <p>
-        ランサムウェアは、当サイトで解説してきた{" "}
-        <a href="/learn/security/clickfix">ClickFix</a>・{" "}
-        <a href="/learn/security/infostealer-session-hijacking">セッション窃取</a>・{" "}
-        <a href="/learn/security/lolbins-living-off-the-land">LOLBins</a>・{" "}
-        <a href="/learn/security/supply-chain-attacks">サプライチェーン攻撃</a>{" "}
-        が連なった<strong>攻撃ストーリーの終着点</strong>です。各段を理解しておくことが、最終段を防ぐ最善策になります。
+        「運用の不備」も19件あります。バックアップの取得が止まっていた、必要なデータが対象に入っていなかった、戻し方を誰も知らなかった、といった状態です。<strong>戻せるかどうかは、実際に戻してみるまで分かりません</strong>。米国の CISA も、重要なデータのバックアップはオフラインで暗号化して保管し、障害を想定して定期的に復元できるか試すよう勧めています。
       </p>
       <p>
-        ※ 本記事の統計値・グループ名・CVEは、Securelist／Check Point／Chainalysis／各セキュリティベンダーの公表内容および報道に基づきます。状況は急速に変化するため、対応時は最新の公式情報をご確認ください。
+        復旧にかかった時間と費用も重い数字です。回答のあった107件のうち25件はまだ復旧中で、2か月以上かかったものが7件ありました。調査と復旧の費用は、回答のあった89件のうち46件（51.7%）が1,000万円以上でした。
       </p>
-    </ArticleLayout>
+
+      <h2>ログが残っていないと、何が起きたか分からない</h2>
+      <p>
+        被害の後で「どこから入られ、何を持ち出されたか」を調べるにはログが必要です。ところが、ログがすべて残っていたのは102件中25件だけでした。ログが使えなかった原因は、犯人による削除が20件、暗号化が20件、<strong>保存期間が過ぎて消えていた</strong>のが18件です。
+      </p>
+      <p>
+        侵入から暗号化までに時間がかかる攻撃では、侵入した日のログが、気づいたときには保存期間を過ぎて消えています。VPN 機器やサーバーのログは、攻撃者の手が届かない別の場所に送って、長めの期間残しておく必要があります。何を持ち出されたか分からなければ、個人情報の漏えいの報告や本人への通知の範囲も決められません（<Link href="/learn/security/personal-data-breach-report">個人情報漏えいの報告義務</Link>を参照）。
+      </p>
+      <p>
+        ウイルス対策ソフトも、それだけでは頼れません。導入していた組織は119件中105件ありましたが、ウイルスや異常を検出できたのは回答のあった89件中25件でした。
+      </p>
+
+      <h2>暗号化の前に防御を止める手口（BYOVD）</h2>
+      <p>
+        侵入者は、暗号化を始める前にウイルス対策ソフトや EDR を止めようとします。よく使われるのが <strong>BYOVD（Bring Your Own Vulnerable Driver）</strong>という手口です。正規の署名がついているものの脆弱性のあるドライバを持ち込んで読み込ませ、Windows の中心部（カーネル）の権限でセキュリティ製品を止めます。
+      </p>
+      <p>
+        Windows には、これを防ぐ仕組みが3つあります。Microsoft が既知の脆弱なドライバをまとめた<strong>脆弱なドライバーのブロックリスト</strong>、カーネルで動くコードの改ざんを防ぐ<strong>メモリ整合性（HVCI）</strong>、Defender の設定を勝手に変えさせない<strong>改ざん防止</strong>です。Microsoft の説明では、ブロックリストは Windows 11 の 2022 Update 以降、すべての端末で既定で有効になっています。また、メモリ整合性が有効なときにもブロックリストが適用されます。Microsoft は、メモリ整合性を有効にするよう勧めています。
+      </p>
+      <p>手元の PC で、この3つが実際にどうなっているかを、設定を変えない読み取り専用のコマンドで確かめました。</p>
+      <Code label="PowerShell（管理者権限は不要。読み取りだけ）" tone="good">
+        {`# 脆弱なドライバーのブロックリスト（1 = 有効）
+Get-ItemProperty 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\CI\\Config' |
+  Select-Object VulnerableDriverBlocklistEnable
+
+# メモリ整合性（HVCI）の設定（1 = 有効）
+Get-ItemProperty 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\DeviceGuard\\Scenarios\\HypervisorEnforcedCodeIntegrity' |
+  Select-Object Enabled
+
+# 実際に動いているセキュリティ機能（2 が含まれればメモリ整合性が動作中）
+(Get-CimInstance -Namespace root\\Microsoft\\Windows\\DeviceGuard -ClassName Win32_DeviceGuard).SecurityServicesRunning
+
+# Defender の改ざん防止
+(Get-MpComputerStatus).IsTamperProtected`}
+      </Code>
+      <table className="reading-table">
+        <caption>表4 手元の PC での確認結果</caption>
+        <thead>
+          <tr>
+            <th scope="col">項目</th>
+            <th scope="col">結果</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">脆弱なドライバーのブロックリスト</th>
+            <td data-label="結果">有効（VulnerableDriverBlocklistEnable = 1）</td>
+          </tr>
+          <tr>
+            <th scope="row">メモリ整合性（HVCI）</th>
+            <td data-label="結果">無効（Enabled = 0、動作中の機能なし）</td>
+          </tr>
+          <tr>
+            <th scope="row">Defender の改ざん防止</th>
+            <td data-label="結果">有効（IsTamperProtected = True）</td>
+          </tr>
+        </tbody>
+      </table>
+      <Verified when="2026年12月26日" env="Windows 11 Home（ビルド 26300）、Microsoft Defender">
+        <p>
+          ブロックリストと改ざん防止は既定どおり有効でしたが、メモリ整合性は無効のままでした。Microsoft が「多くの新しい Windows 11 端末で既定で有効」と説明している機能でも、手元の PC では有効になっていませんでした。既定の状態を当てにせず、1台ずつ確かめる必要があると分かります。メモリ整合性は「Windows セキュリティ」の「デバイス セキュリティ」→「コア分離」から有効にできますが、古いドライバと相性が悪い場合があるので、会社の端末では検証してから広げてください。
+        </p>
+      </Verified>
+
+      <h2>どこで止めるか：攻撃の流れと防御</h2>
+      <p>
+        ランサムウェアの暗号化は、攻撃の最後の段階です。その手前の各段階で止めるほど、被害は小さくなります。
+      </p>
+      <table className="reading-table reading-table--stack">
+        <caption>表5 攻撃の段階と、統計から見た優先度の高い防御</caption>
+        <thead>
+          <tr>
+            <th scope="col">段階</th>
+            <th scope="col">攻撃者がすること</th>
+            <th scope="col">防御</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">侵入</th>
+            <td data-label="攻撃者がすること">VPN 機器・リモートデスクトップの脆弱性や、盗んだ・推測したパスワードで入る</td>
+            <td data-label="防御">
+              VPN 機器のパッチを最優先で当てる。VPN に多要素認証を必須にする。使っていないアカウントを消す。リモートデスクトップをインターネットに直接公開しない
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">権限の奪取と横展開</th>
+            <td data-label="攻撃者がすること">管理者の権限を奪い、正規の管理ツールで社内に広がる</td>
+            <td data-label="防御">管理者アカウントを日常業務で使わない。ネットワークを分ける</td>
+          </tr>
+          <tr>
+            <th scope="row">防御の無効化</th>
+            <td data-label="攻撃者がすること">BYOVD などで EDR やウイルス対策ソフトを止める。ログを消す</td>
+            <td data-label="防御">
+              ブロックリスト・メモリ整合性・改ざん防止を有効にする。ログを別の場所に送って長めに残す
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">持ち出し</th>
+            <td data-label="攻撃者がすること">大量のデータを外部へ送る</td>
+            <td data-label="防御">外部への大量の通信を監視する</td>
+          </tr>
+          <tr>
+            <th scope="row">暗号化と脅迫</th>
+            <td data-label="攻撃者がすること">ファイルとバックアップを暗号化し、公開すると脅す</td>
+            <td data-label="防御">
+              社内ネットワークから書き換えられない場所にバックアップを置き、復元を試しておく
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        被害が出たあとの動き方は<Link href="/learn/security/incident-response-guide">インシデント対応の手順</Link>に、委託先から漏れた場合の考え方は<Link href="/learn/security/outsourcing-data-breach">委託先からの情報漏えい</Link>にまとめています。国内で実際に起きた事案は<Link href="/learn/security/japan-security-incidents">国内の主なセキュリティ事故</Link>で一覧にしています。
+      </p>
+
+      <OperatorNote>
+        <p>
+          自分自身がランサムウェアの被害に遭った経験はありませんが、バックアップについては個人開発をする中でかなり意識するようになりました。以前は、GitHub にコードがあるので「基本的には大丈夫だろう」と考えていた部分もありました。
+        </p>
+        <p>
+          ただ、ランサムウェアについて調べると、PC 上のファイルを暗号化するだけでなく、バックアップまで狙われるケースがあることを知りました。それからは、バックアップは「同じ PC の別フォルダにコピーしておけばいい」ものではなく、元のデータと同時に被害を受けない場所と方法で持つことが大事だと考えるようになりました。個人開発でも、GitHub などのリモートリポジトリにコードを置くことや、重要なデータを一か所だけに保存しないことを意識しています。
+        </p>
+      </OperatorNote>
+
+      <h2>チェックリスト</h2>
+      <Checklist>
+        <li>VPN 機器・リモートアクセス機器のパッチを、公開から間を置かずに当てている</li>
+        <li>VPN の接続に多要素認証を必須にし、パスワードだけでは入れない</li>
+        <li>退職者・業者・テスト用など、使っていない VPN アカウントが残っていない</li>
+        <li>リモートデスクトップをインターネットに直接公開していない</li>
+        <li>バックアップの少なくとも1つは、社内ネットワークから書き換えられない場所（オフライン、書き換え不可の保存先）にある</li>
+        <li>バックアップからの復元を、実際に試したことがある</li>
+        <li>VPN 機器やサーバーのログを別の場所に送り、侵入に気づくまでの期間より長く残している</li>
+        <li>端末で、脆弱なドライバーのブロックリスト・メモリ整合性・改ざん防止の状態を確認している</li>
+        <li>サイバー攻撃を想定した業務継続計画があり、身代金を払うかどうかの方針を事前に決めている</li>
+      </Checklist>
+
+      <ArticleFaq slug={article.slug} />
+
+      <h2>参考資料</h2>
+      <p>2026年12月26日に、各ページが公開されていることと、本文に引いた内容を確認しました。</p>
+      <Sources
+        items={[
+          {
+            title: "令和7年におけるサイバー空間をめぐる脅威の情勢等について（本文・統計データ）",
+            publisher: "警察庁",
+            url: "https://www.npa.go.jp/publications/statistics/cybersecurity/index.html",
+            note: "被害件数、感染経路、バックアップ、ログ、復旧期間と費用、ランサムウェアの種別（統計データの xlsx）",
+          },
+          {
+            title: "令和8年版 警察白書 第3章 第1節 第4項 ランサムウェアの情勢",
+            publisher: "警察庁",
+            url: "https://www.npa.go.jp/hakusyo/r08/honbun/html/cc3314000.html",
+            note: "二重恐喝136件（88.9%）、VPN機器66.3%、ノーウェアランサム17件",
+          },
+          {
+            title: "Microsoft recommended driver block rules",
+            publisher: "Microsoft Learn",
+            url: "https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/microsoft-recommended-driver-block-rules",
+            note: "ブロックリストは Windows 11 2022 Update 以降で既定で有効、メモリ整合性の推奨",
+          },
+          {
+            title: "#StopRansomware Guide",
+            publisher: "CISA",
+            url: "https://www.cisa.gov/stopransomware/ransomware-guide",
+            note: "オフラインで暗号化したバックアップと、定期的な復元テスト",
+          },
+        ]}
+      />
+    </ReadingLayout>
   );
 }

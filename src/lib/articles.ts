@@ -325,9 +325,9 @@ const articleSeo: Record<string, ArticleSeo> = {
       "攻撃者の実際の振る舞いを体系化した知識ベース MITRE ATT&CK を日本語で入門解説。Tactics（戦術）/Techniques（技術）/Procedures（手順）の3層構造、TxxxxなどのID体系、14のEnterprise戦術、Groups/Software/Campaigns/Mitigations、v18のDetection Strategies刷新やv19（2026年4月）でのDefense Evasion分割、検知エンジニアリング・脅威インテリジェンス・カバレッジ可視化（Navigator）といった実務での使い方、Cyber Kill Chainとの違いを整理します。",
   },
   "ransomware-2026": {
-    title: "ランサムウェア2026の最新動向 - 暗号化なし恐喝・RaaS・初期アクセスブローカーと対策",
+    title: "ランサムウェアの侵入経路とバックアップ - 警察庁の2025年統計で見る被害の実態",
     description:
-      "2026年のランサムウェアの実態を実務者向けに解説。インシデントの約35%が暗号化を伴わない「データ窃取のみの恐喝」へ移行した理由、RaaS（サービス型）と初期アクセスブローカー（IAB）による分業エコシステム、Qilin・Cl0p・Akiraなど主要グループの動き、Oracle EBSの大量悪用やBYOVDによるEDR無効化、二重〜四重恐喝の進化、攻撃ライフサイクル（初期アクセス→横展開→持ち出し→影響）の各段で効く防御を整理します。",
+      "警察庁の令和7年の統計からランサムウェア被害を読み解きます。報告226件、侵入経路はVPN機器が66.3%でメールは2件。バックアップを取っていた組織は9割なのに復元できたのは2割で、最多の理由は「バックアップも暗号化」。ログが消えていた理由、二重恐喝88.9%、BYOVD対策を手元のWindowsで点検した結果と、優先すべき防御を整理します。",
   },
   "prompt-injection": {
     title: "プロンプトインジェクション総論 - 直接/間接の違い・Lethal Trifecta・実例と対策",
@@ -973,12 +973,12 @@ export const articles: Article[] = [
   {
     slug: "ransomware-2026",
     category: "security",
-    title: "ランサムウェア2026の最新動向 - 暗号化なし恐喝・RaaS・初期アクセスブローカー",
+    title: "ランサムウェアの侵入経路とバックアップ - 警察庁の統計で見る実態",
     description:
-      "2026年のランサムウェアの実態を実務者向けに解説。約35%が暗号化を伴わない「データ窃取のみの恐喝」へ移行した理由、RaaSと初期アクセスブローカー（IAB）の分業、Qilin・Cl0p・Akiraの動き、Oracle EBS大量悪用やBYOVDによるEDR無効化、二重〜四重恐喝の進化、攻撃ライフサイクル各段で効く防御を日本語で整理します。",
+      "警察庁の2025年の統計から、ランサムウェアの侵入経路（VPN機器66.3%）、バックアップがあっても2割しか復元できなかった理由、ログが残っていなかった理由を読み解き、BYOVD対策を手元のWindowsで点検した結果と優先すべき防御を解説します。",
     date: "2026-05-30",
-    updated: "2026-08-22",
-    readingMinutes: 12,
+    updated: "2026-12-26",
+    readingMinutes: 13,
     relatedTools: [],
   },
   {

@@ -170,7 +170,7 @@ export default function Page() {
         <li><Link href="/learn/security/japan-security-incidents">国内の主要セキュリティインシデント事例（2020–2026）</Link>：共通する侵入経路の整理</li>
         <li><Link href="/learn/security/infostealer-session-hijacking">インフォスティーラーとセッションCookie窃取</Link>：MFAを回避されるパターン</li>
         <li><Link href="/learn/security/mfa-totp-fido2">MFA・TOTP・FIDO2・Passkey の違い</Link>：フィッシング耐性のある認証の選び方</li>
-        <li><Link href="/learn/security/ransomware-2026">ランサムウェア2026の最新動向</Link>：暗号化なし恐喝への変化</li>
+        <li><Link href="/learn/security/ransomware-2026">ランサムウェアの侵入経路とバックアップ</Link>：警察庁の統計で見る国内の被害の実態</li>
       </ul>
       <p>
         攻撃型で見落とされやすいのは、<strong>どの脆弱性から直すかの判断</strong>です。スキャナが数十件の「Critical」を出したとき、深刻度の高い順に潰す運用は現実的に破綻します。優先順位の付け方は別記事に分けました。
